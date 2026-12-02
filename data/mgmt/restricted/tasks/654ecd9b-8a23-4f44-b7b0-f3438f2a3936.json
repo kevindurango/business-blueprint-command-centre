@@ -1,0 +1,41 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-12-01T07:11:11.572Z",
+  "completedBy": "Monica (Admin)",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": {
+    "kind": "action",
+    "personId": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1"
+  },
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "December member update video"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:11:11.572Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Marked done"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": true,
+  "source": "hub",
+  "status": "done",
+  "title": "December member update video",
+  "updatedAt": "2026-12-01T07:11:11.572Z",
+  "updatedBy": "Monica (Admin)"
+}

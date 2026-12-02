@@ -1,0 +1,40 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T04:39:28.321Z",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Update the Facebook members page banner to 17 years ",
+  "due": "2026-12-02",
+  "followUp": null,
+  "hub": null,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T04:39:28.321Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "onBehalfOf": "4f56eeff-03fe-4f7e-9fd8-5d5e0ffa1436",
+      "text": "Added this task (in Albert's preview)"
+    },
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T08:00:00.000Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Corrected the record: this task was added by Monica in a preview, not by Albert"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "onBehalfOf": "4f56eeff-03fe-4f7e-9fd8-5d5e0ffa1436",
+  "personId": "4f56eeff-03fe-4f7e-9fd8-5d5e0ffa1436",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": false,
+  "source": "admin",
+  "status": "not_started",
+  "title": "FB Member Group Banner",
+  "updatedAt": "2026-12-01T04:39:28.321Z",
+  "updatedBy": "Monica (Admin) for Albert"
+}

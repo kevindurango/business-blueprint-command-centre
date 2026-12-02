@@ -1,0 +1,43 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T02:07:22.051841+00:00",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Pay Tracy's invoice within its 10-day terms.",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "Pay Tracy's invoice within its 10-day terms.",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Q1: pay Lifestyle Tradie's commission invoice"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:11:22.598Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Removed this task"
+    }
+  ],
+  "milestoneId": "b1911641-6464-4256-9443-779d6144e550",
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "removed": true,
+  "removedAt": "2026-12-01T07:11:22.598Z",
+  "removedBy": "Monica (Admin)",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Q1: pay Lifestyle Tradie's commission invoice",
+  "updatedAt": "2026-12-01T07:11:22.598Z",
+  "updatedBy": "Monica (Admin)",
+  "viaProject": true
+}

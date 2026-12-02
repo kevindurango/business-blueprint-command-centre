@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "d6006bff-32f3-4ef0-839b-a18294291b71",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Debbie Glenn: turn on folder export and send a how-to video"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "d6006bff-32f3-4ef0-839b-a18294291b71",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Debbie Glenn: turn on folder export and send a how-to video"
+}

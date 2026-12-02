@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "4f56eeff-03fe-4f7e-9fd8-5d5e0ffa1436",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Create on-brand graphics for Fun with AI Friday and Marketing Monday"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "4f56eeff-03fe-4f7e-9fd8-5d5e0ffa1436",
+  "priority": "normal",
+  "projectId": "5feae133-cabd-410e-9b07-24893100afa7",
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Create on-brand graphics for Fun with AI Friday and Marketing Monday"
+}

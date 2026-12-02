@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "All-hands: Josh warned against long-term dependence on Loom; Google Drive by department was the leading option there. Monica briefs Renz on the Google Drive plan as part of this.",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "All-hands: Josh warned against long-term dependence on Loom; Google Drive by department was the leading option there. Monica briefs Renz on the Google Drive plan as part of this.",
+    "due": null,
+    "personId": "d6006bff-32f3-4ef0-839b-a18294291b71",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Agree where system videos will live (Loom proposed) with Monica and Dale"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "d6006bff-32f3-4ef0-839b-a18294291b71",
+  "priority": "normal",
+  "projectId": "99141121-3024-4697-8ed2-599e26a80c2a",
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Agree where system videos will live (Loom proposed) with Monica and Dale"
+}

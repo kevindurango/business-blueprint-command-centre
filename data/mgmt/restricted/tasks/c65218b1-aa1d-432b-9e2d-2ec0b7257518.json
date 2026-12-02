@@ -1,0 +1,44 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "These may already have happened; check what was agreed. Note: Dale announced Marketing Monday at the 30 Nov all-hands.",
+  "due": null,
+  "followUp": {
+    "kind": "action",
+    "personId": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84"
+  },
+  "hub": {
+    "description": "These may already have happened; check what was agreed. Note: Dale announced Marketing Monday at the 30 Nov all-hands.",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Update me on your talks with Dale: Marketing Monday, emerging leaders events, Dean's sales events"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:11:25.342Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Removed this task"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "c3d4b32a-cbc0-4db8-8355-02c7a3e248b0",
+  "removed": true,
+  "removedAt": "2026-12-01T07:11:25.342Z",
+  "removedBy": "Monica (Admin)",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Update me on your talks with Dale: Marketing Monday, emerging leaders events, Dean's sales events",
+  "updatedAt": "2026-12-01T07:11:25.342Z",
+  "updatedBy": "Monica (Admin)"
+}

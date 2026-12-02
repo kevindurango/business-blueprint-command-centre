@@ -1,0 +1,30 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T02:07:22.051841+00:00",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Dale asked for a simple system with all the months, numbered Q1–Q4: cut-off, Stripe tagging and report, chargebacks, email to Tracy and Dale, invoice, payment.",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "Dale asked for a simple system with all the months, numbered Q1–Q4: cut-off, Stripe tagging and report, chargebacks, email to Tracy and Dale, invoice, payment.",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Write the quarterly commission system (Q1–Q4 calendar, Stripe steps, email to Tracy)"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Write the quarterly commission system (Q1–Q4 calendar, Stripe steps, email to Tracy)",
+  "viaProject": true
+}

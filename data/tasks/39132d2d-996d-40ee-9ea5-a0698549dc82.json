@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "cec1acb3-b76f-471a-9cc0-79349853aa9b",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Finish migrating the Uscreen videos (about 300 downloaded so far)"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "cec1acb3-b76f-471a-9cc0-79349853aa9b",
+  "priority": "normal",
+  "projectId": "bb24ec4d-1f84-4ab5-b59c-1be26a2151d7",
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Finish migrating the Uscreen videos (about 300 downloaded so far)"
+}

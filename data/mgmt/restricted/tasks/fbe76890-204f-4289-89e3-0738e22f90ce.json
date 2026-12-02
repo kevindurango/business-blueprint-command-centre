@@ -1,0 +1,31 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-12-01T00:04:16.901874+00:00",
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "A conversation, not a build task.",
+  "due": null,
+  "followUp": {
+    "kind": "decision",
+    "personId": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1"
+  },
+  "hub": {
+    "description": "A conversation, not a build task.",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "done",
+    "title": "Team Lovable account for Joy (with Josh)"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "c3c23ec2-0010-4929-97a8-4e4a8b0ca071",
+  "restricted": true,
+  "source": "hub",
+  "status": "done",
+  "title": "Team Lovable account for Joy (with Josh)"
+}

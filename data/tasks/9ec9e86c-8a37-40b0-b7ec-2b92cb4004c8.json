@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": "2026-12-14",
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": "2026-12-14",
+    "personId": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Re-add Wayne's main Facebook profile and add Riley to Meta"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Re-add Wayne's main Facebook profile and add Riley to Meta"
+}

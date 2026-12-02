@@ -1,0 +1,46 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T02:07:22.051841+00:00",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Dale's offer: everyone gets the Small plan (up to 20 staff) but Lifestyle Tradie pays the Micro price, converted to AUD, minus 40%, times 18 months. Lifestyle Tradie pays for members for 18 months, then members pay Business Blueprint directly. Still to work out: how it nets against the quarterly commission (who owes who).",
+  "due": null,
+  "followUp": {
+    "kind": "action",
+    "personId": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1"
+  },
+  "hub": {
+    "description": "Dale's offer: everyone gets the Small plan (up to 20 staff) but Lifestyle Tradie pays the Micro price, converted to AUD, minus 40%, times 18 months. Lifestyle Tradie pays for members for 18 months, then members pay Business Blueprint directly. Still to work out: how it nets against the quarterly commission (who owes who).",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Follow up with Dale: create the 18-month 1Brain package for Lifestyle Tradie"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:11:15.418Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Removed this task"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "removed": true,
+  "removedAt": "2026-12-01T07:11:15.418Z",
+  "removedBy": "Monica (Admin)",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Follow up with Dale: create the 18-month 1Brain package for Lifestyle Tradie",
+  "updatedAt": "2026-12-01T07:11:15.418Z",
+  "updatedBy": "Monica (Admin)",
+  "viaProject": true
+}

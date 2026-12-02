@@ -1,0 +1,19 @@
+{
+  "deliveryLeadId": null,
+  "description": "Dale's 60-day brief: new Business Blueprint 2 organisation on the 500 Systems folder structure; Training & Onboarding first, then policies; review every system (still done? right format: Why/When/Steps/Risks? accurate?); archive to Business Blueprint Past; team members get 7 days to update theirs; Dale approves; acknowledgements on every active system; one central video library. Target ≈500 approved systems (from ≈900). Team owns their systems; Renz QAs rather than rewrites.",
+  "goal": "Clean, well-organised 1Brain with an archive by department",
+  "leadId": "d6006bff-32f3-4ef0-839b-a18294291b71",
+  "log": [
+    {
+      "at": "2026-12-01T00:59:45.896Z",
+      "by": "Claude (for Monica)",
+      "text": "Renamed OneBrain to 1Brain"
+    }
+  ],
+  "name": "1Brain systems cleanup",
+  "priority": "high",
+  "source": "hub",
+  "start": null,
+  "status": "active",
+  "target": "2027-01-31"
+}

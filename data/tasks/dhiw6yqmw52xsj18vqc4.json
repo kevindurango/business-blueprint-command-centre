@@ -1,0 +1,38 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-12-01T07:10:17.850Z",
+  "completedBy": "Monica (Admin)",
+  "createdAt": "2026-12-01T00:45:51.270Z",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Upload the team meeting to a drive and send to Dale and Dean ",
+  "due": "2026-12-01",
+  "followUp": null,
+  "hub": null,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T00:45:51.270Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Added this task"
+    },
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:10:17.850Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Marked done"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": false,
+  "source": "admin",
+  "status": "done",
+  "title": "Team Meeting Recording",
+  "updatedAt": "2026-12-01T07:10:17.850Z",
+  "updatedBy": "Monica (Admin)"
+}

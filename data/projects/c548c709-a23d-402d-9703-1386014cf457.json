@@ -1,0 +1,13 @@
+{
+  "deliveryLeadId": null,
+  "description": "Write a job description for every role before 2027; some job titles may change. Template: title, department, reports to, start date, employment type, location, description, 4–7 ordered key responsibilities (4–6 bullets each), optional decision matrix, KPI appendix of 3–5 measures.",
+  "goal": "An agreed job description for every team member",
+  "leadId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "log": [],
+  "name": "Job descriptions for every role (2027 restructure)",
+  "priority": "high",
+  "source": "hub",
+  "start": null,
+  "status": "active",
+  "target": "2026-12-07"
+}

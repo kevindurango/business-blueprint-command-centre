@@ -1,0 +1,26 @@
+{
+  "activationLeadDays": 7,
+  "deliveryLeadId": null,
+  "description": "Lifestyle Tradie members get 1Brain and the Lifestyle Tradie systems; Business Blueprint pays Lifestyle Tradie an affiliate commission every quarter, reconciled from what Stripe actually collected. Also tracks the proposed 18-month 1Brain package for their members.",
+  "goal": "Lifestyle Tradie is paid every quarter, on time, from reconciled Stripe figures, without having to chase us",
+  "leadId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "log": [
+    {
+      "at": "2026-12-01T09:00:00.000Z",
+      "by": "Claude (for Monica)",
+      "text": "Activation lead set to 7 days; Q2, Q3 and Q4 work starts set to the last week of each quarter (25 Jan, 26 Apr, 26 Jul 2027)"
+    },
+    {
+      "at": "2026-12-01T07:50:52.925Z",
+      "by": "Monica (Admin)",
+      "text": "Made restricted (management only): moved with its milestones by Claude, as Monica asked"
+    }
+  ],
+  "name": "Lifestyle Tradie partnership: quarterly commission",
+  "priority": "normal",
+  "restricted": true,
+  "source": "hub",
+  "start": null,
+  "status": "active",
+  "target": null
+}

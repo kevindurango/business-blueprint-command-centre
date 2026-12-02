@@ -1,0 +1,1429 @@
+{
+  "CAL_EVENTS": [
+    {
+      "key": "dd-2027-01-13",
+      "src": "CAL",
+      "start": "2027-01-13",
+      "title": "Deep Dive",
+      "type": "dd"
+    },
+    {
+      "key": "ww-2027-01-20",
+      "src": "CAL",
+      "start": "2027-01-20",
+      "title": "Workshop Wednesday",
+      "type": "ww"
+    },
+    {
+      "key": "ww-2027-01-27",
+      "src": "CAL",
+      "start": "2027-01-27",
+      "title": "Workshop Wednesday",
+      "type": "ww"
+    },
+    {
+      "end": "2027-02-04",
+      "key": "conf-2027-02",
+      "src": "CAL",
+      "start": "2027-02-01",
+      "title": "Conference In-Person (Masterclass · Business Blueprint · Round Table)",
+      "type": "conf"
+    },
+    {
+      "key": "ww-2027-02-10",
+      "src": "CAL",
+      "start": "2027-02-10",
+      "title": "Workshop Wednesday",
+      "type": "ww"
+    },
+    {
+      "key": "dd-2027-02-17",
+      "src": "CAL",
+      "start": "2027-02-17",
+      "title": "Deep Dive",
+      "type": "dd"
+    },
+    {
+      "key": "ww-2027-02-24",
+      "src": "CAL",
+      "start": "2027-02-24",
+      "title": "Workshop Wednesday",
+      "type": "ww"
+    },
+    {
+      "end": "2027-04-18",
+      "key": "ft-2027-04-11",
+      "src": "CAL",
+      "start": "2027-04-11",
+      "title": "Balesin Fast Track",
+      "type": "ft"
+    },
+    {
+      "end": "2027-04-28",
+      "key": "igrow-2027-04-26",
+      "src": "CAL",
+      "start": "2027-04-26",
+      "title": "iGROW in the Philippines",
+      "type": "igrow"
+    },
+    {
+      "end": "2027-07-29",
+      "key": "conf-2027-07",
+      "src": "CAL",
+      "start": "2027-07-26",
+      "title": "Conference In-Person",
+      "type": "conf"
+    },
+    {
+      "key": "adventure-2027",
+      "src": "LOV",
+      "start": "2027-09-15",
+      "title": "Adventure Club",
+      "type": "adventure"
+    },
+    {
+      "end": "2027-11-11",
+      "key": "conf-2027-11",
+      "src": "CAL",
+      "start": "2027-11-08",
+      "title": "Conference In-Person",
+      "type": "conf"
+    }
+  ],
+  "COMPS": {
+    "CALL": "Member calls",
+    "EML": "Email & promo copy",
+    "GFX": "Graphics",
+    "LIV": "Live event support",
+    "LST": "Listings & newsletter",
+    "ONL": "Online session prep",
+    "PHY": "In-person logistics",
+    "REC": "Recording & publishing",
+    "REG": "Registration & landing page",
+    "SOC": "Social media promotion",
+    "SPK": "Speaker coordination"
+  },
+  "ETYPES": [
+    {
+      "id": "ww",
+      "info": "Detailed (Sheet1 R9–R23, 'Test' sheet, WW flowchart)",
+      "label": "Workshop Wednesday",
+      "tier": "small",
+      "wf": "ww"
+    },
+    {
+      "id": "dale",
+      "info": "Partial (Sheet1 R2–R5)",
+      "label": "Dale Direct",
+      "tier": "small",
+      "wf": null
+    },
+    {
+      "id": "aim",
+      "info": "Detailed (Sheet1 R180–R199); workflow not built yet",
+      "label": "AI Monthly",
+      "tier": "small",
+      "wf": null
+    },
+    {
+      "id": "dd",
+      "info": "Detailed (Sheet1 R26–R44)",
+      "label": "Deep Dive",
+      "tier": "medium",
+      "wf": "dd"
+    },
+    {
+      "id": "ft",
+      "info": "Detailed (Sheet1 R152–R163); workflow not built yet",
+      "label": "Fast Track",
+      "tier": "medium",
+      "wf": null
+    },
+    {
+      "id": "ateam",
+      "info": "Detailed but recurring (Sheet1 R112–R122); workflow not built yet",
+      "label": "A-Teams",
+      "tier": "medium",
+      "wf": null
+    },
+    {
+      "id": "aiday",
+      "info": "No task rows in the sheet",
+      "label": "AI Implementation Day",
+      "tier": "medium",
+      "wf": null
+    },
+    {
+      "id": "conf",
+      "info": "Conference flowchart + Sheet1 R45–R65 ('Conference days 2 & 3')",
+      "label": "Conference (in-person)",
+      "tier": "big",
+      "wf": "conf"
+    },
+    {
+      "id": "intl",
+      "info": "Task names only, no timings (Sheet1 R89–R102)",
+      "label": "Int'l Conference",
+      "tier": "big",
+      "wf": null
+    },
+    {
+      "id": "igrow",
+      "info": "Two rows only (Sheet1 R143–R144)",
+      "label": "iGROW in the Philippines",
+      "tier": "big",
+      "wf": null
+    },
+    {
+      "id": "tour",
+      "info": "Detailed (Sheet1 R125–R140); workflow not built yet",
+      "label": "Tour",
+      "tier": "big",
+      "wf": null
+    },
+    {
+      "id": "masters",
+      "info": "Heading only (Sheet1 R105)",
+      "label": "Masters Retreat",
+      "tier": "big",
+      "wf": null
+    },
+    {
+      "id": "wbs",
+      "info": "Heading only (Sheet1 R175); LEAD TIME: treat as a 2–3 day mini-conference",
+      "label": "Wealth Building Summit",
+      "tier": "big",
+      "wf": null
+    },
+    {
+      "id": "rtd",
+      "info": "One row (Sheet1 R75)",
+      "label": "Round Table Day",
+      "tier": "plat",
+      "wf": null
+    },
+    {
+      "id": "ortd",
+      "info": "Heading only (Sheet1 R82)",
+      "label": "Online Round Table Day",
+      "tier": "plat",
+      "wf": null
+    },
+    {
+      "id": "masterclass",
+      "info": "Heading only (Sheet1 R68); not in LEAD TIME",
+      "label": "Masterclass Days",
+      "tier": null,
+      "wf": null
+    },
+    {
+      "id": "workweek",
+      "info": "Heading only (Sheet1 R165); not in LEAD TIME",
+      "label": "Work Week @ WrkPod",
+      "tier": null,
+      "wf": null
+    },
+    {
+      "id": "bike",
+      "info": "Heading only (Sheet1 R170); not in LEAD TIME",
+      "label": "BB Charity Bike Ride",
+      "tier": null,
+      "wf": null
+    },
+    {
+      "id": "adventure",
+      "info": "Not in the sheet",
+      "label": "Adventure Club",
+      "tier": null,
+      "wf": null
+    },
+    {
+      "id": "balesin",
+      "info": "Not in the sheet",
+      "label": "Masters Retreat Balesin",
+      "tier": null,
+      "wf": null
+    },
+    {
+      "id": "nzaus",
+      "info": "Not in the sheet",
+      "label": "NZ / AUS Events",
+      "tier": null,
+      "wf": null
+    },
+    {
+      "id": "launch",
+      "info": "Not in the sheet",
+      "label": "1Brain Launch",
+      "tier": null,
+      "wf": null
+    }
+  ],
+  "SRC": {
+    "CAL": "2027 Master Calendar V2 (PDF, updated 25 Nov 2026)",
+    "FLOW": "Conference flowchart (Conference.pdf)",
+    "LEAD": "BB Events Management Sheet · LEAD TIME",
+    "LOV": "BB Ops Calendar (Lovable, public view)",
+    "SHEET": "BB Events Management Sheet · Sheet1",
+    "TEST": "BB Events Management Sheet · 'Test' sheet",
+    "WWF": "Workshop Wednesday flowchart (Workshop Wed - Renz.pdf)"
+  },
+  "TIERS": {
+    "big": {
+      "label": "Big",
+      "leadDays": 100,
+      "leadText": "100 days",
+      "rule": "Full marketing. Prep starts as soon as previous one ends. All emails/sequences ready 90 days out.",
+      "src": "LEAD R5"
+    },
+    "medium": {
+      "label": "Medium",
+      "leadDays": 35,
+      "leadText": "5 weeks",
+      "rule": "Rego required. Needs Special Emails, Reminders, and Confirmation sequences. Online events (half to full day). All copy MUST be 100% approved by Week 5.",
+      "src": "LEAD R4"
+    },
+    "plat": {
+      "label": "Platinum Exclusive",
+      "leadDays": null,
+      "leadText": "—",
+      "rule": "Separate emails from main Conference reg. Exclusive to Platinum Registrants.",
+      "src": "LEAD R6"
+    },
+    "small": {
+      "label": "Small",
+      "leadDays": 28,
+      "leadText": "4 weeks",
+      "rule": "No special reminders. Max 60–90 mins. Include in Newsletters/Monthly updates only. No rego needed.",
+      "src": "LEAD R3"
+    }
+  },
+  "WF": {
+    "conf": {
+      "label": "Conference (in-person)",
+      "notes": [
+        "The February 2027 workflow (docs/workflows/CONFERENCE-WORKFLOW-DRAFT.md) is used as is: 45 steps from the flowchart.",
+        "Spreadsheet-only items are listed for review, not added."
+      ],
+      "sheetOnly": [
+        {
+          "src": "SHEET R47",
+          "t": "Send induction form to support stands (minimum of 10 stands)",
+          "when": "Q4 of previous year"
+        },
+        {
+          "src": "SHEET R62",
+          "t": "Check-in call (for those registered but not at the event)",
+          "when": "during the event"
+        },
+        {
+          "src": "SHEET R58",
+          "t": "Social media posting at 60 days",
+          "when": "60 days"
+        }
+      ],
+      "stages": [
+        {
+          "name": "Year before",
+          "steps": [
+            {
+              "c": "PHY",
+              "flag": "No exact date",
+              "id": "C01",
+              "owner": "GM",
+              "src": "FLOW 'Venue' + SHEET R45",
+              "t": "Lock in venue dates (if Roundhouse, Sydney: a year before)",
+              "txt": "Q4 previous year / a year before",
+              "when": {
+                "k": "q4prev"
+              }
+            }
+          ]
+        },
+        {
+          "name": "90 days",
+          "steps": [
+            {
+              "c": "SPK",
+              "flag": "Sheet R46: 'Lock in Speaker and Mentors' in Q4 of previous year (CEO & EA)",
+              "id": "C02",
+              "owner": "Monica & Dale",
+              "src": "FLOW 'Speakers list'",
+              "t": "Speakers list",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SPK",
+              "id": "C03",
+              "src": "FLOW 'Speaker confirmed?'",
+              "t": "Confirm speakers (if not, back to Monica & Dale)",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SPK",
+              "gate": true,
+              "id": "C04",
+              "src": "FLOW 'Update Speakers Final lists'",
+              "t": "Update speakers' final list",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "GFX",
+              "id": "C05",
+              "src": "FLOW 'Brand Kit'",
+              "t": "Brand kit",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "GFX",
+              "id": "C06",
+              "owner": "Graphic Designer (sheet)",
+              "src": "FLOW 'Main Banner' + SHEET R48",
+              "t": "Main banner",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SPK",
+              "flag": "Sheet R51 says 60 days out",
+              "id": "C07",
+              "src": "FLOW 'Speaker Bio for Website'",
+              "t": "Speaker bio for website",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "GFX",
+              "id": "C08",
+              "owner": "Graphic Designer (sheet)",
+              "src": "FLOW 'Email Banner' + SHEET R48",
+              "t": "Email banner",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "ONL",
+              "flag": "Owner differs: flowchart says Jerson, sheet says Zoom master",
+              "id": "C09",
+              "owner": "Jerson (flowchart) / Zoom master (sheet)",
+              "src": "FLOW 'Zoom Prep (Jerson)' + SHEET R50",
+              "t": "Zoom prep",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C10",
+              "owner": "Copywriter (sheet)",
+              "src": "FLOW + SHEET R49",
+              "t": "Email sequence: confirmation email",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C11",
+              "owner": "Copywriter (sheet)",
+              "src": "FLOW + SHEET R49",
+              "t": "Email sequence: reminder emails",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C12",
+              "owner": "Copywriter (sheet)",
+              "src": "FLOW + SHEET R49",
+              "t": "Email sequence: promo email sequence",
+              "txt": "90 days",
+              "when": {
+                "d": 90,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "70 days",
+          "steps": [
+            {
+              "c": "EML",
+              "id": "C13",
+              "src": "FLOW 'Promo Email Copy (60 Days)'",
+              "t": "Promo email copy (for the 60-day sends)",
+              "txt": "70 days",
+              "when": {
+                "d": 70,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "60 days",
+          "steps": [
+            {
+              "c": "PHY",
+              "flag": "Sheet says 60–30 days",
+              "id": "C14",
+              "src": "FLOW 'Conference Theme' + SHEET R52",
+              "t": "Conference theme",
+              "txt": "60 days",
+              "when": {
+                "d": 60,
+                "k": "before"
+              }
+            },
+            {
+              "c": "GFX",
+              "id": "C15",
+              "src": "FLOW 'Party Banner'",
+              "t": "Party banner",
+              "txt": "60 days",
+              "when": {
+                "d": 60,
+                "k": "before"
+              }
+            },
+            {
+              "c": "PHY",
+              "id": "C16",
+              "src": "FLOW 'Stand Map' + SHEET R53",
+              "t": "Stand map",
+              "txt": "60 days",
+              "when": {
+                "d": 60,
+                "k": "before"
+              }
+            },
+            {
+              "c": "PHY",
+              "id": "C17",
+              "src": "FLOW 'Stand List'",
+              "t": "Stand list",
+              "txt": "60 days",
+              "when": {
+                "d": 60,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Promo series",
+          "steps": [
+            {
+              "c": "EML",
+              "id": "C18",
+              "src": "FLOW 'Promo email (30 Days)'",
+              "t": "Promo email: 30 days",
+              "txt": "30 days",
+              "when": {
+                "d": 30,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C19",
+              "src": "FLOW + SHEET R55",
+              "t": "Promo / speakers reveal email: 3 weeks",
+              "txt": "3 weeks",
+              "when": {
+                "d": 21,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C20",
+              "src": "FLOW",
+              "t": "Promo email: 2 weeks",
+              "txt": "2 weeks",
+              "when": {
+                "d": 14,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C21",
+              "src": "FLOW",
+              "t": "Promo email: 1 week",
+              "txt": "1 week",
+              "when": {
+                "d": 7,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C22",
+              "src": "FLOW",
+              "t": "Promo email: 3 days",
+              "txt": "3 days",
+              "when": {
+                "d": 3,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "C23",
+              "src": "FLOW",
+              "t": "Promo email: 1 hour before",
+              "txt": "1 hour before",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "SOC",
+              "flag": "Sheet R58 schedule: 60, 30 days, 2 weeks, 1 week, 3 days",
+              "id": "C24",
+              "src": "FLOW 'SocMed Posting' + SHEET R58",
+              "t": "Social post: 30 days",
+              "txt": "30 days",
+              "when": {
+                "d": 30,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "id": "C25",
+              "src": "FLOW + SHEET R56",
+              "t": "Social post: 3 weeks (speakers reveal)",
+              "txt": "3 weeks",
+              "when": {
+                "d": 21,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "id": "C26",
+              "src": "FLOW + SHEET R58",
+              "t": "Social post: 2 weeks",
+              "txt": "2 weeks",
+              "when": {
+                "d": 14,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "id": "C27",
+              "src": "FLOW + SHEET R58",
+              "t": "Social post: 1 week",
+              "txt": "1 week",
+              "when": {
+                "d": 7,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "id": "C28",
+              "src": "FLOW + SHEET R58",
+              "t": "Social post: 3 days",
+              "txt": "3 days",
+              "when": {
+                "d": 3,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "id": "C29",
+              "src": "FLOW",
+              "t": "Social post: 1 hour before",
+              "txt": "1 hour before",
+              "when": {
+                "k": "day"
+              }
+            }
+          ]
+        },
+        {
+          "name": "40 days",
+          "steps": [
+            {
+              "c": "EML",
+              "id": "C30",
+              "src": "FLOW 'Speakers Sneek Peak Email'",
+              "t": "Speakers sneak peek email",
+              "txt": "40 days",
+              "when": {
+                "d": 40,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "30 days",
+          "steps": [
+            {
+              "c": "SOC",
+              "flag": "Sheet says 4 weeks out",
+              "id": "C31",
+              "src": "FLOW + SHEET R54",
+              "t": "Members' meet-up social media post",
+              "txt": "30 days",
+              "when": {
+                "d": 30,
+                "k": "before"
+              }
+            },
+            {
+              "c": "CALL",
+              "id": "C32",
+              "src": "FLOW + SHEET R57",
+              "t": "Confirmation call",
+              "txt": "30 days",
+              "when": {
+                "d": 30,
+                "k": "before"
+              }
+            },
+            {
+              "c": "CALL",
+              "id": "C33",
+              "src": "FLOW",
+              "t": "Unregistered member chase-up",
+              "txt": "30 days",
+              "when": {
+                "d": 30,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "3 weeks",
+          "steps": [
+            {
+              "c": "PHY",
+              "flag": "Sheet R59 says 2 weeks out",
+              "id": "C34",
+              "src": "FLOW + SHEET R59",
+              "t": "Name tags",
+              "txt": "3 weeks (marker to confirm)",
+              "when": {
+                "d": 21,
+                "k": "before"
+              }
+            },
+            {
+              "c": "PHY",
+              "flag": "Sheet R60 says 2 weeks out (member's calendar, runsheet, roundtable grid)",
+              "id": "C35",
+              "src": "FLOW + SHEET R60",
+              "t": "Handouts",
+              "txt": "3 weeks (marker to confirm)",
+              "when": {
+                "d": 21,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "flag": "Sheet R61 says 2 weeks out",
+              "id": "C36",
+              "src": "FLOW + SHEET R61",
+              "t": "Promo SMS",
+              "txt": "3 weeks (marker to confirm)",
+              "when": {
+                "d": 21,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SPK",
+              "flag": "Recipient not stated",
+              "id": "C37",
+              "src": "FLOW 'Send Final Reminder'",
+              "t": "Send final reminder (recipient to confirm)",
+              "txt": "3 weeks (marker to confirm)",
+              "when": {
+                "d": 21,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "1 week",
+          "steps": [
+            {
+              "c": "ONL",
+              "id": "C38",
+              "src": "FLOW 'Zoom room checking'",
+              "t": "Zoom room checking",
+              "txt": "1 week (marker to confirm)",
+              "when": {
+                "d": 7,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "The day",
+          "steps": [
+            {
+              "c": "REC",
+              "id": "C39",
+              "src": "FLOW + SHEET R63",
+              "t": "Zoom record",
+              "txt": "the day",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "ONL",
+              "id": "C40",
+              "src": "FLOW 'Set up BO rooms'",
+              "t": "Set up breakout rooms",
+              "txt": "the day",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "LIV",
+              "id": "C41",
+              "src": "FLOW",
+              "t": "Monitor Zoom chat & support email",
+              "txt": "the day",
+              "when": {
+                "k": "day"
+              }
+            }
+          ]
+        },
+        {
+          "name": "1 day after",
+          "steps": [
+            {
+              "c": "REC",
+              "flag": "Sheet R64 says 2–3 days after",
+              "id": "C42",
+              "src": "FLOW + SHEET R64",
+              "t": "Upload recordings to Wistia",
+              "txt": "1 day after",
+              "when": {
+                "d": 1,
+                "k": "after"
+              }
+            },
+            {
+              "c": "REC",
+              "flag": "Sheet R65 says 1–2 days",
+              "id": "C43",
+              "src": "FLOW + SHEET R65",
+              "t": "Upload recordings to members' website",
+              "txt": "1 day after",
+              "when": {
+                "d": 1,
+                "k": "after"
+              }
+            },
+            {
+              "c": "REC",
+              "id": "C44",
+              "src": "FLOW",
+              "t": "Send speaker photos & videos to the speakers",
+              "txt": "1 day after",
+              "when": {
+                "d": 1,
+                "k": "after"
+              }
+            },
+            {
+              "c": "REC",
+              "id": "C45",
+              "src": "FLOW",
+              "t": "Upload photos to Flickr",
+              "txt": "1 day after",
+              "when": {
+                "d": 1,
+                "k": "after"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "conf"
+    },
+    "dd": {
+      "label": "Deep Dive",
+      "notes": [
+        "Medium tier lead time is 5 weeks (LEAD TIME), but the sheet's first Deep Dive tasks are 6 weeks out: lead time to confirm.",
+        "No owners are named in the Deep Dive rows."
+      ],
+      "stages": [
+        {
+          "name": "6 weeks out",
+          "steps": [
+            {
+              "c": "SPK",
+              "desc": "Reach out to speakers in advance to notify about date",
+              "id": "DD01",
+              "src": "SHEET R26",
+              "t": "Confirm speaker & topic",
+              "txt": "6 weeks out",
+              "when": {
+                "d": 42,
+                "k": "before"
+              }
+            },
+            {
+              "c": "GFX",
+              "desc": "Prepare Graphics assets needed for the Deepdive, Including 16x9/Email banners/Holding Slide",
+              "id": "DD02",
+              "src": "SHEET R27",
+              "t": "Graphic assets (16x9, email banners, holding slide)",
+              "txt": "6 weeks out",
+              "when": {
+                "d": 42,
+                "k": "before"
+              }
+            },
+            {
+              "c": "REG",
+              "desc": "Prepare the Registration form in Ontraport",
+              "id": "DD03",
+              "src": "SHEET R28",
+              "t": "Registration form in Ontraport",
+              "txt": "6 weeks out",
+              "when": {
+                "d": 42,
+                "k": "before"
+              }
+            },
+            {
+              "c": "EML",
+              "desc": "Prepare the Email copies/Sequences for the event",
+              "id": "DD04",
+              "src": "SHEET R29",
+              "t": "Email copies: promotional/newsletter, confirmation, reminder",
+              "txt": "6 weeks out",
+              "when": {
+                "d": 42,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Promotion (4 weeks)",
+          "steps": [
+            {
+              "c": "SOC",
+              "desc": "Promote the upcoming Deep Dive on social media once a week (ideally 1 post per week)",
+              "id": "DD05",
+              "src": "SHEET R31",
+              "t": "Social media post: week 1 of 4",
+              "txt": "weekly, 4 weeks",
+              "when": {
+                "d": 28,
+                "k": "before"
+              }
+            },
+            {
+              "c": "REG",
+              "desc": "Update the Landing page with the Speaker Details and Topic. Also Check if the registration form is updated",
+              "id": "DD06",
+              "src": "SHEET R32",
+              "t": "Update landing page (speaker details, topic) and check the rego form",
+              "txt": "4 weeks",
+              "when": {
+                "d": 28,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "desc": "",
+              "id": "DD07",
+              "src": "SHEET R31",
+              "t": "Social media post: week 2 of 4",
+              "txt": "weekly, 4 weeks",
+              "when": {
+                "d": 21,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "desc": "",
+              "id": "DD08",
+              "src": "SHEET R31",
+              "t": "Social media post: week 3 of 4",
+              "txt": "weekly, 4 weeks",
+              "when": {
+                "d": 14,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "desc": "",
+              "id": "DD09",
+              "src": "SHEET R31",
+              "t": "Social media post: week 4 of 4",
+              "txt": "weekly, 4 weeks",
+              "when": {
+                "d": 7,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Day before",
+          "steps": [
+            {
+              "c": "SPK",
+              "desc": "Reach out to the Speaker to check in with them and ask what they need or if they have anything to share during their session",
+              "id": "DD10",
+              "src": "SHEET R33",
+              "t": "Speaker check-in (handouts / links)",
+              "txt": "ideally within the week / day before",
+              "when": {
+                "d": 1,
+                "k": "before"
+              }
+            }
+          ]
+        },
+        {
+          "name": "On the day",
+          "steps": [
+            {
+              "c": "ONL",
+              "id": "DD11",
+              "src": "SHEET R34",
+              "t": "Zoom support: check studio setup (slides, holding slide, audio, video)",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "LIV",
+              "id": "DD12",
+              "src": "SHEET R35",
+              "t": "Zoom support: chat support (questions, resources, handouts, links)",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "LIV",
+              "id": "DD13",
+              "src": "SHEET R36",
+              "t": "Speaker setup / support",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "LIV",
+              "id": "DD14",
+              "src": "SHEET R37",
+              "t": "Support inbox monitor",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "LIV",
+              "id": "DD15",
+              "src": "SHEET R38",
+              "t": "FB page / group monitor",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "LIV",
+              "id": "DD16",
+              "src": "SHEET R39",
+              "t": "Dialpad members support",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "REC",
+              "id": "DD17",
+              "src": "SHEET R40",
+              "t": "Screen recording",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "SOC",
+              "id": "DD18",
+              "src": "SHEET R41",
+              "t": "Social media live posting",
+              "txt": "during",
+              "when": {
+                "k": "day"
+              }
+            }
+          ]
+        },
+        {
+          "name": "After the event",
+          "steps": [
+            {
+              "c": "REC",
+              "flag": "Order to confirm: the sheet has the website upload (1–2 days) before the Wistia edit (2–3 days)",
+              "id": "DD19",
+              "src": "SHEET R44",
+              "t": "Upload recording with transcript to website",
+              "txt": "1–2 days after",
+              "when": {
+                "d": 2,
+                "k": "after"
+              }
+            },
+            {
+              "c": "REC",
+              "id": "DD20",
+              "src": "SHEET R43",
+              "t": "Edit screen recording & upload to Wistia",
+              "txt": "2–3 days after",
+              "when": {
+                "d": 3,
+                "k": "after"
+              }
+            },
+            {
+              "c": "SOC",
+              "flag": "Timing to confirm: 'recap for the week' (set to 7 days after)",
+              "id": "DD21",
+              "src": "SHEET R42",
+              "t": "Social media recap post",
+              "txt": "recap for the week",
+              "when": {
+                "d": 7,
+                "k": "after"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "dd",
+      "yearly": [
+        {
+          "src": "SHEET R30",
+          "t": "Zoom meeting room set up in Dale's Zoom account",
+          "when": "start of the year"
+        }
+      ]
+    },
+    "ww": {
+      "label": "Workshop Wednesday (monthly)",
+      "monthly": true,
+      "notes": [
+        "One project per month (not per Wednesday) keeps the volume down: month set-up once, then a short checklist per session.",
+        "Yearly set-up items are listed but not generated per month."
+      ],
+      "stages": [
+        {
+          "name": "Month set-up",
+          "scope": "month",
+          "steps": [
+            {
+              "c": "LST",
+              "id": "WM01",
+              "owner": "Dale",
+              "src": "SHEET R12",
+              "t": "Monthly member's update video (Dale) mentions the month's WW dates",
+              "txt": "every 26th of the month",
+              "when": {
+                "k": "prev26"
+              }
+            },
+            {
+              "c": "LST",
+              "flag": "5 weeks out is longer than the Small tier's 4-week lead time",
+              "id": "WM02",
+              "src": "SHEET R19",
+              "t": "Add the month's sessions to the BB Members events page",
+              "txt": "5 weeks out",
+              "when": {
+                "d": 35,
+                "k": "first"
+              }
+            },
+            {
+              "c": "EML",
+              "id": "WM03",
+              "src": "SHEET R20",
+              "t": "Newsletter email creation",
+              "txt": "4 weeks out ('created at the start of each month')",
+              "when": {
+                "d": 28,
+                "k": "first"
+              }
+            },
+            {
+              "c": "GFX",
+              "id": "WM04",
+              "owner": "Graphic Designer",
+              "src": "SHEET R11",
+              "t": "Main banner graphics: bulk for the month",
+              "txt": "3 weeks (as soon as speaker names & topics are available)",
+              "when": {
+                "d": 21,
+                "k": "first"
+              }
+            },
+            {
+              "c": "GFX",
+              "id": "WM05",
+              "owner": "Albert",
+              "src": "SHEET R21",
+              "t": "Email banner graphics (events page and email banners)",
+              "txt": "2 weeks out",
+              "when": {
+                "d": 14,
+                "k": "first"
+              }
+            },
+            {
+              "c": "SOC",
+              "flag": "Timing not specified in the sheet",
+              "id": "WM06",
+              "src": "SHEET R23",
+              "t": "Social media reminder: start of month",
+              "txt": "start of week and month (no exact timing)",
+              "when": {
+                "k": "month1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Each session",
+          "scope": "session",
+          "steps": [
+            {
+              "c": "SPK",
+              "desc": "Send the speaker an email with the full details, their topic, the date and time, and confirm their attendance",
+              "id": "WS01",
+              "src": "SHEET R9",
+              "t": "Speaker email confirmation & lock-in",
+              "txt": "4 weeks out",
+              "when": {
+                "d": 28,
+                "k": "before"
+              }
+            },
+            {
+              "c": "LST",
+              "flag": "Sheet marks this 'Systems: NO' and the description is cut off",
+              "id": "WS02",
+              "src": "SHEET R22",
+              "t": "Update the TeamBrain database with this session's details",
+              "txt": "4 weeks out",
+              "when": {
+                "d": 28,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SPK",
+              "flag": "Only in the 'Test' sheet, not Sheet1: confirm it's current",
+              "id": "WS03",
+              "src": "TEST R3",
+              "t": "Speaker email reminder",
+              "txt": "2 weeks out",
+              "when": {
+                "d": 14,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SPK",
+              "id": "WS04",
+              "src": "SHEET R10",
+              "t": "Speaker final reminder (ask for handouts / special requests)",
+              "txt": "1 week out",
+              "when": {
+                "d": 7,
+                "k": "before"
+              }
+            },
+            {
+              "c": "SOC",
+              "flag": "Timing not specified in the sheet",
+              "id": "WS05",
+              "src": "SHEET R23",
+              "t": "Social media reminder: start of the session's week",
+              "txt": "start of week (no exact timing)",
+              "when": {
+                "d": 2,
+                "k": "before"
+              }
+            },
+            {
+              "c": "ONL",
+              "id": "WS06",
+              "owner": "Zoom master",
+              "src": "WWF 'During Event'",
+              "t": "Zoom master tests with host & speaker (ask for links)",
+              "txt": "during event",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "LIV",
+              "id": "WS07",
+              "src": "WWF 'During Event'",
+              "t": "Monitor support email & social media (FB group) for inquiries",
+              "txt": "during event",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "REC",
+              "id": "WS08",
+              "owner": "Zoom master & Zoom support (WWF)",
+              "src": "SHEET R15 + WWF",
+              "t": "Record the session (and back up the recording)",
+              "txt": "during the event",
+              "when": {
+                "k": "day"
+              }
+            },
+            {
+              "c": "REC",
+              "flag": "The WW flowchart says 'Upload recording to Gdrive' instead: confirm which is current",
+              "id": "WS09",
+              "src": "SHEET R17",
+              "t": "Upload recording to Wistia",
+              "txt": "24 hours after",
+              "when": {
+                "d": 1,
+                "k": "after"
+              }
+            },
+            {
+              "c": "REC",
+              "id": "WS10",
+              "src": "SHEET R16",
+              "t": "Upload to the Workshop Wednesday page (members website)",
+              "txt": "24 hours after",
+              "when": {
+                "d": 1,
+                "k": "after"
+              }
+            },
+            {
+              "c": "REC",
+              "flag": "Uscreen / Bizversity is being decommissioned (Project Hub project): confirm before using",
+              "id": "WS11",
+              "src": "SHEET R18",
+              "t": "Upload to Uscreen (Bizversity app)",
+              "txt": "24 hours after",
+              "when": {
+                "d": 1,
+                "k": "after"
+              }
+            },
+            {
+              "c": "SOC",
+              "id": "WS12",
+              "src": "WWF 'Post Event'",
+              "t": "Social media posting (after the session)",
+              "txt": "24–48 hours post event",
+              "when": {
+                "d": 2,
+                "k": "after"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "ww",
+      "yearly": [
+        {
+          "src": "SHEET R13",
+          "t": "Zoom meeting created for the year, recurring every Wednesday",
+          "when": "start of the year"
+        },
+        {
+          "src": "SHEET R14",
+          "t": "Zoom link assigned to the bit.ly shortlink (bburl.co/workshopwednesday)",
+          "when": "start of the year"
+        },
+        {
+          "src": "SHEET R22",
+          "t": "TeamBrain database with all dates & details of every session",
+          "when": "start of the year"
+        },
+        {
+          "src": "WWF",
+          "t": "EA outlines all WW for the year → Dale fills in topics → topics list to EA → email speakers to confirm",
+          "when": "Q4 of previous year"
+        },
+        {
+          "src": "WWF",
+          "t": "EA updates WW docs & Infinity WW list → topic list to copywriter → topics to GD & Irvin for assets",
+          "when": "Q1 of current year"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": "2026-12-02",
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": "2026-12-02",
+    "personId": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Decide whether Finn or Rodney is in the studio with Dale on Wednesday"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:25:59.938Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Removed this task"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84",
+  "priority": "normal",
+  "projectId": null,
+  "removed": true,
+  "removedAt": "2026-12-01T07:25:59.938Z",
+  "removedBy": "Monica (Admin)",
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Decide whether Finn or Rodney is in the studio with Dale on Wednesday",
+  "updatedAt": "2026-12-01T07:25:59.938Z",
+  "updatedBy": "Monica (Admin)"
+}

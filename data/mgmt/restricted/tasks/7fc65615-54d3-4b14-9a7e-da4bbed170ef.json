@@ -1,0 +1,30 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T02:07:22.051841+00:00",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "One email to Tracy and Dale together: total revenue collected, the commission percentage, the amount payable. Tracy replies and sends an invoice with 10-day terms.",
+  "due": "2027-02-04",
+  "followUp": null,
+  "hub": {
+    "description": "One email to Tracy and Dale together: total revenue collected, the commission percentage, the amount payable. Tracy replies and sends an invoice with 10-day terms.",
+    "due": "2027-02-04",
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Q2: email Tracy (cc Dale) the Nov 2026–Jan 2027 total collected and the commission due, and ask for her invoice"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": "f5ae8c69-fe00-4f3a-b197-0f5e56041df6",
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Q2: email Tracy (cc Dale) the Nov 2026–Jan 2027 total collected and the commission due, and ask for her invoice",
+  "viaProject": true
+}

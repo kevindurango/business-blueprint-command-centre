@@ -1,0 +1,2028 @@
+<title>Project Hub Command Centre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+  /* One app, two views: Admin (team overview, person views, task controls, workload, check-ins, meeting inbox)
+     and Team (one person's worklist, focus and check-in). Brand: businessblueprint.com navy/blue/aqua/coral, Barlow as the DIN stand-in. */
+  :root {
+    --bg: #f3f6f9; --surface: #ffffff; --surface-2: #f8fafc; --fg: #0f2138; --navy: #00254c; --muted: #5b6b7f; --line: #dde3ea;
+    --accent: #0069b4; --accent-soft: #e3eef8; --aqua: #00a7c4; --coral-a: #f3554e; --coral-b: #fb3b7d;
+    --band: #00254c; --band-fg: #ffffff; --band-muted: #a9bdd3;
+    --critical: #c0262d; --critical-soft: #fde8e8; --high: #c2410c; --high-soft: #fdeee4;
+    --st-new: #c3cfdc; --st-new-soft: #ffffff; --st-new-fg: #4b5c70;
+    --st-prog: #e8a200; --st-prog-soft: #fff6dc; --st-prog-fg: #7a5200;
+    --st-block: #e5413b; --st-block-soft: #fde9e7; --st-block-fg: #a61f22;
+    --st-done: #1f9d6b; --st-done-soft: #e2f4ec; --st-done-fg: #12603f;
+    --load-light: #1f9d6b; --load-mod: #e8a200; --load-heavy: #e5413b; --load-none: #c3cfdc;
+    --proto: #fff6dc; --proto-fg: #6b4a00;
+    --font-display: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif;
+    --font-body: "Barlow", "DIN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #08131f; --surface: #0f2033; --surface-2: #0c1a2a; --fg: #e8eef5; --navy: #e8eef5; --muted: #93a4b8; --line: #22374f;
+      --accent: #4aa8ea; --accent-soft: #12304d; --aqua: #33c9e3; --band: #001a36; --band-fg: #ffffff; --band-muted: #8aa3bf;
+      --critical: #ff7a72; --critical-soft: #3d1a1a; --high: #ff9a5c; --high-soft: #3a2414;
+      --st-new: #3a5068; --st-new-soft: #0f2033; --st-new-fg: #a9b8c9; --st-prog: #f2b733; --st-prog-soft: #2e2510; --st-prog-fg: #f6cf72;
+      --st-block: #ff6a5f; --st-block-soft: #3a1918; --st-block-fg: #ff9b93; --st-done: #3cc48c; --st-done-soft: #0f2e22; --st-done-fg: #7fe0b5;
+      --load-light: #3cc48c; --load-mod: #f2b733; --load-heavy: #ff6a5f; --load-none: #3a5068; --proto: #2e2510; --proto-fg: #f6cf72;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #08131f; --surface: #0f2033; --surface-2: #0c1a2a; --fg: #e8eef5; --navy: #e8eef5; --muted: #93a4b8; --line: #22374f;
+    --accent: #4aa8ea; --accent-soft: #12304d; --aqua: #33c9e3; --band: #001a36; --band-fg: #ffffff; --band-muted: #8aa3bf;
+    --critical: #ff7a72; --critical-soft: #3d1a1a; --high: #ff9a5c; --high-soft: #3a2414;
+    --st-new: #3a5068; --st-new-soft: #0f2033; --st-new-fg: #a9b8c9; --st-prog: #f2b733; --st-prog-soft: #2e2510; --st-prog-fg: #f6cf72;
+    --st-block: #ff6a5f; --st-block-soft: #3a1918; --st-block-fg: #ff9b93; --st-done: #3cc48c; --st-done-soft: #0f2e22; --st-done-fg: #7fe0b5;
+    --load-light: #3cc48c; --load-mod: #f2b733; --load-heavy: #ff6a5f; --load-none: #3a5068; --proto: #2e2510; --proto-fg: #f6cf72;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .f2 label > select, .f2 label > input { width: 100%; min-width: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+  .gut { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .band { background: var(--band); color: var(--band-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px);
+          border-bottom: 4px solid transparent; border-image: linear-gradient(90deg, var(--coral-a), var(--coral-b)) 1; }
+  .band-inner { padding-block: 12px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .bb-logo { height: 26px; width: auto; display: block; max-width: 100%; }
+  .band .bb-logo .st0 { fill: #ffffff; }
+  .band-tag { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; font-weight: 600; color: var(--band-muted); flex: 1; min-width: 120px; }
+  .modes { display: inline-flex; background: rgba(255,255,255,.1); border-radius: 10px; padding: 3px; gap: 2px; }
+  .modes button { font: inherit; font-weight: 600; font-size: .9rem; border: 0; background: transparent; color: var(--band-fg); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+  .modes button[aria-pressed="true"] { background: #ffffff; color: #00254c; }
+  .proto { background: var(--proto); color: var(--proto-fg); font-size: .82rem; }
+  .proto .gut { padding-block: 7px; display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; }
+  .proto b { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+  .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+
+  main { padding-block: 18px 64px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; color: var(--navy); text-transform: uppercase; letter-spacing: .01em; }
+  h1 { font-size: 2rem; line-height: 1.05; font-weight: 700; }
+  h2 { font-size: 1.25rem; font-weight: 700; }
+  h3 { font-size: 1.02rem; font-weight: 700; }
+  .ul { background: linear-gradient(90deg, var(--coral-a), var(--coral-b)) left bottom / 100% 4px no-repeat; padding-bottom: 2px; }
+  .muted { color: var(--muted); }
+  .small { font-size: .85rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: var(--accent); font-weight: 600; }
+  .stack { display: grid; gap: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .between { justify-content: space-between; }
+  .section { margin-top: 26px; display: grid; gap: 10px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+  .empty { border: 1px dashed var(--line); border-radius: 12px; padding: 16px; color: var(--muted); }
+
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; }
+  .tabs button { font: inherit; font-weight: 600; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 12px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .tabs button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--accent); }
+  .count { display: inline-block; min-width: 1.4em; text-align: center; font-size: .75rem; padding: 0 5px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 4px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .kpi .n { font-family: var(--font-display); font-size: 2rem; line-height: 1; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .kpi .l { font-size: .8rem; color: var(--muted); }
+  .kpi.warn .n { color: var(--st-block-fg); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .pcard { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; display: grid; gap: 8px; min-width: 0; }
+  .pcard:hover { border-color: var(--accent); }
+  .pcard:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pname { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; }
+  .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
+  .bar span { display: block; }
+  .seg-ns { background: var(--st-new); } .seg-ip { background: var(--st-prog); } .seg-bl { background: var(--st-block); } .seg-dn { background: var(--st-done); }
+  .nums { display: flex; gap: 10px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .nums b { color: var(--fg); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+  .st-not_started { background: var(--st-new-soft); border-color: var(--st-new); color: var(--st-new-fg); }
+  .st-in_progress { background: var(--st-prog-soft); border-color: var(--st-prog); color: var(--st-prog-fg); }
+  .st-blocked { background: var(--st-block-soft); border-color: var(--st-block); color: var(--st-block-fg); }
+  .st-done { background: var(--st-done-soft); border-color: var(--st-done); color: var(--st-done-fg); }
+  .pr-critical { background: var(--navy); color: var(--surface); }
+  .pr-high { background: var(--accent-soft); color: var(--accent); }
+  .pr-low { background: var(--surface-2); color: var(--muted); border-color: var(--line); }
+  .b-due-late { background: var(--critical-soft); color: var(--critical); }
+  .b-plain { background: var(--surface-2); color: var(--muted); border-color: var(--line); }
+  .b-mgmt { background: var(--surface-2); color: var(--fg); border: 1px dashed var(--muted); }
+  .b-new { background: var(--accent-soft); color: var(--accent); }
+  .b-sched { background: var(--surface-2); color: var(--accent); border: 1px dashed var(--accent); }
+  .load { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .load-none { color: var(--muted); } .load-light { color: var(--load-light); } .load-mod { color: var(--st-prog-fg); } .load-heavy { color: var(--st-block-fg); }
+  .lbar { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; min-width: 80px; }
+  .lbar span { display: block; height: 100%; }
+
+  /* Task rows */
+  .tasks { display: grid; gap: 8px; }
+  .task { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--st-new); border-radius: 10px; min-width: 0; position: relative; }
+  .task.admin .task-head { padding-right: 104px; }
+  .qrm { position: absolute; top: 9px; right: 32px; font: inherit; font-size: .78rem; font-weight: 600; padding: 3px 9px; border-radius: 7px;
+         border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; z-index: 1; }
+  .qrm:hover { color: var(--st-block-fg); border-color: var(--st-block); }
+  .removed-list .rrow { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .removed-list .rrow:last-child { border-bottom: 0; }
+  .task.s-in_progress { border-left-color: var(--st-prog); } .task.s-blocked { border-left-color: var(--st-block); background: var(--st-block-soft); }
+  .task.s-done { border-left-color: var(--st-done); opacity: .85; }
+  .task-head { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 12px; cursor: pointer; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; }
+  .task-title { font-weight: 600; overflow-wrap: anywhere; }
+  .task.s-done .task-title { text-decoration: line-through; text-decoration-color: var(--muted); }
+  .task-meta { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+  .chev { color: var(--muted); font-size: .8rem; padding-top: 2px; }
+  .task-body { border-top: 1px solid var(--line); padding: 12px; display: grid; gap: 12px; }
+  .desc { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: .88rem; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .controls { display: grid; gap: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .controls .lbl { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .sbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sbtn { font: inherit; font-size: .85rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+  .sbtn[aria-pressed="true"].st-not_started { background: var(--st-new-soft); border-color: var(--st-new-fg); }
+  .sbtn[aria-pressed="true"].st-in_progress { background: var(--st-prog); border-color: var(--st-prog); color: #2a1d00; }
+  .sbtn[aria-pressed="true"].st-blocked { background: var(--st-block); border-color: var(--st-block); color: #fff; }
+  .sbtn[aria-pressed="true"].st-done { background: var(--st-done); border-color: var(--st-done); color: #fff; }
+  .sbtn:not([aria-pressed="true"]) { background: var(--surface); border-color: var(--line); color: var(--fg); }
+  .btn { font: inherit; font-weight: 600; font-size: .88rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: var(--surface); cursor: pointer; }
+  .btn.ghost { background: var(--surface); color: var(--navy); border-color: var(--line); }
+  .btn.done { background: var(--st-done); border-color: var(--st-done); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  input[type=text], input[type=date], select, textarea { font: inherit; font-size: .9rem; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); max-width: 100%; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; }
+  .f2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .f2 label, .field { display: grid; gap: 4px; font-size: .82rem; font-weight: 600; color: var(--muted); min-width: 0; }
+  .f2 label > *, .field > * { font-weight: 400; color: var(--fg); }
+  .notes { display: grid; gap: 6px; }
+  .note { font-size: .88rem; background: var(--surface-2); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+  .note.internal { border: 1px dashed var(--muted); }
+  .note .who { font-size: .76rem; color: var(--muted); }
+  .log { font-size: .8rem; color: var(--muted); display: grid; gap: 2px; }
+  .changed { font-size: .76rem; color: var(--accent); font-weight: 600; }
+
+  /* People view */
+  .split { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: start; }
+  .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px; max-height: calc(100vh - 40px); overflow: auto; }
+  .rail button { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; font: inherit; background: none; border: 0; border-radius: 8px; padding: 8px 10px; cursor: pointer; color: var(--fg); }
+  .rail button[aria-current="true"] { background: var(--accent-soft); }
+  .rail .rn { font-weight: 600; font-size: .9rem; }
+  .rail .rs { font-size: .75rem; color: var(--muted); grid-column: 1 / -1; }
+  .rail-select { display: none; }
+  .phead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+
+  .focus { display: grid; gap: 8px; }
+  .fitem { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .fnum { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1; color: var(--coral-a); min-width: 1.2em; }
+  .why { font-size: .78rem; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; } th.num { text-align: right; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--surface-2); }
+  td.wrap { white-space: normal; min-width: 200px; }
+
+  .mood { display: flex; gap: 4px; flex-wrap: wrap; }
+  .mood button { font: inherit; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; font-weight: 600; }
+  .mood button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .callout { font-size: .84rem; background: var(--accent-soft); color: var(--fg); border-radius: 10px; padding: 10px 12px; }
+  .flash { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--navy); color: var(--surface); padding: 10px 16px; border-radius: 10px; font-size: .9rem; z-index: 20; max-width: calc(100% - 32px); }
+  details.about { margin-top: 30px; }
+  details.about summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  ul.clean { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+  @media (max-width: 820px) {
+    .split { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .rail-select { display: block; }
+    .cols2 { grid-template-columns: 1fr; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+
+<header class="band">
+  <div class="gut band-inner">
+    <svg class="bb-logo" role="img" aria-label="Business Blueprint" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1362.1 248.5" style="enable-background:new 0 0 1362.1 248.5;" xml:space="preserve"> <style type="text/css"> .bb-logo .st0{fill:#00254C;} .bb-logo .st1{fill:url(#SVGID_1_);} .bb-logo .st2{fill:url(#SVGID_2_);} .bb-logo .st3{fill:url(#SVGID_3_);} .bb-logo .st4{fill:url(#SVGID_4_);} .bb-logo .st5{fill:url(#SVGID_5_);} .bb-logo .st6{fill:url(#SVGID_6_);} .bb-logo .st7{fill:url(#SVGID_7_);} .bb-logo .st8{fill:url(#SVGID_8_);} .bb-logo .st9{fill:url(#SVGID_9_);} .bb-logo .st10{fill:url(#SVGID_10_);} .bb-logo .st11{fill:url(#SVGID_11_);} </style> <g> <g> <path class="st0" d="M1326.3,47.6c-6.8,0-12.3-5.5-12.3-12.3c0-6.8,5.5-12.3,12.3-12.3s12.3,5.5,12.3,12.3 C1338.6,42.1,1333.1,47.6,1326.3,47.6z M1326.3,24.1c-6.2,0-11.2,5-11.2,11.2c0,6.2,5,11.2,11.2,11.2s11.2-5,11.2-11.2 C1337.5,29.1,1332.5,24.1,1326.3,24.1z"/> </g> <g> <path class="st0" d="M1328.5,41l-2.4-4.9h-2.2V41h-1.8V29.4h4.5c2.2,0,3.6,1.4,3.6,3.4c0,1.7-1,2.7-2.3,3.1l2.7,5.1H1328.5z M1326.5,31h-2.6v3.6h2.6c1.2,0,2-0.7,2-1.8C1328.5,31.7,1327.7,31,1326.5,31z"/> </g> </g> <g> <g> <linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="1346.1552" y1="93.5606" x2="676.2621" y2="219.6581"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st1" d="M1293.6,41c3.9,0,5,1.9,5.6,5.2l2.1,12.6c0.6,3.3,1.9,3.9,5,3.9h16.1c2.5,0,3.9,1.4,3.9,3.9v16.3 c0,2.5-1.4,3.9-3.9,3.9h-17.6c-1.4,0-2.3,0.8-2.3,2.3v39.3c0,5.2,1.7,10.5,12.4,10.5c6.4,0,7.9-1,11.2-1c1.5,0,2.7,1.4,2.9,3.5 l1.9,14.7c0.4,3.1-0.9,4.8-4.1,6c-6.3,2.3-12.4,2.7-16.1,2.7c-29.3,0-35.8-12.2-35.8-33.3V44.3c0-1.7,1.2-3.3,3.3-3.3H1293.6z"/> <linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="1324.5503" y1="-21.2157" x2="654.6572" y2="104.8819"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st2" d="M668.7,67.7c0-29.2,7.9-42.4,41.3-42.4c29.1,0,44,11.6,44,33.5c0,15.1-5.2,23.4-14.5,29.3v0.6 c12.4,5,19.8,14.9,19.8,34.3c0,25.6-15.1,39.9-42.4,39.9h-29.1c-11.8,0-19-8.7-19-18V67.7z M709.2,82.6c11.2,0,15.7-5.2,15.7-16.3 c0-10.3-4.8-14.7-14.7-14.7c-9.1,0-12.4,4.1-12.4,12.2v15.9c0,1.7,1.2,2.9,3.1,2.9H709.2z M712.7,136.5c11.4,0,16.3-5.6,16.3-16.3 c0-11.8-6.4-16.1-16.5-16.1h-11.6c-1.6,0-3.1,1.2-3.1,2.9v26.7c0,1.7,1.7,2.7,3.1,2.7H712.7z"/> <linearGradient id="SVGID_3_" gradientUnits="userSpaceOnUse" x1="1327.1002" y1="-7.6688" x2="657.2072" y2="118.4287"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st3" d="M791.4,27.2c2.5,0,3.9,1.4,3.9,3.9v127.9c0,2.5-1.4,3.9-3.9,3.9h-19.6c-2.5,0-3.9-1.4-3.9-3.9V31.1 c0-2.5,1.4-3.9,3.9-3.9H791.4z"/> <linearGradient id="SVGID_4_" gradientUnits="userSpaceOnUse" x1="1332.2478" y1="19.6774" x2="662.3547" y2="145.775"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st4" d="M883,62.7c2.5,0,3.9,1.4,3.9,3.9v54.8c0,32.2-10.1,43.4-39.7,43.4c-29.8,0-40.3-11.2-40.3-43.4V66.5 c0-2.5,1.4-3.9,3.9-3.9h19.8c2.5,0,3.9,1.4,3.9,3.9v58.7c0,11,3.5,14.3,12.8,14.3c9.1,0,12-3.3,12-14.3V66.5 c0-2.5,1.4-3.9,3.9-3.9H883z"/> <linearGradient id="SVGID_5_" gradientUnits="userSpaceOnUse" x1="1335.7712" y1="38.3958" x2="665.8782" y2="164.4933"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st5" d="M972.9,150.8c1,3.9-0.4,7.4-3.9,9.1c-4.8,2.7-15.9,4.5-28.7,4.5c-29.8,0-43.6-13.4-43.6-51.9 c0-39.1,14.9-51.7,42.2-51.7c25.6,0,38,14.5,38,40.7v8.5c0,10.9-4.7,15.1-15.1,15.1h-36c-1.2,0-1.5,0.4-1.5,1.4v0.6 c0,8.5,4.3,13.4,18.2,13.4c12.2,0,20-3.1,23.4-3.1c2.1,0,3.7,1.2,4.3,3.7L972.9,150.8z M950.4,104.3c1.5,0,1.9-0.8,1.9-1.9 c0-13-4.7-17.6-13-17.6c-9.5,0-15.1,4.5-15.1,17.6c0,1.4,0.6,1.9,1.9,1.9H950.4z"/> <linearGradient id="SVGID_6_" gradientUnits="userSpaceOnUse" x1="1341.1545" y1="66.9949" x2="671.2615" y2="193.0924"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st6" d="M1079.7,92.5c0-24.4,8.7-31.8,27.7-31.8c10.7,0,17.6,1.3,22.3,2.7c4.9,1.5,6.2,3.5,4.8,9.1l-1.7,10.1 c-0.4,2.5-1.7,4.1-3.9,4.1c-3.3,0-7.9-1-13.2-1c-7,0-8.5,2.7-8.5,10.3v63.7c0,1.5-1.2,3.1-3.3,3.1H1083c-2.1,0-3.3-1.6-3.3-3.1 V92.5z"/> <linearGradient id="SVGID_7_" gradientUnits="userSpaceOnUse" x1="1345.7489" y1="91.4019" x2="675.8558" y2="217.4995"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st7" d="M1182.4,97.9c0-21.5,5.6-37.2,40.7-37.2c34.9,0,40.3,15.7,40.3,37.2v61.8c0,1.5-1,3.1-3.3,3.1h-20.9 c-2.7,0-3.3-1.5-3.3-3.1v-59.7c0-11.8-3.9-14.1-12.8-14.1c-8.7,0-13.2,2.3-13.2,14.1v59.7c0,1.9-1.2,3.1-3.1,3.1h-21.3 c-1.9,0-3.1-1.2-3.1-3.1V97.9z"/> <linearGradient id="SVGID_8_" gradientUnits="userSpaceOnUse" x1="1343.0475" y1="77.0509" x2="673.1545" y2="203.1485"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st8" d="M1170.4,74.1c0,0,0-14.4-13.9-14.3h-0.2c0,0-13.9,0-13.9,14.3v1v36.5v47.3c0,2.7,1.2,3.9,3.3,3.9h20.9 c2.7,0,3.9-1.2,3.9-3.9V75.1c0,0,0,0,0,0V74.1z"/> <linearGradient id="SVGID_9_" gradientUnits="userSpaceOnUse" x1="1340.3002" y1="62.4555" x2="670.4071" y2="188.553"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st9" d="M1028.2,60.7c-28.8,0.2-41.8,14.9-41.8,40.3v59.9v6.8v6.2c0,0,0,14.1,13.7,14h0.2c0,0,13.7,0,13.7-14v-10.6 c0-1,0.6-1.5,1.4-1.5c1,0,7.2,2.9,17.1,2.9c24.5,0,37.6-18.7,37.6-52.3C1070,77,1059.4,60.5,1028.2,60.7 M1025.4,139.6 c-9.2,0-11.6-1.9-11.6-9v-24.6c0-14.9,3.2-20.1,14-20.1c10.8,0,14,4.3,14,26.5C1041.9,133.8,1037.9,139.6,1025.4,139.6"/> <linearGradient id="SVGID_10_" gradientUnits="userSpaceOnUse" x1="1355.0483" y1="140.8058" x2="685.1553" y2="266.9033"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st10" d="M1002.2,194H998c0,0-11.6,0-11.6,12v3.2c0,0,0,12,11.6,12h4.2c0,0,11.6,0,11.7-12l0-3.2 C1013.8,206,1013.8,194,1002.2,194"/> </g> <path class="st0" d="M31,68c0-29.3,7.9-42.4,41.3-42.4c29.1,0,44,11.6,44,33.5c0,15.1-5.2,23.4-14.5,29.3V89 c12.4,5,19.8,14.9,19.8,34.3c0,25.6-15.1,39.9-42.4,39.9H50c-11.8,0-19-8.7-19-18V68z M71.5,82.9c11.2,0,15.7-5.2,15.7-16.3 c0-10.3-4.8-14.7-14.7-14.7c-9.1,0-12.4,4.1-12.4,12.2V80c0,1.7,1.2,2.9,3.1,2.9H71.5z M75,136.8c11.4,0,16.3-5.6,16.3-16.3 c0-11.8-6.4-16.1-16.5-16.1H63.2c-1.5,0-3.1,1.2-3.1,2.9v26.7c0,1.7,1.7,2.7,3.1,2.7H75z"/> <path class="st0" d="M205.2,60.7c2.5,0,3.9,1.4,3.9,3.9v54.8c0,32.2-10.1,43.4-39.7,43.4c-29.8,0-40.3-11.2-40.3-43.4V64.6 c0-2.5,1.4-3.9,3.9-3.9h19.8c2.5,0,3.9,1.4,3.9,3.9v58.7c0,11.1,3.5,14.3,12.8,14.3c9.1,0,12-3.3,12-14.3V64.6 c0-2.5,1.4-3.9,3.9-3.9H205.2z"/> <path class="st0" d="M236.4,115.3c-11-5.1-18.8-11.2-18.8-28.5c0-21.2,12.3-28.1,36.8-28.1c11.4,0,22.7,1.3,27.3,3.1 c1.9,0.8,3.3,2.9,2.7,6l-1.9,11.6c-0.4,2.7-1,4.1-3.9,4.1c-3.9,0-13.4-1.8-21.9-1.8c-7.5,0-11.8,1.5-11.8,6.4 c0,5.6,6,7.1,14.1,10.7l9.3,4.3c12.3,5.6,18.8,11.2,18.8,28.3c0,21.1-11.4,31.4-39.9,31.4c-7.2,0-20-1.4-24.4-2.5 c-3.1-0.8-4.5-3.1-4.1-6.2l1.7-14c0.2-1.7,1.2-2.7,2.9-2.7c3.1,0,10.5,1.7,22.1,1.7c11.4,0,14.5-2.7,14.5-7.4 c0-5-3.3-6.6-10.9-10.3L236.4,115.3z"/> <path class="st0" d="M335,97.9c0-21.5,5.6-37.2,40.7-37.2c34.9,0,40.3,15.7,40.3,37.2v61.8c0,1.5-1,3.1-3.3,3.1h-20.9 c-2.7,0-3.3-1.6-3.3-3.1V100c0-11.8-3.9-14.1-12.8-14.1c-8.7,0-13.2,2.3-13.2,14.1v59.7c0,1.9-1.2,3.1-3.1,3.1h-21.3 c-1.9,0-3.1-1.2-3.1-3.1V97.9z"/> <path class="st0" d="M500.3,149.2c1,3.9-0.4,7.4-3.9,9.1c-4.8,2.7-15.9,4.5-28.7,4.5c-29.8,0-43.6-13.4-43.6-51.9 c0-39.2,14.9-51.7,42.3-51.7c25.6,0,38,14.5,38,40.7v8.5c0,10.9-4.6,15.1-15.1,15.1h-36c-1.2,0-1.5,0.4-1.5,1.4v0.6 c0,8.5,4.3,13.4,18.2,13.4c12.2,0,20-3.1,23.5-3.1c2.1,0,3.7,1.2,4.3,3.7L500.3,149.2z M477.8,102.7c1.6,0,1.9-0.8,1.9-1.9 c0-13-4.7-17.6-13-17.6c-9.5,0-15.1,4.5-15.1,17.6c0,1.4,0.6,1.9,1.9,1.9H477.8z"/> <path class="st0" d="M530.3,115.3c-11-5.1-18.8-11.2-18.8-28.5c0-21.2,12.3-28.1,36.8-28.1c11.4,0,22.7,1.3,27.3,3.1 c2,0.8,3.3,2.9,2.7,6l-1.9,11.6c-0.4,2.7-1,4.1-3.9,4.1c-3.9,0-13.4-1.8-21.9-1.8c-7.5,0-11.8,1.5-11.8,6.4c0,5.6,6,7.1,14.1,10.7 l9.3,4.3c12.3,5.6,18.8,11.2,18.8,28.3c0,21.1-11.4,31.4-39.9,31.4c-7.2,0-19.9-1.4-24.4-2.5c-3.1-0.8-4.5-3.1-4.1-6.2l1.7-14 c0.2-1.7,1.2-2.7,2.9-2.7c3.1,0,10.5,1.7,22.1,1.7c11.4,0,14.5-2.7,14.5-7.4c0-5-3.3-6.6-10.9-10.3L530.3,115.3z"/> <path class="st0" d="M603.8,115.3c-11-5.1-18.8-11.2-18.8-28.5c0-21.2,12.3-28.1,36.8-28.1c11.4,0,22.7,1.3,27.3,3.1 c2,0.8,3.3,2.9,2.7,6L650,79.5c-0.4,2.7-1,4.1-3.9,4.1c-3.9,0-13.4-1.8-21.9-1.8c-7.5,0-11.8,1.5-11.8,6.4c0,5.6,6,7.1,14.2,10.7 l9.3,4.3c12.3,5.6,18.8,11.2,18.8,28.3c0,21.1-11.4,31.4-39.9,31.4c-7.2,0-20-1.4-24.4-2.5c-3.1-0.8-4.5-3.1-4.1-6.2l1.7-14 c0.2-1.7,1.2-2.7,2.9-2.7c3.1,0,10.5,1.7,22.1,1.7c11.4,0,14.5-2.7,14.5-7.4c0-5-3.2-6.6-10.8-10.3L603.8,115.3z"/> <path class="st0" d="M309.7,60.7h-0.2c0,0-14.1,0-14.1,14.5v38c0,0,0,0.1,0,0.2v45.8c0,2.5,1.2,3.6,3.3,3.6h21.2 c2.7,0,3.9-1.1,3.9-3.6v-46V81.3v-6.1C323.8,75.2,323.8,60.7,309.7,60.7"/> <path class="st0" d="M311.7,22.1h-4.3c0,0-12,0-12.1,12.4l0,3.3c0,0,0,12.4,12,12.4h4.3c0,0,12,0,12-12.4v-3.3 C323.8,34.5,323.8,22.1,311.7,22.1"/> <linearGradient id="SVGID_11_" gradientUnits="userSpaceOnUse" x1="1333.8551" y1="6.0376" x2="643.2742" y2="123.2689"> <stop offset="0" style="stop-color:#00BDDD"/> <stop offset="1" style="stop-color:#0076C0"/> </linearGradient> <path class="st11" d="M1158.5,22.1h-4.3c0,0-12,0-12.1,12.4l0,3.3c0,0,0,12.4,12,12.4h4.3c0,0,12,0,12-12.4v-3.3 C1170.5,34.5,1170.5,22.1,1158.5,22.1"/> </g> </svg>
+    <span class="band-tag">Command Centre</span>
+    <div class="modes" role="group" aria-label="View">
+      <button type="button" data-act="mode" data-v="admin" aria-pressed="true">Admin</button>
+      <button type="button" data-act="mode" data-v="team" aria-pressed="false">Team view</button>
+    </div>
+  </div>
+</header>
+<div class="proto"><div class="gut">
+  <b>Prototype</b>
+  <span id="protoText">Loading…</span>
+  <button type="button" class="linkbtn" data-act="about">How access works</button>
+</div></div>
+<main class="gut" id="app"><p class="muted">Loading…</p></main>
+<div class="flash" id="flash" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var TZ = "Asia/Manila";
+  // window.__CC_TODAY lets a local test copy pretend it's another day (never set on the real page).
+  var TODAY = window.__CC_TODAY || new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
+  var STATUS = { not_started: "Not started", in_progress: "In progress", blocked: "Blocked", done: "Done" };
+  var PRIO = { critical: "Critical", high: "High", normal: "Normal", low: "Low" };
+  var W = { critical: 3, high: 2, normal: 1, low: 0.5 };
+  var db = null;
+  var S = {
+    people: [], projects: [], tasks: [], focus: [], snapshotAt: null, loaded: 0,
+    mode: store("mode") || "admin", tab: store("tab") || "overview", personId: store("personId"), teamId: store("teamId"),
+    open: {}, editing: null, blocking: null, picking: false, about: false, teamTab: store("teamTab") || "mine",
+    // Sign-on: the viewer's Claude account. Admin = the artifact's owner; enforced by the db rules, not just the UI.
+    // A team member's account is linked to a person only when Monica approves it (claims/<account> is owner-write only).
+    // Leadership mode: approved admins (role "admin" in claims) get the full Admin view. Every Editor can read Admin data under the db rules,
+    // so only people Monica trusts as admins may be Editors while this mode is on.
+    isOwner: false, isAdmin: false, adminStarted: false, myId: null, myName: "", signedIn: false, claims: [], claimsLoaded: false, myClaim: undefined, myReq: undefined, linkReqs: [],
+    internal: {}, pubTasks: [], mgmtTasks: [], names: {}, noAccess: false,
+    // Team members never write shared tasks: each writes only member/<their account> (status, notes, own tasks, focus), merged here.
+    memberDocs: [], myDoc: null,
+    pubProjects: [], rProjects: [], pubMilestones: [], rMilestones: [],
+    milestones: [], adding: null, confirmDel: null, removed: [],
+    // Projects view
+    projectId: store("projectId"), msOpen: {}, pf: { group: "status", vis: "", status: "", person: "", milestone: "", priority: "" },
+    pEdit: null, msEdit: null, addTaskIn: null, health: {}, projNotes: {},
+    // Events & workflows (owner-only drafts and tier choices)
+    evSel: null, evSub: null, drafts: {}, evTypeTier: {}
+  };
+  var userApi = null;
+
+  // ---- small helpers --------------------------------------------------------
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem("cc." + k); localStorage.setItem("cc." + k, v); } catch (e) { return null; }
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function dayDiff(d) { if (!d) return null; return Math.round((Date.parse(d.slice(0, 10) + "T00:00:00Z") - Date.parse(TODAY + "T00:00:00Z")) / 864e5); }
+  function fmtDate(d) { return new Date(d.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); }
+  function fmtTime(iso) { return new Date(iso).toLocaleString("en-AU", { timeZone: TZ, day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); }
+  function person(id) { return S.people.find(function (p) { return p.id === id; }); }
+  function nameOf(id) { var p = person(id); return p ? p.name : "Unassigned"; }
+  function first(id) { return nameOf(id).split(" ")[0]; }
+  function admin() { return S.people.find(function (p) { return p.admin; }); }
+  function project(id) { return S.projects.find(function (p) { return p.id === id; }); }
+  // Milestones of standard projects live in "milestones"; those of restricted projects in owner-only "mgmt/restricted/milestones".
+  function msById(id) { return S.milestones.find(function (m) { return m.id === id; }); }
+  function milestone(t) { return t.milestoneId ? msById(t.milestoneId) || null : null; }
+  function msDone(m) { return m.status === "complete" || m.status === "done"; }
+  var MS = { not_started: "Not started", in_progress: "In progress", blocked: "Blocked", awaiting_approval: "Awaiting approval", complete: "Done", done: "Done" };
+  // People and Team views: a milestone that hasn't reached its Active from date stays out of the working view (it's in Projects and Future work).
+  function msScheduled(m) { var a = msActiveFrom(m); return !!(a && a.date > TODAY && !msDone(m)); }
+  function milestonesOf(pid) {
+    return S.milestones.filter(function (m) { return m.ownerId === pid && m.status !== "cancelled" && !msScheduled(m) && (S.mode === "admin" || !m.restricted); })
+      .map(function (m) { return { m: m, pr: project(m.projectId), team: m.source === "team" }; });
+  }
+  function milestoneOptions(pid, projectId, standardOnly) {
+    var open = S.milestones.filter(function (m) { return m.status !== "cancelled" && !msDone(m) && (!projectId || m.projectId === projectId) && !(standardOnly && m.restricted); });
+    var mine = open.filter(function (m) { return m.ownerId === pid; }), rest = open.filter(function (m) { return m.ownerId !== pid; });
+    return mine.concat(rest).map(function (m) {
+      var pr = project(m.projectId);
+      return { id: m.id, label: (pr ? pr.name + " › " : "") + m.name + (!pr ? " (no project yet)" : ""), projectId: m.projectId || null };
+    });
+  }
+  function milestoneCard(x, editable) {
+    var m = x.m, ts = S.tasks.filter(function (t) { return t.milestoneId === m.id; }), done = ts.filter(function (t) { return t.status === "done"; }).length;
+    var st = msDone(m) ? "done" : m.status === "awaiting_approval" ? "in_progress" : (m.status || "not_started");
+    var h = '<div class="card stack" style="gap:6px"><div class="row">' + badge("st-" + st, MS[m.status] || "Not started") +
+      (m.due ? badge(dayDiff(m.due) < 0 && st !== "done" ? "b-due-late" : "b-plain", "Due " + fmtDate(m.due)) : badge("b-plain", "No due date")) +
+      (x.team ? badge("b-new", "Added by " + first(m.createdByPerson || m.ownerId)) : "") + "</div>" +
+      '<div style="font-weight:600">' + esc(m.name) + "</div>" +
+      '<div class="small muted">' + (x.pr ? esc(x.pr.name) : "No project yet") + " · " + (ts.length ? done + " of " + ts.length + " tasks done" : "No tasks linked yet") + "</div>" +
+      (m.deliverable ? '<div class="small">' + esc(m.deliverable) + "</div>" : "");
+    if (x.team && editable && S.isAdmin && S.mode === "admin" && S.tab !== "projects") {
+      h += '<div class="row"><label class="row small">Status <select data-chg="msstatus" data-id="' + m.id + '">' + ["not_started", "in_progress", "blocked", "done"].map(function (k) {
+        return '<option value="' + k + '"' + (st === k ? " selected" : "") + ">" + MS[k] + "</option>"; }).join("") + "</select></label>" +
+        (S.confirmDel === "ms:" + m.id ? '<button type="button" class="btn" data-act="delms" data-v="' + m.id + '">Confirm remove</button><button type="button" class="btn ghost" data-act="canceldel">Keep</button>'
+          : '<button type="button" class="btn ghost" data-act="askdel" data-v="ms:' + m.id + '">Remove</button>') + "</div>";
+    }
+    return h + "</div>";
+  }
+  function milestonesSection(pid, editable, title) {
+    var list = milestonesOf(pid);
+    return '<h2>' + title + ' <span class="count">' + list.length + "</span></h2>" +
+      (list.length ? '<div class="grid">' + list.map(function (x) { return milestoneCard(x, editable); }).join("") + "</div>"
+        : '<p class="empty">No milestones yet.' + (editable ? " Add one for a bigger piece of work, then link tasks to it." : "") + "</p>");
+  }
+  function isOpen(t) { return t.status !== "done"; }
+  // Working views (People, Workload, Team worklist, focus, check-in) only see active work; Projects and Future work see everything.
+  // In the Team view (members, and Admin's preview of them) restricted work never counts or shows.
+  function tasksOf(pid) { return S.tasks.filter(function (t) { return t.personId === pid && !isScheduled(t) && (S.mode === "admin" || !t.restricted); }); }
+  function late(t) { return isOpen(t) && t.due && dayDiff(t.due) < 0; }
+
+  // ---- Future work visibility -----------------------------------------------
+  // "Active from" lives on a milestone (directly, or worked out as work start − the project's activation lead, default 7 days),
+  // with an optional override on a single task. It only changes visibility: due dates, owners and status are never touched.
+  function addDays(d, n) { var x = new Date(d.slice(0, 10) + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+  function leadDays(pr) {
+    var v = pr ? pr.activationLeadDays : null;
+    return v === null || v === undefined || v === "" || isNaN(Number(v)) ? 7 : Math.max(0, Math.min(365, Number(v)));
+  }
+  function msActiveFrom(m) {
+    if (!m) return null;
+    if (m.activeFrom) return { date: m.activeFrom, src: "Set on the milestone" };
+    if (m.workStart) { var l = leadDays(project(m.projectId)); return { date: addDays(m.workStart, -l), src: l + " days before work starts (" + fmtDate(m.workStart) + ")" }; }
+    return null;
+  }
+  function activation(t) { return t.activeFrom ? { date: t.activeFrom, src: "Set on this task" } : msActiveFrom(milestone(t)); }
+  // Never hidden, whatever the date: overdue (incl. past-due work still to confirm), blocked, decisions waiting, and anything due within 7 days.
+  function mustShow(t) {
+    if (late(t) || t.status === "blocked" || (t.followUp && t.followUp.kind === "decision")) return true;
+    var n = dayDiff(t.due); return n !== null && n <= 7;
+  }
+  function isScheduled(t) {
+    if (!isOpen(t)) return false;
+    var a = activation(t);
+    return !!(a && a.date > TODAY && !mustShow(t));
+  }
+  function scheduledTasks() { return S.tasks.filter(isScheduled); }
+  function dueText(t) {
+    if (t.status === "done") return t.completedAt ? "Done " + fmtDate(t.completedAt) : "Done";
+    var n = dayDiff(t.due);
+    if (n === null) return "No due date";
+    if (n < 0 && t.needsConfirmation) return "Past due " + fmtDate(t.due) + " · needs confirmation";
+    if (n < 0) return "Overdue " + (-n) + (n === -1 ? " day" : " days") + " (" + fmtDate(t.due) + ")" + (t.revisedDue ? " · revised to " + fmtDate(t.revisedDue) : "");
+    if (n === 0) return "Due today";
+    if (n === 1) return "Due tomorrow";
+    return "Due " + fmtDate(t.due);
+  }
+  function order(a, b) {
+    var rank = { blocked: 0, in_progress: 1, not_started: 2, done: 3 };
+    return (rank[a.status] - rank[b.status]) || ((W[b.priority] || 1) - (W[a.priority] || 1)) || String(a.due || "9999").localeCompare(String(b.due || "9999"));
+  }
+  function stats(pid) {
+    var all = tasksOf(pid), open = all.filter(isOpen);
+    var c = function (st) { return open.filter(function (t) { return t.status === st; }).length; };
+    var load = open.reduce(function (s, t) { return s + (W[t.priority] || 1) + (late(t) ? 1 : 0); }, 0);
+    return {
+      all: all.length, open: open.length, ns: c("not_started"), ip: c("in_progress"), bl: c("blocked"),
+      done: all.length - open.length, overdue: open.filter(late).length,
+      week: open.filter(function (t) { var n = dayDiff(t.due); return n !== null && n >= 0 && n <= 7; }).length,
+      hi: open.filter(function (t) { return t.priority === "critical" || t.priority === "high"; }).length,
+      load: load
+    };
+  }
+  // Describes how many (weighted) tasks someone has, not how much capacity they have.
+  function loadLabel(l) { return l === 0 ? ["No open tasks", "none"] : l < 4 ? ["Low task load", "light"] : l < 8 ? ["Medium task load", "mod"] : ["High task load", "heavy"]; }
+  function maxLoad() { return Math.max(8, Math.max.apply(null, S.people.map(function (p) { return stats(p.id).load; }))); }
+
+  // Suggested daily focus: a rule-based draft from priority, due dates, status and milestones.
+  function score(t) {
+    var s = 0, why = [], n = dayDiff(t.due);
+    if (n !== null && n < 0) { s += 100 + Math.min(-n, 30); why.push(n === -1 ? "Overdue 1 day" : "Overdue " + (-n) + " days"); }
+    else if (n !== null && n <= 2) { s += 60; why.push(n === 0 ? "Due today" : n === 1 ? "Due tomorrow" : "Due in 2 days"); }
+    else if (n !== null && n <= 7) { s += 35; why.push("Due this week"); }
+    else if (n !== null && n <= 14) { s += 15; why.push("Due within 2 weeks"); }
+    if (t.priority === "critical") { s += 50; why.push("Critical"); }
+    else if (t.priority === "high") { s += 30; why.push("High priority"); }
+    else if (t.priority === "low") s -= 10;
+    if (t.status === "in_progress") { s += 20; why.push("Already in progress"); }
+    if (t.milestoneId) { s += 10; why.push("Part of a milestone"); }
+    if (!why.length) why.push("Next in line (no due date or priority set)");
+    return { s: s, why: why };
+  }
+  function suggested(pid) {
+    var list = tasksOf(pid).filter(function (t) { return t.status === "not_started" || t.status === "in_progress"; })
+      .map(function (t) { var r = score(t); return { t: t, s: r.s, why: r.why }; })
+      .sort(function (a, b) { return (b.s - a.s) || String(a.t.due || "9999").localeCompare(String(b.t.due || "9999")); });
+    var strong = list.filter(function (x) { return x.s >= 30; }).length;
+    var n = list.length <= 3 ? list.length : Math.min(5, Math.max(3, strong));
+    return list.slice(0, n);
+  }
+  // Today's focus: the latest choice wins, whether the person set it (in their own record) or Admin set it for them.
+  function chosen(pid) {
+    var c = [], f = S.focus.find(function (x) { return x.id === pid + "_" + TODAY; });
+    if (f) c.push({ ids: f.ids, at: f.at || "", by: who(f) });
+    memberDocsAll().forEach(function (md) {
+      if (claimOf(md.id) === pid && md.focus && md.focus.date === TODAY) c.push({ ids: md.focus.ids, at: String(md.focus.at || ""), by: nameOf(pid) });
+    });
+    c.sort(function (a, b) { return b.at.localeCompare(a.at); });
+    return c[0] && Array.isArray(c[0].ids) ? c[0] : null;
+  }
+  function focusFor(pid) {
+    var c = chosen(pid);
+    if (c) {
+      var items = c.ids.slice(0, 5).map(function (id) { return S.tasks.find(function (t) { return t.id === id; }); })
+        .filter(function (t) { return t && t.personId === pid && (S.mode === "admin" || !t.restricted); });
+      return { chosen: true, at: c.at, by: c.by, items: items.map(function (t) { return { t: t, why: score(t).why }; }) };
+    }
+    return { chosen: false, items: suggested(pid) };
+  }
+  // Whose worklist is on screen (Admin: Monica; Team view: the previewed or signed-in person). Never used as the actor.
+  // The signed-in person (Monica for the owner; for anyone else, the person Monica approved for their account).
+  function me() { return S.isOwner ? admin() : person(S.myClaim); }
+  function viewer() { return S.mode === "admin" ? me() : person(S.teamId); }
+  // Who is acting: the page owner is always "Monica (Admin)", even while previewing someone; a team member is their approved person.
+  function byLabel() {
+    var p = me();
+    if (S.isAdmin) return (p ? p.name.split(" ")[0] : "Admin") + " (Admin)";
+    return p ? p.name : "Team member";
+  }
+  function onBehalf() { return S.isAdmin && S.mode === "team" && S.teamId && S.teamId !== (me() || {}).id ? S.teamId : null; }
+  function logEntry(text) {
+    var e = { at: new Date().toISOString(), by: byLabel(), text: text, asAdmin: S.isAdmin, internal: false };
+    if (onBehalf()) e.onBehalfOf = onBehalf();
+    return e;
+  }
+  function who(l) { return (l.by || "Someone") + (l.onBehalfOf ? " for " + first(l.onBehalfOf) : ""); }
+
+  // ---- writes ---------------------------------------------------------------
+  function flash(msg, undoId) {
+    var f = document.getElementById("flash"); f.textContent = msg; f.hidden = false;
+    if (undoId) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "linkbtn"; b.textContent = "Undo";
+      b.style.marginLeft = "12px"; b.style.fontWeight = "700"; b.dataset.act = "restore"; b.dataset.v = undoId; f.appendChild(b);
+    }
+    clearTimeout(flash.t); flash.t = setTimeout(function () { f.hidden = true; }, undoId ? 6000 : 3200);
+  }
+  // Remove = hide everywhere, reversibly (Admin can restore).
+  function removeTask(t) {
+    if (!t) return;
+    var at = new Date().toISOString();
+    S.open[t.id] = false;
+    update(t, { removed: true, removedAt: at, removedBy: who({ by: byLabel(), onBehalfOf: onBehalf() }) }, "Removed this task");
+    mergeTasks(); render();
+    flash("Removed: " + t.title.slice(0, 60), t.id);
+  }
+  function restoreTask(id) {
+    var t = S.removed.find(function (x) { return x.id === id; }); if (!t) return;
+    update(t, { removed: false, removedAt: null, removedBy: "" }, "Restored this task");
+    mergeTasks(); render();
+    document.getElementById("flash").hidden = true;
+    flash("Restored: " + t.title.slice(0, 60));
+  }
+  // Owner writes go straight to the task's own record. A team member's writes go only to member/<their account>.
+  function update(t, patch, text) {
+    if (!db || !t) return;
+    if (!S.isAdmin) { memberPatch(t, patch, text); return; }
+    var entry = logEntry(text);
+    // Keep a status the team member set unless this change sets one (otherwise a later Admin edit would undo it).
+    if (t._statusAt && !("status" in patch)) {
+      patch.status = t.status; patch.blockedReason = t.blockedReason || ""; patch.completedAt = t.completedAt || null; patch.completedBy = t.completedBy || ""; patch.statusAt = t._statusAt;
+    }
+    if ("status" in patch && !patch.statusAt) patch.statusAt = entry.at;
+    patch.log = (t._rawLog || []).concat([entry]);
+    patch.updatedAt = entry.at; patch.updatedBy = who(entry);
+    var ref, write;
+    if (!t._raw) {
+      // A task a team member created: Admin's first change copies it into the shared tasks (they can't be edited by the member after that).
+      var base = { title: t.title, description: t.description || "", personId: t.personId, createdBy: null, createdByPerson: t.createdByPerson, projectId: t.projectId, milestoneId: t.milestoneId,
+        due: t.due || null, status: t.status, statusAt: t._statusAt || t.createdAt || null, priority: t.priority, blockedReason: t.blockedReason || "", completedAt: t.completedAt || null, completedBy: t.completedBy || "",
+        restricted: false, followUp: null, notes: [], source: "team", createdAt: t.createdAt || entry.at, removed: !!t.removed, removedAt: t.removedAt || null, removedBy: t.removedBy || "" };
+      patch.log = [{ at: t.createdAt || entry.at, by: nameOf(t.createdByPerson), text: "Added this task", asAdmin: false, internal: false }, entry];
+      var doc = Object.assign(base, patch);
+      S.pubTasks.push(Object.assign({ id: t.id }, doc));
+      write = db.doc("tasks/" + t.id).set(doc);
+    } else {
+      Object.assign(t._raw, patch);
+      write = db.doc((t._path || "tasks") + "/" + t.id).update(patch);
+    }
+    mergeTasks(); render();
+    write.catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + "). Reload and try again."); });
+  }
+  function setStatus(t, st, reason) {
+    var onBehalfAdmin = S.isAdmin && S.mode === "admin" && t.personId && me() && t.personId !== me().id;
+    var patch = { status: st, blockedReason: st === "blocked" ? String(reason || "").slice(0, 1000) : "",
+      completedAt: st === "done" ? new Date().toISOString() : null, completedBy: st === "done" ? who({ by: byLabel(), onBehalfOf: onBehalf() }) : "" };
+    var text = st === "done" ? (onBehalfAdmin ? "Marked done on " + first(t.personId) + "'s behalf" : "Marked done")
+      : st === "blocked" ? "Marked blocked: " + patch.blockedReason : "Status changed to " + STATUS[st];
+    update(t, patch, text);
+    S.blocking = null;
+    flash(st === "done" ? (S.isAdmin && t.personId !== (me() || {}).id ? "Done, recorded as " + byLabel() + " for " + first(t.personId) : "Done. Nice work.") : "Saved: " + STATUS[st]);
+  }
+  function addNote(t, text, internal) {
+    text = String(text || "").trim(); if (!text) return;
+    if (!S.isAdmin) {
+      memberWrite(function (d) { (d.notes[t.id] = d.notes[t.id] || []).push({ text: text.slice(0, 4000), at: new Date().toISOString() }); }, "Note added");
+      return;
+    }
+    var note = { text: text.slice(0, 4000), by: byLabel(), at: new Date().toISOString(), internal: !!internal };
+    if (onBehalf()) note.onBehalfOf = onBehalf();
+    if (internal) {
+      // Internal notes live in owner-only storage, never on the shared task.
+      var list = (S.internal[t.id] || []).concat([note]);
+      S.internal[t.id] = list; render();
+      db.doc("mgmt/internal/notes/" + t.id).set({ taskId: t.id, notes: list })
+        .then(function () { flash("Internal note added (Admin only)"); })
+        .catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+      return;
+    }
+    update(t, { notes: (t._rawNotes || []).concat([note]) }, "Added a progress note");
+    flash("Note added");
+  }
+
+  // ---- team member writes: only their own record, member/<Claude account id> -----------------------------
+  // The db rules let each account write only its own member doc; the page then trusts an entry only for tasks
+  // assigned to the person Monica approved for that account (see mergeTasks).
+  var memberQueue = Promise.resolve();
+  function memberWrite(fn, okMsg) {
+    if (!db || !S.myId || !S.myClaim) { flash("You need an approved sign-in to save changes."); return; }
+    var d = JSON.parse(JSON.stringify(S.myDoc || {}));
+    ["status", "log", "notes", "tasks"].forEach(function (k) { if (!d[k] || typeof d[k] !== "object") d[k] = {}; });
+    fn(d);
+    d.personId = S.myClaim; d.updatedAt = new Date().toISOString(); delete d.id;
+    S.myDoc = d; mergeTasks(); render();
+    memberQueue = memberQueue.then(function () { return db.doc("member/" + S.myId).set(d); })
+      .then(function () { if (okMsg) flash(okMsg); })
+      .catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + "). Reload and try again."); });
+  }
+  function memberPatch(t, patch, text) {
+    if (t.personId !== S.myClaim || t.restricted) { flash("You can only update your own tasks."); return; }
+    if ("removed" in patch && !(t._mine && !t._raw)) { flash("Only tasks you added yourself can be removed. Ask Monica."); return; }
+    var at = new Date().toISOString();
+    memberWrite(function (d) {
+      if ("status" in patch) d.status[t.id] = { status: patch.status, blockedReason: patch.blockedReason || "", at: at };
+      if (t._mine && !t._raw) {
+        var own = d.tasks[t.id] || {};
+        ["title", "description", "removed"].forEach(function (k) { if (k in patch) own[k] = patch[k]; });
+        if ("removed" in patch) own.removedAt = patch.removed ? at : null;
+        d.tasks[t.id] = own;
+      }
+      (d.log[t.id] = d.log[t.id] || []).push({ at: at, text: String(text || "").slice(0, 300) });
+    });
+  }
+
+  // ---- rendering ------------------------------------------------------------
+  var app = document.getElementById("app");
+  function render() {
+    if (!S.isAdmin) S.mode = "team";
+    document.querySelector(".modes").hidden = !S.isAdmin;
+    document.querySelectorAll('.modes button').forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === S.mode)); });
+    var pv = S.isAdmin && S.mode === "team" && S.teamId !== (me() || {}).id ? person(S.teamId) : null;
+    document.getElementById("protoText").textContent = S.noAccess ? "No access to this page's data." :
+      S.isAdmin ? (pv ? "Previewing " + pv.name + "'s worklist. Anything you change is recorded as " + byLabel() + " for " + pv.name.split(" ")[0] + ", never as them."
+        : "Signed in as " + byLabel() + ". Leadership mode: Admin information is shared with the approved admins only.")
+      : S.myClaim ? "Signed in as " + nameOf(S.myClaim) + "." : S.signedIn ? "Signed in with your Claude account." : "";
+    if (S.noAccess) { app.innerHTML = noAccessView(); return; }
+    if (!S.loaded) return;
+    if (!S.isOwner && (S.myClaim === undefined || S.myReq === undefined)) { app.innerHTML = '<p class="muted">Loading…</p>'; return; }
+    var html = S.about ? aboutPanel() : "";
+    html += S.mode === "admin" ? adminView() : teamView();
+    app.innerHTML = html;
+  }
+
+  function badge(cls, text) { return '<span class="badge ' + cls + '">' + esc(text) + "</span>"; }
+  function statusBadge(st) { return badge("st-" + st, STATUS[st] || st); }
+  function prioBadge(p) { return p && p !== "normal" ? badge("pr-" + p, PRIO[p] || p) : ""; }
+  function dueBadge(t) { return t.status === "done" ? "" : badge(late(t) ? "b-due-late" : "b-plain", dueText(t)); }
+  function where(t) {
+    var p = project(t.projectId), m = milestone(t);
+    if (!p && m) return "Milestone: " + esc(m.name) + ' <span class="muted">(no project yet)</span>';
+    if (!p) return '<span class="muted">No project yet · day-to-day</span>';
+    return esc(p.name) + (m ? " › " + esc(m.name) : "");
+  }
+
+  // ---------- ADMIN ----------
+  function adminView() {
+    // The meeting inbox is hidden until it has a working flow (its data is kept, owner-only).
+    var tabs = [["overview", "Team overview"], ["person", "People"], ["projects", "Projects"], ["events", "Events & workflows"], ["future", "Future work"], ["workload", "Workload & delegate"], ["checkins", "Sign-ins"]];
+    var counts = { future: scheduledTasks().length, checkins: S.linkReqs.length };
+    var h = '<div class="tabs" role="tablist">' + tabs.map(function (t) {
+      return '<button type="button" role="tab" data-act="tab" data-v="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] +
+        (counts[t[0]] ? '<span class="count">' + counts[t[0]] + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
+    if (S.tab === "person") return h + personView();
+    if (S.tab === "projects") return h + (S.projectId && project(S.projectId) ? projectPage(project(S.projectId)) : projectList());
+    if (S.tab === "future") return h + futureView();
+    if (S.tab === "events") return h + eventsView();
+    if (S.tab === "workload") return h + workloadView();
+    if (S.tab === "checkins") return h + signInsPanel();
+    return h + overview();
+  }
+
+  function overview() {
+    var open = S.tasks.filter(function (t) { return isOpen(t) && !isScheduled(t); });
+    var sched = scheduledTasks();
+    var blocked = open.filter(function (t) { return t.status === "blocked"; });
+    var overdue = open.filter(function (t) { return late(t) && !t.needsConfirmation; });
+    var toConfirm = open.filter(function (t) { return late(t) && t.needsConfirmation; });
+    var soon = open.filter(function (t) { var n = dayDiff(t.due); return n !== null && n >= 0 && n <= 2; });
+    var doneWk = S.tasks.filter(function (t) { return t.status === "done" && t.completedAt && dayDiff(t.completedAt) >= -7; });
+    var a = me();
+    var h = '<div class="row between"><div><p class="eyebrow">' + esc(fmtDate(TODAY)) + '</p><h1><span class="ul">Team overview</span></h1></div></div>';
+    h += '<div class="kpis" style="margin-top:16px">' +
+      kpi(open.length, "Open tasks") + kpi(overdue.length, "Overdue", overdue.length) + (toConfirm.length ? kpi(toConfirm.length, "Past due · needs confirmation", toConfirm.length) : "") + kpi(blocked.length, "Blocked", blocked.length) +
+      kpi(soon.length, "Due in the next 2 days") + kpi(doneWk.length, "Done in the last 7 days") + "</div>";
+    if (sched.length) {
+      var next = sched.map(function (t) { return activation(t).date; }).sort()[0];
+      h += '<div class="callout row between" style="margin-top:12px"><span><b>' + sched.length + " scheduled task" + (sched.length === 1 ? "" : "s") +
+        "</b> kept out of today's workload until they're due to start · next activates <b>" + esc(fmtDate(next)) + "</b></span>" +
+        '<button type="button" class="btn ghost" data-act="tab" data-v="future">Future work →</button></div>';
+    }
+
+    var attention = blocked.concat(overdue.filter(function (t) { return t.status !== "blocked"; }), toConfirm.filter(function (t) { return t.status !== "blocked"; }), soon.filter(function (t) { return !late(t) && t.status !== "blocked"; }));
+    h += '<section class="section"><h2>Needs your attention</h2>';
+    h += attention.length ? '<div class="tasks">' + attention.map(function (t) { return taskRow(t, { showPerson: true }); }).join("") + "</div>"
+      : '<p class="empty">Nothing blocked, overdue or due in the next two days.</p>';
+    h += "</section>";
+
+    var weekAgo = function (iso) { return iso && dayDiff(iso.slice(0, 10)) >= -7; };
+    var newTasks = S.tasks.filter(function (t) { return t.source === "team" && weekAgo(t.createdAt); });
+    var newMs = S.milestones.filter(function (m) { return m.source === "team" && weekAgo(m.createdAt); });
+    if (newTasks.length || newMs.length) {
+      h += '<section class="section"><h2>New from the team <span class="count">' + (newTasks.length + newMs.length) + '</span></h2><p class="small muted">Tasks and milestones team members added themselves in the last 7 days. Reassign, edit or remove any that don\'t fit.</p>';
+      if (newMs.length) h += '<div class="grid">' + newMs.map(function (m) { return milestoneCard({ m: m, pr: project(m.projectId), team: true }, true); }).join("") + "</div>";
+      if (newTasks.length) h += '<div class="tasks">' + newTasks.map(function (t) { return taskRow(t, { showPerson: true }); }).join("") + "</div>";
+      h += "</section>";
+    }
+
+    var withWork = S.people.filter(function (p) { return tasksOf(p.id).length; })
+      .sort(function (x, y) { return stats(y.id).load - stats(x.id).load || x.name.localeCompare(y.name); });
+    var without = S.people.filter(function (p) { return !tasksOf(p.id).length; });
+    h += '<section class="section"><div class="row between"><h2>Everyone</h2><span class="small muted">' +
+      legend() + "</span></div>";
+    h += '<div class="grid">' + withWork.map(personCard).join("") + "</div>";
+    if (without.length) {
+      h += '<div class="card small"><b>No tasks recorded yet (' + without.length + '):</b> ' +
+        without.map(function (p) { return '<button type="button" class="linkbtn" data-act="person" data-v="' + p.id + '">' + esc(p.name) + "</button>"; }).join(", ") +
+        '<div class="muted" style="margin-top:4px">Their work isn\'t captured here yet, so this doesn\'t mean they have capacity.</div></div>';
+    }
+    h += "</section>";
+
+    if (a) {
+      var fu = tasksOf(a.id).filter(function (t) { return isOpen(t) && t.followUp; });
+      if (fu.length) {
+        var groups = {};
+        fu.forEach(function (t) { (groups[t.followUp.personId] = groups[t.followUp.personId] || []).push(t); });
+        h += '<section class="section"><h2>You\'re waiting on</h2><div class="grid">' + Object.keys(groups).map(function (pid) {
+          var g = groups[pid];
+          return '<div class="card"><div class="pname">' + esc(nameOf(pid)) + '</div><ul class="clean small" style="margin-top:6px">' + g.map(function (t) {
+            return "<li>" + esc(t.title) + ' <span class="muted">(' + (t.followUp.kind === "decision" ? "decision" : "action") + ")</span></li>";
+          }).join("") + "</ul></div>";
+        }).join("") + "</div></section>";
+      }
+    }
+    if (S.removed.length) {
+      h += '<section class="section"><details class="card"><summary style="cursor:pointer;font-weight:600">Removed tasks (' + S.removed.length + ")</summary>" +
+        '<p class="small muted" style="margin:8px 0">Hidden from everyone. Restore anything removed by mistake.</p>' +
+        '<div class="removed-list">' + S.removed.slice().sort(function (a, b) { return String(b.removedAt).localeCompare(String(a.removedAt)); }).map(function (t) {
+          return '<div class="rrow"><div style="min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">' + esc(t.title) + '</div><div class="small muted">' + esc(nameOf(t.personId)) +
+            " · removed by " + esc(t.removedBy || "someone") + (t.removedAt ? " · " + esc(fmtTime(t.removedAt)) : "") + "</div></div>" +
+            '<button type="button" class="btn ghost" data-act="restore" data-v="' + t.id + '">Restore</button></div>';
+        }).join("") + "</div></details></section>";
+    }
+    return h;
+  }
+  function kpi(n, l, warn) { return '<div class="kpi' + (warn ? " warn" : "") + '"><div class="n">' + esc(n) + '</div><div class="l">' + esc(l) + "</div></div>"; }
+  function legend() {
+    return '<span class="dot seg-ns"></span>Not started <span class="dot seg-ip" style="margin-left:8px"></span>In progress <span class="dot seg-bl" style="margin-left:8px"></span>Blocked <span class="dot seg-dn" style="margin-left:8px"></span>Done';
+  }
+  function statusBar(st) {
+    var tot = st.ns + st.ip + st.bl + st.done || 1;
+    var seg = function (n, c) { return n ? '<span class="' + c + '" style="width:' + (n / tot * 100) + '%"></span>' : ""; };
+    return '<div class="bar" aria-hidden="true">' + seg(st.ns, "seg-ns") + seg(st.ip, "seg-ip") + seg(st.bl, "seg-bl") + seg(st.done, "seg-dn") + "</div>";
+  }
+  function personCard(p) {
+    var st = stats(p.id);
+    var top = focusFor(p.id).items[0];
+    var next = tasksOf(p.id).filter(function (t) { return isOpen(t) && t.due; }).sort(function (a, b) { return a.due.localeCompare(b.due); })[0];
+    return '<button type="button" class="pcard" data-act="person" data-v="' + p.id + '">' +
+      '<div><div class="pname">' + esc(p.name) + '</div><div class="small muted">' + esc(p.role) + "</div></div>" + statusBar(st) +
+      '<div class="nums"><span><b>' + st.open + "</b> open</span><span><b>" + st.ns + "</b> not started</span><span><b>" + st.ip + "</b> in progress</span>" +
+      '<span' + (st.bl ? ' style="color:var(--st-block-fg)"' : "") + "><b>" + st.bl + "</b> blocked</span><span><b>" + st.done + "</b> done</span></div>" +
+      (st.overdue ? '<div class="small" style="color:var(--critical);font-weight:600">' + st.overdue + " overdue</div>" : "") +
+      (top ? '<div class="small"><span class="muted">Top focus:</span> ' + esc(top.t.title) + "</div>" : "") +
+      (next ? '<div class="small muted">Next due: ' + esc(dueText(next)) + "</div>" : "") + "</button>";
+  }
+
+  function personView() {
+    var list = S.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    if (!S.personId || !person(S.personId)) S.personId = (list.find(function (p) { return tasksOf(p.id).length; }) || list[0] || {}).id;
+    var p = person(S.personId); if (!p) return '<p class="empty">No people yet.</p>';
+    var rail = '<nav class="rail" aria-label="Team members">' + list.map(function (q) {
+      var st = stats(q.id), ll = loadLabel(st.load);
+      return '<button type="button" data-act="person" data-v="' + q.id + '" aria-current="' + (q.id === p.id) + '"><span class="rn">' + esc(q.name) + "</span>" +
+        '<span class="load load-' + ll[1] + '">' + (st.open || "") + "</span>" +
+        '<span class="rs">' + (st.open ? st.open + " open" + (st.bl ? " · " + st.bl + " blocked" : "") + (st.overdue ? " · " + st.overdue + " overdue" : "") : "No open tasks") + "</span></button>";
+    }).join("") + "</nav>";
+    var sel = '<label class="field rail-select">Team member<select data-chg="person">' + list.map(function (q) {
+      return '<option value="' + q.id + '"' + (q.id === p.id ? " selected" : "") + ">" + esc(q.name) + " (" + stats(q.id).open + " open)</option>";
+    }).join("") + "</select></label>";
+    return '<div class="split">' + rail + '<div class="stack" style="min-width:0">' + sel + personDetail(p) + "</div></div>";
+  }
+
+  function personDetail(p) {
+    var st = stats(p.id), all = tasksOf(p.id).slice().sort(order);
+    var h = '<div class="phead"><div><p class="eyebrow">' + esc(p.role || "Team member") + '</p><h1><span class="ul">' + esc(p.name) + "</span></h1></div>" +
+      '<button type="button" class="btn ghost" data-act="seeas" data-v="' + p.id + '">See ' + esc(p.name.split(" ")[0]) + "'s worklist as they see it →</button></div>";
+    h += '<div class="nums" style="font-size:.9rem"><span><b>' + st.open + "</b> open</span><span><b>" + st.ns +
+      "</b> not started</span><span><b>" + st.ip + "</b> in progress</span><span><b>" + st.bl + "</b> blocked</span><span><b>" + st.done + "</b> done (14 days)</span>" +
+      (st.overdue ? '<span style="color:var(--critical)"><b>' + st.overdue + "</b> overdue</span>" : "") + "<span><b>" + st.week + "</b> due in 7 days</span></div>";
+
+    h += '<section class="section" style="margin-top:6px">' + focusBlock(p.id, false) + "</section>";
+
+    var groups = [["blocked", "Blocked"], ["in_progress", "In progress"], ["not_started", "Not started"], ["done", "Done in the last 14 days"]];
+    groups.forEach(function (g) {
+      var ts = all.filter(function (t) { return t.status === g[0]; });
+      if (!ts.length && g[0] === "blocked") return;
+      h += '<section class="section"><h2>' + g[1] + ' <span class="count">' + ts.length + "</span></h2>" +
+        (ts.length ? '<div class="tasks">' + ts.map(function (t) { return taskRow(t, {}); }).join("") + "</div>" : '<p class="empty">None.</p>') + "</section>";
+    });
+    var leads = S.projects.filter(function (pr) { return pr.leadId === p.id; });
+    h += '<section class="section">' + milestonesSection(p.id, true, "Milestones") + "</section>";
+    h += '<section class="section"><h2>Projects they lead</h2>' + (leads.length ? '<div class="card small"><ul class="clean">' + leads.map(function (pr) {
+      return "<li>" + esc(pr.name) + (pr.goal ? ' <span class="muted">· ' + esc(pr.goal) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>"
+      : '<p class="empty">Not leading a project yet. Tasks without a project show as "day-to-day".</p>');
+    return h + "</section>";
+  }
+
+  function focusBlock(pid, editable) {
+    var f = focusFor(pid);
+    var blocked = tasksOf(pid).filter(function (t) { return t.status === "blocked"; });
+    var title = editable ? "Today's focus" : "Today's focus";
+    var sub = f.chosen ? "Set by " + esc(f.by === nameOf(pid) && editable && !S.isAdmin ? "you" : f.by) + " at " + esc(fmtTime(f.at)) : "Suggested from priority, due dates and status" + (editable ? ". Adjust it if it's not right." : ". Not yet confirmed by " + esc(first(pid)) + ".");
+    var h = '<div class="row between"><h2>' + title + '</h2>' + (editable ? '<button type="button" class="btn ghost" data-act="pick">' + (S.picking ? "Cancel" : "Adjust") + "</button>" : "") + "</div>";
+    h += '<p class="small muted">' + sub + "</p>";
+    if (editable && S.picking) return h + focusPicker(pid);
+    if (!f.items.length) h += '<p class="empty">Nothing open to focus on' + (blocked.length ? " (only blocked work, see below)" : "") + ".</p>";
+    else h += '<div class="focus">' + f.items.map(function (x, i) {
+      return '<div class="fitem"><span class="fnum">' + (i + 1) + "</span><div><div style=\"font-weight:600\">" + esc(x.t.title) + "</div>" +
+        '<div class="why">' + esc(x.why.join(" · ")) + "</div></div></div>";
+    }).join("") + "</div>";
+    if (blocked.length) h += '<p class="small" style="color:var(--st-block-fg)">' + blocked.length + " blocked task(s) need unblocking first; they're not counted as focus.</p>";
+    return h;
+  }
+  function focusPicker(pid) {
+    var cur = focusFor(pid).items.map(function (x) { return x.t.id; });
+    var opts = tasksOf(pid).filter(function (t) { return t.status === "not_started" || t.status === "in_progress"; }).sort(order);
+    var sug = suggested(pid).map(function (x) { return x.t.id; });
+    return '<form data-form="focus" class="card stack"><p class="small muted">Pick up to 5 for today.</p>' + opts.map(function (t) {
+      return '<label class="row small" style="align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" name="ids" value="' + t.id + '"' + (cur.indexOf(t.id) >= 0 ? " checked" : "") + "> <span>" +
+        esc(t.title) + (sug.indexOf(t.id) >= 0 ? ' <span class="badge b-new">Suggested</span>' : "") + ' <span class="muted">' + esc(dueText(t)) + "</span></span></label>";
+    }).join("") + '<div class="row"><button class="btn" type="submit">Save today\'s focus</button><button class="btn ghost" type="button" data-act="resetfocus">Use the suggestion</button></div></form>';
+  }
+
+  function taskRow(t, o) {
+    var isAdmin = S.mode === "admin", open = !!S.open[t.id];
+    var meta = (o.showPerson ? "<b>" + esc(nameOf(t.personId)) + "</b> · " : "") + where(t);
+    var h = '<article class="task s-' + t.status + (isAdmin ? " admin" : "") + '">' +
+      (isAdmin ? '<button type="button" class="qrm" data-act="rm" data-v="' + t.id + '" aria-label="Remove task: ' + esc(t.title) + '">Remove</button>' : "");
+    h += '<button type="button" class="task-head" data-act="toggle" data-v="' + t.id + '" aria-expanded="' + open + '"><div class="stack" style="gap:4px;min-width:0">' +
+      '<div class="row">' + statusBadge(t.status) + prioBadge(t.priority) + dueBadge(t) +
+      (t.restricted && isAdmin ? badge("b-mgmt", "Management only") : "") +
+      (t.source === "team" ? badge("b-new", "Added by " + first(t.createdByPerson || t.personId)) : "") +
+      (isAdmin && isScheduled(t) ? badge("b-sched", "Scheduled · active from " + fmtDate(activation(t).date)) : "") + "</div>" +
+      '<div class="task-title">' + esc(t.title) + "</div>" +
+      '<div class="task-meta">' + meta + (t.status === "blocked" && t.blockedReason ? ' · <span style="color:var(--st-block-fg)">Blocked: ' + esc(t.blockedReason) + "</span>" : "") +
+      (t.status === "done" && t.completedBy ? " · Marked done by " + esc(t.completedBy) : "") + "</div>" +
+      '</div><span class="chev">' + (open ? "▲" : "▼") + "</span></button>";
+    if (open) h += '<div class="task-body">' + taskBody(t) + "</div>";
+    return h + "</article>";
+  }
+
+  function taskBody(t) {
+    var isAdmin = S.mode === "admin", m = milestone(t), p = project(t.projectId);
+    var h = "";
+    if (S.editing === t.id && (isAdmin || ownTask(t))) return editForm(t);
+    h += t.description ? '<div class="desc">' + esc(t.description) + "</div>" : '<p class="small muted">No description yet.</p>';
+    h += '<dl class="kv"><dt>Assigned to</dt><dd>' + esc(nameOf(t.personId)) + "</dd>" +
+      "<dt>Project</dt><dd>" + (p ? esc(p.name) + (p.goal ? ' <span class="muted">· ' + esc(p.goal) + "</span>" : "") : '<span class="muted">No project yet (day-to-day task)</span>') + "</dd>" +
+      (p && p.leadId ? "<dt>Project lead</dt><dd>" + esc(nameOf(p.leadId)) + "</dd>" : "") +
+      "<dt>Milestone</dt><dd>" + (m ? esc(m.name) + (m.due ? " · due " + esc(fmtDate(m.due)) : "") + (function () {
+        var mt = S.tasks.filter(function (x) { return x.milestoneId === m.id; }); var d = mt.filter(function (x) { return x.status === "done"; }).length;
+        return ' <span class="muted">· ' + d + " of " + mt.length + " tasks done</span>"; })() : '<span class="muted">None</span>') + "</dd>" +
+      (t.originalDue !== undefined
+        ? "<dt>Original due</dt><dd>" + esc(t.originalDue ? fmtDate(t.originalDue) : "Not set") + (t.rule ? ' <span class="muted">· ' + esc(t.rule) + "</span>" : "") + "</dd>" +
+          (t.revisedDue ? "<dt>Revised target</dt><dd>" + esc(fmtDate(t.revisedDue)) + ' <span class="muted">· agreed by ' + esc(t.revisedBy || "Admin") + "</span></dd>" : "")
+        : "<dt>Due</dt><dd>" + esc(t.due ? fmtDate(t.due) : "No due date") + "</dd>") +
+      (t.sourceLabel ? "<dt>Source</dt><dd>" + esc(t.sourceLabel) + (t.ownerRole ? ' <span class="muted">· owner in source: ' + esc(t.ownerRole) + "</span>" : "") + (t.sourceFlag ? '<div class="small" style="color:var(--st-prog-fg)">⚠ ' + esc(t.sourceFlag) + "</div>" : "") + "</dd>" : "") +
+      (isAdmin ? "<dt>Active from</dt><dd>" + (function () {
+        var a = activation(t);
+        if (!a) return '<span class="muted">Active now (no activation date)</span>';
+        var state = isScheduled(t) ? "Scheduled · in " + dayDiff(a.date) + " days" : a.date > TODAY ? "Showing early (overdue, blocked, decision or due within 7 days)" : "Active since " + fmtDate(a.date);
+        return esc(fmtDate(a.date)) + ' <span class="muted">· ' + esc(state) + " · " + esc(a.src) + "</span>";
+      })() + "</dd>" : "") +
+      "<dt>Priority</dt><dd>" + esc(PRIO[t.priority] || t.priority) + "</dd>" +
+      (t.followUp ? "<dt>Waiting on</dt><dd>" + esc(nameOf(t.followUp.personId)) + " (" + (t.followUp.kind === "decision" ? "decision needed" : "action needed") + ")</dd>" : "") +
+      '<dt>Depends on</dt><dd class="muted">Not tracked yet</dd></dl>';
+
+    var canUpdate = S.isAdmin || (t.personId === S.myClaim && !t.restricted);
+    if (!canUpdate) return h + '<p class="small muted">Only ' + esc(nameOf(t.personId)) + " or Admin can update this task.</p>";
+    h += '<div class="controls"><div class="lbl">' + (S.isAdmin && t.personId !== (me() || {}).id ? "Update for " + esc(first(t.personId)) + " (recorded as " + esc(byLabel()) + ")" : "Update") + '</div><div class="sbtns">' +
+      ["not_started", "in_progress", "blocked", "done"].map(function (st) {
+        return '<button type="button" class="sbtn st-' + st + '" aria-pressed="' + (t.status === st) + '" data-act="status" data-v="' + st + '" data-id="' + t.id + '">' +
+          (st === "done" ? "✓ Done" : STATUS[st]) + "</button>";
+      }).join("") + "</div>";
+    if (t.needsConfirmation && isOpen(t) && late(t)) {
+      h += '<div class="row small"><span style="color:var(--st-prog-fg)">Past its original date; completion not confirmed yet.</span>' +
+        (isAdmin ? '<button type="button" class="btn ghost" data-act="confirmnotdone" data-v="' + t.id + '">Confirm: not done yet (overdue)</button>' : "") + "<span class=\"muted\">Done already? Mark it ✓ Done.</span></div>";
+    }
+    if (S.blocking === t.id) {
+      h += '<form data-form="block" data-id="' + t.id + '" class="row"><input type="text" name="reason" required placeholder="What is it waiting on?" style="flex:1;min-width:200px" value="' + esc(t.blockedReason) + '"><button class="btn" type="submit">Mark blocked</button></form>';
+    }
+    if (isAdmin) {
+      h += '<div class="f2">' + (t.originalDue !== undefined
+          ? '<label>Revised target (original stays)<input type="date" data-chg="revised" data-id="' + t.id + '" value="' + esc(t.revisedDue || "") + '"></label>'
+          : '<label>Due date<input type="date" data-chg="due" data-id="' + t.id + '" value="' + esc(t.due || "") + '"></label>') +
+        '<label>Priority<select data-chg="prio" data-id="' + t.id + '">' + Object.keys(PRIO).map(function (k) { return '<option value="' + k + '"' + (t.priority === k ? " selected" : "") + ">" + PRIO[k] + "</option>"; }).join("") + "</select></label>" +
+        '<label>Reassign to<select data-chg="assign" data-id="' + t.id + '">' + S.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (q) {
+          return '<option value="' + q.id + '"' + (q.id === t.personId ? " selected" : "") + ">" + esc(q.name) + " · " + stats(q.id).open + " open</option>";
+        }).join("") + "</select></label>" +
+        '<label>Active from (this task only)<input type="date" data-chg="activefrom" data-id="' + t.id + '" value="' + esc(t.activeFrom || "") + '"></label></div>' +
+        (!t.activeFrom && msActiveFrom(milestone(t)) ? '<p class="small muted">Leave blank to follow the milestone (' + esc(fmtDate(msActiveFrom(milestone(t)).date)) + ").</p>" : "") +
+        '<div><button type="button" class="btn ghost" data-act="edit" data-v="' + t.id + '">Edit title and description</button></div>';
+    }
+    h += "</div>";
+
+    var notes = (t.notes || []).filter(function (n) { return !n.internal; }).concat(isAdmin ? (S.internal[t.id] || []) : [])
+      .sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+    h += '<div class="stack" style="gap:6px"><div class="lbl small muted" style="font-weight:600;text-transform:uppercase;letter-spacing:.06em">Notes and progress</div>' +
+      (notes.length ? '<div class="notes">' + notes.map(function (n) {
+        return '<div class="note' + (n.internal ? " internal" : "") + '"><div class="who">' + esc(who(n)) + " · " + esc(fmtTime(n.at)) + (n.internal ? " · internal, Admin only" : "") + "</div>" + esc(n.text) + "</div>";
+      }).join("") + "</div>" : '<p class="small muted">No notes yet.</p>') +
+      '<form data-form="note" data-id="' + t.id + '" class="stack" style="gap:6px"><textarea name="text" placeholder="' + (isAdmin ? "Add a progress update or internal note" : "Add a progress note") + '" required></textarea><div class="row">' +
+      (isAdmin ? '<label class="row small"><input type="checkbox" name="internal"> Internal (Admin only, hidden from the team view)</label>' : "") +
+      '<button class="btn" type="submit">Add note</button></div></form></div>';
+
+    if (isAdmin || ownTask(t)) {
+      h += '<div class="row">' + (!isAdmin ? '<button type="button" class="btn ghost" data-act="edit" data-v="' + t.id + '">Edit title and description</button>' : "") +
+        '<button type="button" class="btn ghost" data-act="rm" data-v="' + t.id + '">Remove task</button>' +
+        (isAdmin ? '<span class="small muted">Not a real task? Remove it. You can restore it later.</span>' : "") + "</div>";
+    }
+    var log = (t.log || []).filter(function (l) { return isAdmin || !l.internal; });
+    if (log.length) h += '<div class="log"><b>Activity</b>' + log.slice().reverse().map(function (l) {
+      return "<span>" + esc(fmtTime(l.at)) + " · " + esc(who(l)) + ": " + esc(l.text) + "</span>";
+    }).join("") + "</div>";
+    return h;
+  }
+  // A task the viewer added themselves and Admin hasn't taken over yet (team members can edit or remove only these).
+  function ownTask(t) {
+    if (S.isAdmin) return S.mode === "team" && t.source === "team" && t.createdByPerson === S.teamId;
+    return !!(t._mine && !t._raw);
+  }
+
+  function editForm(t) {
+    return '<form data-form="edit" data-id="' + t.id + '" class="stack"><label class="field">Title<input type="text" name="title" required maxlength="300" value="' + esc(t.title) + '"></label>' +
+      '<label class="field">Description<textarea name="description" rows="4">' + esc(t.description) + '</textarea></label>' +
+      '<div class="row"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="edit" data-v="">Cancel</button></div></form>';
+  }
+
+  // Admin only: everything scheduled, grouped by the day it becomes active. Uses the normal task rows, so all editing works as usual.
+  function futureView() {
+    var list = scheduledTasks().sort(function (a, b) { return activation(a).date.localeCompare(activation(b).date) || String(a.due || "9").localeCompare(String(b.due || "9")); });
+    var h = '<h1><span class="ul">Future work</span></h1><p class="small muted" style="margin-top:6px">Planned work that isn\'t relevant yet. It stays stored with its owner, due date and project, and moves into people\'s workload automatically on its <b>Active from</b> date. ' +
+      "Overdue, blocked, decision and due-within-7-days work is never held back. Only you can see this tab.</p>";
+    if (!list.length) return h + '<p class="empty" style="margin-top:12px">No scheduled work. Set <b>Work starts</b> or <b>Active from</b> on a milestone (Projects → milestone → Edit) to schedule its tasks.</p>';
+    var groups = {}, keys = [];
+    list.forEach(function (t) { var d = activation(t).date; if (!groups[d]) { groups[d] = []; keys.push(d); } groups[d].push(t); });
+    h += '<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Activates</th><th class="num">In</th><th>Project</th><th>Milestone</th><th>Task</th><th>Owner</th><th>Original due</th></tr></thead><tbody>' +
+      list.map(function (t) {
+        var a = activation(t), p = project(t.projectId), m = milestone(t);
+        return '<tr class="click" data-act="futureopen" data-v="' + t.id + '"><td>' + esc(fmtDate(a.date)) + '</td><td class="num">' + dayDiff(a.date) + " days</td><td class=\"wrap small\">" + esc(p ? p.name : "Day-to-day") +
+          '</td><td class="wrap small">' + esc(m ? m.name : "—") + '</td><td class="wrap"><b>' + esc(t.title) + "</b></td><td>" + esc(nameOf(t.personId)) + "</td><td>" + esc(t.due ? fmtDate(t.due) : "No due date") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    h += keys.map(function (d) {
+      return '<section class="section"><h2>Activates ' + esc(fmtDate(d)) + ' <span class="count">' + groups[d].length + '</span> <span class="small muted" style="text-transform:none;font-family:var(--font-body);font-weight:400">· in ' + dayDiff(d) + " days</span></h2>" +
+        '<div class="tasks">' + groups[d].map(function (t) { return taskRow(t, { showPerson: true }); }).join("") + "</div></section>";
+    }).join("");
+    return h;
+  }
+
+  function workloadView() {
+    var rows = S.people.map(function (p) { return { p: p, st: stats(p.id) }; })
+      .sort(function (a, b) { return b.st.load - a.st.load || a.p.name.localeCompare(b.p.name); });
+    var mx = maxLoad();
+    var h = '<h1><span class="ul">Workload</span></h1><p class="muted small" style="margin-top:6px">Load = open tasks weighted by priority (critical 3, high 2, normal 1, low ½) plus 1 for each overdue task. It counts tasks, not hours, so it can\'t see work that isn\'t recorded here. Scheduled future work isn\'t counted until it becomes active (see Future work).</p>';
+    h += '<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Person</th><th>Load</th><th class="num">Open</th><th class="num">Critical/high</th><th class="num">Overdue</th><th class="num">Blocked</th><th class="num">Due in 7 days</th><th>Top focus</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var ll = loadLabel(r.st.load), col = { none: "var(--load-none)", light: "var(--load-light)", mod: "var(--load-mod)", heavy: "var(--load-heavy)" }[ll[1]];
+        var top = focusFor(r.p.id).items[0];
+        return '<tr class="click" data-act="person" data-v="' + r.p.id + '"><td><b>' + esc(r.p.name) + '</b><div class="small muted">' + esc(r.p.role) + "</div></td>" +
+          '<td><div class="lbar"><span style="width:' + Math.min(100, r.st.load / mx * 100) + "%;background:" + col + '"></span></div><span class="load load-' + ll[1] + '">' + ll[0] + "</span></td>" +
+          '<td class="num">' + r.st.open + '</td><td class="num">' + r.st.hi + '</td><td class="num">' + (r.st.overdue || "") + '</td><td class="num">' + (r.st.bl || "") +
+          '</td><td class="num">' + (r.st.week || "") + '</td><td class="wrap small">' + (top ? esc(top.t.title) : '<span class="muted">—</span>') + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+
+    var light = rows.filter(function (r) { return r.st.open > 0 && r.st.load < 4; }).map(function (r) { return r.p.name; });
+    h += '<section class="section"><h2>Delegate a new task</h2><p class="small muted">For new requests. Pick someone to see how many tasks they already have before you assign.</p>' +
+      (light.length ? '<p class="callout">Fewest open tasks right now: ' + esc(light.join(", ")) + ". A low task count doesn't mean free time: not all work is recorded here.</p>" : "") +
+      '<form data-form="new" class="card stack"><label class="field">Task<input type="text" name="title" required maxlength="300" placeholder="What needs doing?"></label>' +
+      '<label class="field">Description and context<textarea name="description" rows="3"></textarea></label>' +
+      '<div class="f2"><label>Assign to<select name="personId" required data-chg="newwho"><option value="">Choose…</option>' + S.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (q) {
+        return '<option value="' + q.id + '">' + esc(q.name) + " · " + stats(q.id).open + " open</option>";
+      }).join("") + '</select></label><label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="critical">Critical</option><option value="low">Low</option></select></label>' +
+      '<label>Due date<input type="date" name="due"></label><label>Project<select name="projectId"><option value="">No project (day-to-day)</option>' +
+      S.projects.map(function (pr) { return '<option value="' + pr.id + '">' + esc(pr.name) + (pr.restricted ? " (restricted)" : "") + "</option>"; }).join("") + '</select></label></div>' +
+      '<div id="newwho" class="small muted"></div><div><button class="btn" type="submit">Assign task</button></div></form></section>';
+    return h;
+  }
+
+  // Sign-ins: a person asks to be linked to a name; only the page owner (Monica) approves, chooses admin or team member, and removes.
+  function signInsPanel() {
+    var own = S.isOwner;
+    var h = '<h1><span class="ul">Sign-ins</span></h1><p class="small muted" style="margin-top:6px">Each person opens this page with their own Claude account and asks to be linked to their name. ' +
+      "Nothing is shown or saved for them until " + (own ? "you approve" : "Monica approves") + " it. Check the Claude account name matches the person before approving.</p>" +
+      '<p class="callout small" style="margin-top:10px"><b>Leadership mode.</b> Admins see everything, including restricted projects and management notes. Because the page can only be shared with Editors, every Editor can technically read Admin information, so share it only with people you approve as admins.</p>';
+    h += '<section class="section"><h2>Waiting for approval <span class="count">' + S.linkReqs.length + "</span></h2>";
+    h += S.linkReqs.length ? '<div class="table-wrap"><table><thead><tr><th>Claude account</th><th>Asks to be</th><th>When</th><th></th></tr></thead><tbody>' +
+      S.linkReqs.map(function (r) {
+        var taken = S.claims.filter(function (c) { return c.personId === r.personId && c.id !== r.id; });
+        return "<tr><td>" + esc(S.names[r.id] || "Name not available") + '<div class="small muted">' + esc(String(r.id).slice(0, 10)) + "…</div></td><td><b>" + esc(person(r.personId) ? nameOf(r.personId) : "Unknown person") + "</b>" +
+          (taken.length ? '<div class="small" style="color:var(--st-prog-fg)">⚠ Already linked to ' + esc(taken.map(function (c) { return S.names[c.id] || "another account"; }).join(", ")) + "</div>" : "") +
+          '</td><td class="small muted">' + esc(r.at ? fmtTime(r.at) : "") + "</td><td>" + (own ? '<div class="row">' +
+          (person(r.personId) ? '<button type="button" class="btn" data-act="approvelink" data-role="admin" data-v="' + esc(r.id) + '">Approve as admin</button>' +
+            '<button type="button" class="btn ghost" data-act="approvelink" data-role="team" data-v="' + esc(r.id) + '">Approve as team member</button>' : "") +
+          '<button type="button" class="btn ghost" data-act="declinelink" data-v="' + esc(r.id) + '">Decline</button></div>' : '<span class="small muted">Monica approves</span>') + "</td></tr>";
+      }).join("") + "</tbody></table></div>" : '<p class="empty">No requests waiting.</p>';
+    h += '</section><section class="section"><h2>Approved sign-ins <span class="count">' + S.claims.length + '</span></h2><p class="small muted">Removing one stops that account seeing or changing anything in the page until it\'s approved again.</p>';
+    if (!S.claims.length) return h + '<p class="empty">No one is linked yet.</p></section>';
+    return h + '<div class="table-wrap"><table><thead><tr><th>Claude account</th><th>Linked to</th><th>Role</th><th>Approved</th><th></th></tr></thead><tbody>' +
+      S.claims.map(function (c) {
+        var isA = c.role === "admin";
+        return "<tr><td>" + esc(S.names[c.id] || "Name not available") + "</td><td><b>" + esc(nameOf(c.personId)) + "</b></td><td>" + (isA ? badge("b-mgmt", "Admin") : badge("b-plain", "Team member")) +
+          '</td><td class="small muted">' + esc(c.at ? fmtTime(c.at) : "") + (c.approvedBy ? " · " + esc(c.approvedBy) : "") + "</td><td>" +
+          (own ? '<div class="row"><button type="button" class="btn ghost" data-act="setrole" data-role="' + (isA ? "team" : "admin") + '" data-v="' + esc(c.id) + '">' + (isA ? "Make team member" : "Make admin") + "</button>" +
+            '<button type="button" class="btn ghost" data-act="unclaim" data-v="' + esc(c.id) + '">Remove</button></div>' : "") + "</td></tr>";
+      }).join("") + "</tbody></table></div></section>";
+  }
+
+  // ---------- PROJECTS (Admin) ----------
+  // Same task records as the People view: a change anywhere shows everywhere.
+  var HEALTH = { on_track: ["On track", "st-done"], at_risk: ["At risk", "st-in_progress"], off_track: ["Off track", "st-blocked"] };
+  var PSTATUS = { draft: "Draft", active: "Active", on_hold: "On hold", completed: "Completed" };
+  function projTasks(id) { return S.tasks.filter(function (t) { return t.projectId === id; }); }
+  function projMs(id) { return S.milestones.filter(function (m) { return m.projectId === id && m.status !== "cancelled"; }); }
+  function counts(ts) {
+    var c = { total: ts.length, done: 0, in_progress: 0, not_started: 0, blocked: 0, overdue: 0 };
+    ts.forEach(function (t) { c[t.status] = (c[t.status] || 0) + 1; if (late(t)) c.overdue++; });
+    c.pct = c.total ? Math.round(c.done / c.total * 100) : null;
+    return c;
+  }
+  function healthBadge(id) {
+    var h = S.health[id];
+    if (!h) return badge("b-plain", "Status not set");
+    var x = HEALTH[h.health] || [h.health, "b-plain"];
+    return badge(x[1], x[0] + (h.reviewed ? "" : " (default, not reviewed)"));
+  }
+  function progressBar(c) {
+    if (!c.total) return '<div class="small muted">No tasks yet</div>';
+    var seg = function (n, cl) { return n ? '<span class="' + cl + '" style="width:' + (n / c.total * 100) + '%"></span>' : ""; };
+    return '<div class="bar" aria-hidden="true">' + seg(c.done, "seg-dn") + seg(c.in_progress, "seg-ip") + seg(c.blocked, "seg-bl") + seg(c.not_started, "seg-ns") + "</div>" +
+      '<div class="small"><b>' + c.pct + "%</b> complete · " + c.done + " of " + c.total + " tasks done</div>";
+  }
+  function gaps(pr) {
+    var g = [], ms = projMs(pr.id), ts = projTasks(pr.id);
+    if (!pr.goal) g.push("No outcome written");
+    if (!pr.leadId) g.push("No lead");
+    if (!pr.start) g.push("No start date");
+    if (!pr.target) g.push("No end date");
+    if (!ms.length) g.push("No milestones");
+    if (!ts.length) g.push("No tasks");
+    if (!S.health[pr.id] || !S.health[pr.id].reviewed) g.push("Status not reviewed");
+    return g;
+  }
+
+  function projectList() {
+    var active = S.projects.filter(function (p) { return p.status !== "completed" && p.status !== "cancelled"; });
+    var h = '<div class="row between"><div><h1><span class="ul">Projects</span></h1><p class="small muted" style="margin-top:6px">Every active project. Restricted projects (and their milestones and tasks) are visible only to you. Open one to see milestones, all its tasks, who\'s doing what and what needs attention.</p></div>' +
+      '<button type="button" class="btn" data-act="pedit" data-v="new">+ New project</button></div>';
+    if (S.pEdit === "new") h += projectForm(null);
+    if (!active.length) return h + '<p class="empty">No active projects yet.</p>';
+    h += '<div class="grid" style="margin-top:14px">' + active.map(function (pr) {
+      var c = counts(projTasks(pr.id)), ms = projMs(pr.id), g = gaps(pr);
+      return '<button type="button" class="pcard" data-act="openproj" data-v="' + pr.id + '"><div class="pname">' + esc(pr.name) + "</div>" +
+        '<div class="row">' + healthBadge(pr.id) + (pr.status && pr.status !== "active" ? badge("b-plain", PSTATUS[pr.status] || pr.status) : "") +
+        (pr.restricted ? badge("b-mgmt", "Restricted · management only") : "") + "</div>" +
+        '<div class="small"><span class="muted">Lead:</span> ' + esc(pr.leadId ? nameOf(pr.leadId) : "Not set") + "</div>" +
+        '<div class="small"><span class="muted">Dates:</span> ' + esc(pr.start ? fmtDate(pr.start) : "No start") + " → " + esc(pr.target ? fmtDate(pr.target) : "no end date") + "</div>" +
+        progressBar(c) +
+        '<div class="nums"><span><b>' + ms.length + "</b> milestones</span><span><b>" + c.total + "</b> tasks</span><span><b>" + c.done + "</b> done</span><span><b>" + c.in_progress +
+        "</b> in progress</span><span><b>" + c.not_started + "</b> not started</span><span" + (c.blocked ? ' style="color:var(--st-block-fg)"' : "") + "><b>" + c.blocked + "</b> blocked</span>" +
+        (function () { var n = projTasks(pr.id).filter(isScheduled).length; return n ? '<span style="color:var(--accent)"><b>' + n + "</b> scheduled</span>" : ""; })() + "</div>" +
+        (g.length ? '<div class="small" style="color:var(--st-prog-fg)">Missing: ' + esc(g.join(" · ")) + "</div>" : "") + "</button>";
+    }).join("") + "</div>";
+    var done = S.projects.filter(function (p) { return p.status === "completed"; });
+    if (done.length) h += '<p class="small muted" style="margin-top:12px">Completed: ' + esc(done.map(function (p) { return p.name; }).join(", ")) + "</p>";
+    return h;
+  }
+
+  function personOptions(sel, allowNone) {
+    return (allowNone ? '<option value="">Unassigned</option>' : "") + S.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (q) {
+      return '<option value="' + q.id + '"' + (q.id === sel ? " selected" : "") + ">" + esc(q.name) + "</option>"; }).join("");
+  }
+  function projectForm(pr) {
+    var v = pr || {};
+    return '<form data-form="project" data-id="' + esc(v.id || "") + '" class="card stack" style="margin-top:14px"><h3>' + (pr ? "Edit project" : "New project") + "</h3>" +
+      '<label class="field">Project name<input type="text" name="name" required maxlength="160" value="' + esc(v.name || "") + '"></label>' +
+      '<label class="field">Intended outcome<input type="text" name="goal" maxlength="2000" value="' + esc(v.goal || "") + '" placeholder="What does success look like?"></label>' +
+      '<label class="field">Description<textarea name="description" rows="3">' + esc(v.description || "") + "</textarea></label>" +
+      '<div class="f2"><label>Lead / owner<select name="leadId">' + personOptions(v.leadId, true) + "</select></label>" +
+      '<label>Start date<input type="date" name="start" value="' + esc(v.start || "") + '"></label>' +
+      '<label>End / target date<input type="date" name="target" value="' + esc(v.target || "") + '"></label>' +
+      '<label>Project state<select name="status">' + Object.keys(PSTATUS).map(function (k) { return '<option value="' + k + '"' + ((v.status || "active") === k ? " selected" : "") + ">" + PSTATUS[k] + "</option>"; }).join("") + "</select></label>" +
+      '<label>Activation lead (days)<input type="number" name="activationLeadDays" min="0" max="365" value="' + esc(v.activationLeadDays === undefined || v.activationLeadDays === null ? 7 : v.activationLeadDays) + '"></label></div>' +
+      '<p class="small muted">Scheduled work in this project shows in people\'s workload this many days before each milestone\'s work starts.</p>' +
+      '<label class="row small" style="align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" name="restricted"' + (v.restricted ? " checked" : "") + '> <span><b>Restricted (management only).</b> The project, its milestones and all its tasks are stored where only you can read them. Team members can\'t see them, even tasks assigned to them.</span></label>' +
+      '<div class="row"><button class="btn" type="submit">' + (pr ? "Save project" : "Create project") + '</button><button class="btn ghost" type="button" data-act="pedit" data-v="">Cancel</button></div></form>';
+  }
+  function milestoneForm(pr, m) {
+    var v = m || {};
+    return '<form data-form="milestone" data-id="' + esc(v.id || "") + '" data-project="' + pr.id + '" class="card stack"><h3>' + (m ? "Edit milestone" : "New milestone") + "</h3>" +
+      '<label class="field">Milestone<input type="text" name="name" required maxlength="160" value="' + esc(v.name || "") + '"></label>' +
+      '<label class="field">Description<textarea name="description" rows="2">' + esc(v.description || "") + "</textarea></label>" +
+      '<label class="field">Deliverable (what "done" looks like)<input type="text" name="deliverable" maxlength="2000" value="' + esc(v.deliverable || "") + '"></label>' +
+      '<div class="f2"><label>Owner<select name="ownerId">' + personOptions(v.ownerId, true) + "</select></label>" +
+      '<label>Due date<input type="date" name="due" value="' + esc(v.due || "") + '"></label>' +
+      '<label>Status<select name="status">' + ["not_started", "in_progress", "awaiting_approval", "complete"].map(function (k) { return '<option value="' + k + '"' + ((v.status || "not_started") === k || (k === "complete" && v.status === "done") ? " selected" : "") + ">" + MS[k] + "</option>"; }).join("") + "</select></label>" +
+      '<label>Work starts<input type="date" name="workStart" value="' + esc(v.workStart || "") + '"></label>' +
+      '<label>Active from (optional override)<input type="date" name="activeFrom" value="' + esc(v.activeFrom || "") + '"></label></div>' +
+      '<p class="small muted">Tasks under this milestone show in people\'s workload from <b>Active from</b>, or ' + leadDays(pr) + " days before <b>Work starts</b>. Leave both blank to show them now. Overdue, blocked and due-within-7-days work always shows.</p>" +
+      '<div class="row"><button class="btn" type="submit">' + (m ? "Save milestone" : "Add milestone") + '</button><button class="btn ghost" type="button" data-act="msedit" data-v="">Cancel</button></div></form>';
+  }
+  function projTaskForm(pr, msId) {
+    return '<form data-form="projtask" data-project="' + pr.id + '" class="card stack"><h3>New task in ' + esc(pr.name) + "</h3>" +
+      '<label class="field">Task<input type="text" name="title" required maxlength="300"></label>' +
+      '<label class="field">Description and context<textarea name="description" rows="2"></textarea></label>' +
+      '<div class="f2"><label>Assign to<select name="personId">' + personOptions("", true) + "</select></label>" +
+      '<label>Milestone<select name="milestoneId"><option value="">None</option>' + projMs(pr.id).map(function (m) { return '<option value="' + m.id + '"' + (m.id === msId ? " selected" : "") + ">" + esc(m.name) + "</option>"; }).join("") + "</select></label>" +
+      '<label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="critical">Critical</option><option value="low">Low</option></select></label>' +
+      '<label>Due date<input type="date" name="due"></label></div>' +
+      '<div class="row"><button class="btn" type="submit">Add task</button><button class="btn ghost" type="button" data-act="addtaskin" data-v="">Cancel</button></div></form>';
+  }
+
+  function projectPage(pr) {
+    var ts = projTasks(pr.id), ms = projMs(pr.id), c = counts(ts), g = gaps(pr), hl = S.health[pr.id];
+    var h = '<button type="button" class="linkbtn small" data-act="openproj" data-v="">← All projects</button>';
+    h += '<div class="phead" style="margin-top:8px"><div><p class="eyebrow">' + (pr.restricted ? "Restricted project · management only" : "Project") + '</p><h1><span class="ul">' + esc(pr.name) + "</span></h1></div>" +
+      '<div class="row"><button type="button" class="btn ghost" data-act="pedit" data-v="edit">Edit project</button></div></div>';
+    if (S.pEdit === "edit") h += projectForm(pr);
+
+    // A. Overview
+    h += '<section class="section"><h2>Overview</h2><div class="cols2"><div class="card stack" style="gap:8px">' +
+      '<dl class="kv"><dt>Outcome</dt><dd>' + (pr.goal ? esc(pr.goal) : '<span class="muted">Not written yet</span>') + "</dd>" +
+      "<dt>Description</dt><dd>" + (pr.description ? '<span class="desc">' + esc(pr.description) + "</span>" : '<span class="muted">None</span>') + "</dd>" +
+      "<dt>Lead</dt><dd>" + esc(pr.leadId ? nameOf(pr.leadId) : "Not set") + "</dd>" +
+      "<dt>Start</dt><dd>" + esc(pr.start ? fmtDate(pr.start) : "Not set") + "</dd>" +
+      "<dt>End / target</dt><dd>" + (pr.target ? esc(fmtDate(pr.target)) + (dayDiff(pr.target) < 0 ? ' <span style="color:var(--critical)">(passed)</span>' : " · " + dayDiff(pr.target) + " days to go") : "Not set") + "</dd>" +
+      "<dt>State</dt><dd>" + esc(PSTATUS[pr.status] || pr.status || "Active") + "</dd></dl>" +
+      '<div class="row"><span class="small muted">Status:</span>' + healthBadge(pr.id) +
+      '<select data-chg="health" data-id="' + pr.id + '" aria-label="Project status"><option value="">Change status…</option>' +
+      Object.keys(HEALTH).map(function (k) { return '<option value="' + k + '">' + HEALTH[k][0] + "</option>"; }).join("") + "</select></div>" +
+      (hl && hl.reviewed ? '<div class="small muted">Set by ' + esc(hl.by) + " · " + esc(fmtTime(hl.at)) + " · management only</div>" : '<div class="small muted">Project status is management only; the team never sees it.</div>') +
+      "</div>" +
+      '<div class="card stack" style="gap:8px"><b>Progress</b>' + progressBar(c) +
+      '<div class="nums"><span><b>' + ms.length + "</b> milestones (" + ms.filter(msDone).length + " done)</span><span><b>" + c.in_progress + "</b> in progress</span><span><b>" + c.not_started +
+      "</b> not started</span><span><b>" + c.blocked + "</b> blocked</span>" + (c.overdue ? '<span style="color:var(--critical)"><b>' + c.overdue + "</b> overdue</span>" : "") + "</div>" +
+      (g.length ? '<div class="small" style="color:var(--st-prog-fg)"><b>Missing information:</b> ' + esc(g.join(" · ")) + "</div>" : "") +
+      projectNotes(pr) + "</div></div></section>";
+
+    // E. Needs attention (kept near the top so problems are seen first)
+    h += attentionBlock(pr, ts, ms);
+
+    // B. Milestones
+    h += '<section class="section"><div class="row between"><h2>Milestones <span class="count">' + ms.length + '</span></h2><button type="button" class="btn ghost" data-act="msedit" data-v="new">+ Add milestone</button></div>';
+    if (S.msEdit === "new") h += milestoneForm(pr, null);
+    if (!ms.length) h += '<p class="empty">No milestones for this project yet. Milestones are the big deliverables or stages; add them as they become clear.</p>';
+    h += '<div class="stack">' + ms.map(function (m) { return milestoneBlock(pr, m); }).join("") + "</div>";
+    var loose = ts.filter(function (t) { return !t.milestoneId || !msById(t.milestoneId); });
+    if (ms.length && loose.length) h += '<p class="small muted">' + loose.length + " task(s) in this project aren't linked to a milestone. See them under All tasks (group by milestone).</p>";
+    h += "</section>";
+
+    // D. Progress by team member
+    h += '<section class="section"><h2>Who\'s doing what</h2>' + memberTable(pr, ts) + "</section>";
+
+    // C. All tasks
+    h += '<section class="section"><div class="row between"><h2>All tasks <span class="count">' + ts.length + '</span></h2><button type="button" class="btn ghost" data-act="addtaskin" data-v="project">+ Add task</button></div>';
+    if (S.addTaskIn === "project") h += projTaskForm(pr, "");
+    h += taskFilters(pr, ts) + groupedTasks(pr, ts) + "</section>";
+
+    // History
+    var log = (pr.log || []).slice().reverse();
+    h += '<section class="section"><h2>Project history</h2>' + (log.length ? '<div class="card log">' + log.map(function (l) {
+      return "<span>" + esc(fmtTime(l.at)) + " · " + esc(who(l)) + ": " + esc(l.text) + "</span>"; }).join("") + "</div>"
+      : '<p class="empty">No changes to the project itself yet. Each task keeps its own history (open a task).</p>') + "</section>";
+    return h;
+  }
+
+  function projectNotes(pr) {
+    var notes = S.projNotes[pr.id] || [];
+    return '<div class="stack" style="gap:6px"><b>Project notes</b> <span class="small muted">Management only</span>' +
+      (notes.length ? '<div class="notes">' + notes.slice().reverse().map(function (n) { return '<div class="note internal"><div class="who">' + esc(who(n)) + " · " + esc(fmtTime(n.at)) + "</div>" + esc(n.text) + "</div>"; }).join("") + "</div>" : "") +
+      '<form data-form="projnote" data-id="' + pr.id + '" class="row"><input type="text" name="text" required placeholder="Add a note about this project" style="flex:1;min-width:180px"><button class="btn" type="submit">Add</button></form></div>';
+  }
+
+  function milestoneBlock(pr, m) {
+    var ts = S.tasks.filter(function (t) { return t.milestoneId === m.id; }), c = counts(ts), open = !!S.msOpen[m.id];
+    var st = msDone(m) ? "done" : m.status === "awaiting_approval" ? "in_progress" : (m.status || "not_started");
+    var risk = !msDone(m) && m.due && dayDiff(m.due) <= 7 && (c.total === 0 || c.done < c.total);
+    var h = '<div class="card stack" style="gap:6px;border-left:5px solid var(--' + (st === "done" ? "st-done" : st === "in_progress" ? "st-prog" : risk ? "st-block" : "st-new") + ')">' +
+      '<div class="row between" style="align-items:flex-start"><div class="stack" style="gap:4px;min-width:0"><div class="row">' + badge("st-" + st, MS[m.status] || "Not started") +
+      (m.due ? badge(dayDiff(m.due) < 0 && st !== "done" ? "b-due-late" : "b-plain", "Due " + fmtDate(m.due)) : badge("b-plain", "No due date")) +
+      (risk ? badge("st-blocked", "At risk") : "") + (m.source === "team" ? badge("b-new", "Added by " + first(m.createdByPerson || m.ownerId)) : "") +
+      (function () { var a = msActiveFrom(m); return a && a.date > TODAY && !msDone(m) ? badge("b-sched", "Scheduled · active from " + fmtDate(a.date)) : a && !msDone(m) ? badge("b-plain", "Active since " + fmtDate(a.date)) : ""; })() + "</div>" +
+      '<div style="font-weight:600;font-size:1.02rem">' + esc(m.name) + "</div>" +
+      (m.description ? '<div class="small">' + esc(m.description) + "</div>" : "") +
+      (m.deliverable ? '<div class="small"><span class="muted">Deliverable:</span> ' + esc(m.deliverable) + "</div>" : "") +
+      '<div class="small muted">Owner: ' + esc(m.ownerId ? nameOf(m.ownerId) : "Not set") + " · " + (c.total ? c.done + " of " + c.total + " tasks done" + (c.blocked ? " · " + c.blocked + " blocked" : "") + (c.total - c.done ? " · " + (c.total - c.done) + " outstanding" : "") : "No tasks linked yet") + "</div></div>" +
+      '<div class="row"><button type="button" class="btn ghost" data-act="msopen" data-v="' + m.id + '">' + (open ? "Hide tasks" : "Open (" + c.total + ")") + '</button><button type="button" class="btn ghost" data-act="msedit" data-v="' + m.id + '">Edit</button></div></div>' +
+      (c.total ? progressBar(c) : "");
+    if (S.msEdit === m.id) h += milestoneForm(pr, m);
+    if (open) {
+      h += '<div class="tasks">' + (ts.length ? ts.slice().sort(order).map(function (t) { return taskRow(t, { showPerson: true }); }).join("") : '<p class="empty">No tasks under this milestone yet.</p>') + "</div>" +
+        (S.addTaskIn === m.id ? projTaskForm(pr, m.id) : '<div><button type="button" class="btn ghost" data-act="addtaskin" data-v="' + m.id + '">+ Add task to this milestone</button></div>');
+    }
+    return h + "</div>";
+  }
+
+  function memberTable(pr, ts) {
+    var by = {};
+    ts.forEach(function (t) { var k = t.personId || ""; (by[k] = by[k] || []).push(t); });
+    var keys = Object.keys(by).sort(function (a, b) { return nameOf(a || null).localeCompare(nameOf(b || null)); });
+    if (!keys.length) return '<p class="empty">No one has tasks in this project yet.</p>';
+    return '<p class="small muted">Only this project\'s tasks, not their other work. Click a name to see everything they\'re carrying.</p><div class="table-wrap"><table><thead><tr><th>Person</th><th class="num">Done</th><th class="num">In progress</th><th class="num">Not started</th><th class="num">Blocked</th><th class="num">Overdue</th><th>Progress</th></tr></thead><tbody>' +
+      keys.map(function (k) {
+        var c = counts(by[k]);
+        return "<tr" + (k ? ' class="click" data-act="person" data-v="' + k + '"' : "") + "><td><b>" + esc(k ? nameOf(k) : "Unassigned") + "</b>" + (k === pr.leadId ? ' <span class="small muted">(lead)</span>' : "") + '</td><td class="num">' + c.done +
+          '</td><td class="num">' + c.in_progress + '</td><td class="num">' + c.not_started + '</td><td class="num"' + (c.blocked ? ' style="color:var(--st-block-fg);font-weight:700"' : "") + ">" + c.blocked +
+          '</td><td class="num"' + (c.overdue ? ' style="color:var(--critical);font-weight:700"' : "") + ">" + c.overdue + '</td><td style="min-width:140px">' + progressBar(c) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+
+  function attentionBlock(pr, ts, ms) {
+    var open = ts.filter(isOpen);
+    var items = [];
+    var add = function (label, list, kind) { if (list.length) items.push({ label: label, list: list, kind: kind }); };
+    add("Overdue tasks", open.filter(late), "task");
+    add("Blocked tasks", open.filter(function (t) { return t.status === "blocked"; }), "task");
+    add("Due in the next 7 days", open.filter(function (t) { var n = dayDiff(t.due); return n !== null && n >= 0 && n <= 7; }), "task");
+    add("Tasks without an owner", open.filter(function (t) { return !t.personId; }), "task");
+    var msRisk = ms.filter(function (m) { var c = counts(S.tasks.filter(function (t) { return t.milestoneId === m.id; })); return !msDone(m) && m.due && dayDiff(m.due) <= 7 && (c.total === 0 || c.done < c.total); });
+    add("Milestones at risk (due within 7 days or overdue, work outstanding)", msRisk, "ms");
+    add("Milestones with outstanding tasks", ms.filter(function (m) { return !msDone(m) && S.tasks.some(function (t) { return t.milestoneId === m.id && isOpen(t); }); }), "ms");
+    add("Milestones with no tasks yet", ms.filter(function (m) { return !msDone(m) && !S.tasks.some(function (t) { return t.milestoneId === m.id; }); }), "ms");
+    add("Milestones without an owner or due date", ms.filter(function (m) { return !msDone(m) && (!m.ownerId || !m.due); }), "ms");
+    var h = '<section class="section"><h2>Needs attention</h2>';
+    if (!items.length) h += '<p class="empty">Nothing overdue, blocked, due soon or unowned.</p>';
+    else h += '<div class="grid">' + items.map(function (it) {
+      return '<div class="card stack" style="gap:6px"><b>' + esc(it.label) + ' <span class="count">' + it.list.length + '</span></b><ul class="clean small">' + it.list.slice(0, 8).map(function (x) {
+        return it.kind === "task" ? "<li>" + esc(x.title) + ' <span class="muted">· ' + esc(x.personId ? nameOf(x.personId) : "Unassigned") + " · " + esc(dueText(x)) + "</span></li>"
+          : "<li>" + esc(x.name) + ' <span class="muted">· ' + esc(x.due ? "due " + fmtDate(x.due) : "no due date") + " · " + esc(x.ownerId ? nameOf(x.ownerId) : "no owner") + "</span></li>";
+      }).join("") + (it.list.length > 8 ? "<li class=\"muted\">and " + (it.list.length - 8) + " more</li>" : "") + "</ul></div>";
+    }).join("") + "</div>";
+    h += '<details class="card small"><summary style="cursor:pointer;font-weight:600">Review: are any deliverables not captured yet?</summary>' +
+      '<p class="muted" style="margin:8px 0 4px">This page can\'t know what\'s missing, so nothing here is created automatically. Check the milestones above against the full scope of the project. For an event, for example, you might expect stages like these (illustrative only):</p>' +
+      '<ul class="clean muted"><li>Planning and coordination</li><li>Marketing and promotion</li><li>Registrations</li><li>Venue and logistics</li><li>Speakers and program</li><li>On-the-day execution</li><li>Post-event follow-up</li></ul>' +
+      '<p class="muted" style="margin-top:6px">Add any that are real with "+ Add milestone".</p></details>';
+    return h + "</section>";
+  }
+
+  function taskFilters(pr, ts) {
+    var f = S.pf, people = {};
+    ts.forEach(function (t) { people[t.personId || ""] = 1; });
+    var sel = function (k, label, opts) {
+      return '<label class="field" style="min-width:140px">' + label + '<select data-chg="pf" data-k="' + k + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (f[k] === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></label>";
+    };
+    return '<div class="row" style="align-items:flex-end;gap:10px">' +
+      sel("group", "Group by", [["status", "Status"], ["person", "Assigned person"], ["milestone", "Milestone"], ["priority", "Priority"], ["due", "Due date"]]) +
+      sel("status", "Status", [["", "All"], ["open", "All open"], ["not_started", "Not started"], ["in_progress", "In progress"], ["blocked", "Blocked"], ["done", "Done"]]) +
+      sel("person", "Person", [["", "Everyone"]].concat(Object.keys(people).map(function (k) { return [k || "none", k ? nameOf(k) : "Unassigned"]; }))) +
+      sel("milestone", "Milestone", [["", "All"], ["none", "No milestone"]].concat(projMs(pr.id).map(function (m) { return [m.id, m.name]; }))) +
+      sel("priority", "Priority", [["", "All"], ["critical", "Critical"], ["high", "High"], ["normal", "Normal"], ["low", "Low"]]) +
+      sel("vis", "Show", [["", "All (full plan)"], ["active", "Active only"], ["scheduled", "Scheduled only"]]) +
+      (f.status || f.person || f.milestone || f.priority || f.vis ? '<button type="button" class="btn ghost" data-act="pfclear">Clear filters</button>' : "") + "</div>";
+  }
+  function groupedTasks(pr, ts) {
+    var f = S.pf;
+    var list = ts.filter(function (t) {
+      if (f.status === "open" ? !isOpen(t) : f.status && t.status !== f.status) return false;
+      if (f.person && (f.person === "none" ? t.personId : t.personId !== f.person)) return false;
+      if (f.milestone && (f.milestone === "none" ? (t.milestoneId && msById(t.milestoneId)) : t.milestoneId !== f.milestone)) return false;
+      if (f.priority && t.priority !== f.priority) return false;
+      if (f.vis === "active" && (isScheduled(t) || !isOpen(t))) return false;
+      if (f.vis === "scheduled" && !isScheduled(t)) return false;
+      return true;
+    }).sort(order);
+    if (!list.length) return '<p class="empty">' + (ts.length ? "No tasks match these filters." : "No tasks in this project yet.") + "</p>";
+    var key, label;
+    if (f.group === "person") { key = function (t) { return t.personId || ""; }; label = function (k) { return k ? nameOf(k) : "Unassigned"; }; }
+    else if (f.group === "milestone") { key = function (t) { return t.milestoneId && msById(t.milestoneId) ? t.milestoneId : ""; }; label = function (k) { return k ? msById(k).name : "No milestone"; }; }
+    else if (f.group === "priority") { key = function (t) { return t.priority || "normal"; }; label = function (k) { return PRIO[k] || k; }; }
+    else if (f.group === "due") {
+      key = function (t) { if (t.status === "done") return "5"; var n = dayDiff(t.due); return n === null ? "4" : n < 0 ? "0" : n <= 7 ? "1" : n <= 30 ? "2" : "3"; };
+      label = function (k) { return { "0": "Overdue", "1": "Due within 7 days", "2": "Due within 30 days", "3": "Later", "4": "No due date", "5": "Done" }[k]; };
+    } else { key = function (t) { return t.status; }; label = function (k) { return STATUS[k] || k; }; }
+    var groups = {}, orderKeys = [];
+    list.forEach(function (t) { var k = key(t); if (!groups[k]) { groups[k] = []; orderKeys.push(k); } groups[k].push(t); });
+    if (f.group === "status") orderKeys.sort(function (a, b) { return ["blocked", "in_progress", "not_started", "done"].indexOf(a) - ["blocked", "in_progress", "not_started", "done"].indexOf(b); });
+    else if (f.group === "priority") orderKeys.sort(function (a, b) { return ["critical", "high", "normal", "low"].indexOf(a) - ["critical", "high", "normal", "low"].indexOf(b); });
+    else orderKeys.sort(function (a, b) { return f.group === "due" ? a.localeCompare(b) : label(a).localeCompare(label(b)); });
+    return orderKeys.map(function (k) {
+      return '<div class="stack" style="gap:8px;margin-top:6px"><h3>' + esc(label(k)) + ' <span class="count">' + groups[k].length + '</span></h3><div class="tasks">' +
+        groups[k].map(function (t) { return taskRow(t, { showPerson: true }); }).join("") + "</div></div>";
+    }).join("");
+  }
+
+  // Project writes (Admin only; the db rules let only the owner write projects and project health/notes).
+  function projLog(pr, text) {
+    var entry = { at: new Date().toISOString(), by: byLabel(), text: text };
+    return (pr.log || []).concat([entry]);
+  }
+  function projPath(pr) { return pr && pr.restricted ? "mgmt/restricted/projects" : "projects"; }
+  function msCol(pr) { return pr && pr.restricted ? "mgmt/restricted/milestones" : "milestones"; }
+  function taskCol(pr) { return pr && pr.restricted ? "mgmt/restricted/tasks" : "tasks"; }
+  function saveProject(fd, id) {
+    var data = { name: String(fd.get("name")).trim().slice(0, 160), goal: String(fd.get("goal") || "").slice(0, 2000), description: String(fd.get("description") || "").slice(0, 5000),
+      leadId: fd.get("leadId") || null, start: fd.get("start") || null, target: fd.get("target") || null, status: fd.get("status") || "active",
+      activationLeadDays: fd.get("activationLeadDays") === "" || fd.get("activationLeadDays") === null ? 7 : Math.max(0, Math.min(365, Number(fd.get("activationLeadDays")) || 0)) };
+    var wantR = !!fd.get("restricted");
+    if (data.start && data.target && data.target < data.start) { flash("The end date can't be before the start date"); return; }
+    S.pEdit = null;
+    if (id) {
+      var pr = project(id), changed = Object.keys(data).filter(function (k) { return (pr[k] || null) !== (data[k] || null) && !(pr[k] === "" && !data[k]); });
+      var names = { name: "name", goal: "outcome", description: "description", leadId: "lead", start: "start date", target: "end date", status: "state", activationLeadDays: "activation lead" };
+      if ((pr.activationLeadDays === undefined || pr.activationLeadDays === null) && data.activationLeadDays === 7) changed = changed.filter(function (k) { return k !== "activationLeadDays"; });
+      if (changed.length) {
+        data.log = projLog(pr, "Changed " + changed.map(function (k) { return names[k]; }).join(", ") + (changed.indexOf("leadId") >= 0 ? " (lead: " + (data.leadId ? nameOf(data.leadId) : "none") + ")" : ""));
+        data.updatedAt = new Date().toISOString();
+        Object.assign(pr, data); render();
+        var w = db.doc(projPath(pr) + "/" + id).update(data).then(function () { if (wantR === !!pr.restricted) flash("Project saved"); });
+        w.catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+        if (wantR !== !!pr.restricted) w.then(function () { moveProject(project(id), wantR); });
+      } else if (wantR !== !!pr.restricted) moveProject(pr, wantR);
+      else render();
+    } else {
+      var at = new Date().toISOString();
+      data.source = "admin"; data.priority = "normal"; data.createdAt = at; data.log = [{ at: at, by: byLabel(), text: "Created this project" + (wantR ? " (restricted)" : "") }];
+      if (wantR) data.restricted = true;
+      db.collection(wantR ? "mgmt/restricted/projects" : "projects").add(data).then(function (ref) { S.projectId = ref && ref.id ? ref.id : null; flash("Project created"); render(); })
+        .catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+    }
+  }
+  // Moving a project in or out of restricted storage copies the project, its milestones and its tasks to the other place, then deletes the old copies.
+  // Tasks that were restricted on their own (not because of the project) stay restricted.
+  function moveProject(pr, toR) {
+    if (!pr) return;
+    var clean = function (o, extra) { var x = {}; Object.keys(o).forEach(function (k) { if (k.charAt(0) !== "_" && k !== "id") x[k] = o[k]; }); return Object.assign(x, extra); };
+    var at = new Date().toISOString(), fromP = projPath(pr), toPr = { restricted: toR };
+    var ms = S.milestones.filter(function (m) { return m.projectId === pr.id; });
+    var ts = S.tasks.concat(S.removed).filter(function (t) { return t.projectId === pr.id && t._raw && (toR ? !t.restricted : t.restricted && t._raw.viaProject); });
+    var sets = [], dels = [];
+    sets.push(db.doc(projPath(toPr) + "/" + pr.id).set(clean(pr, { restricted: toR, log: projLog(pr, toR ? "Made restricted (management only)" : "Made visible to the team"), updatedAt: at })));
+    dels.push(fromP + "/" + pr.id);
+    ms.forEach(function (m) { sets.push(db.doc(msCol(toPr) + "/" + m.id).set(clean(m, { restricted: toR }))); dels.push((m._path || "milestones") + "/" + m.id); });
+    ts.forEach(function (t) { sets.push(db.doc(taskCol(toPr) + "/" + t.id).set(clean(t._raw, { restricted: toR, viaProject: toR }))); dels.push((t._path || "tasks") + "/" + t.id); });
+    Promise.all(sets).then(function () { return Promise.all(dels.map(function (d) { return db.doc(d).delete(); })); })
+      .then(function () { flash(toR ? "Restricted: only you can see this project now" : "The team can see this project now"); })
+      .catch(function (e) { flash("Couldn't move everything (" + (e && e.code || "error") + "). Try again."); });
+  }
+  function saveMilestone(fd, id, projectId) {
+    var pr = project(projectId);
+    var data = { name: String(fd.get("name")).trim().slice(0, 160), description: String(fd.get("description") || "").slice(0, 5000), deliverable: String(fd.get("deliverable") || "").slice(0, 2000),
+      ownerId: fd.get("ownerId") || null, due: fd.get("due") || null, status: fd.get("status") || "not_started",
+      workStart: fd.get("workStart") || null, activeFrom: fd.get("activeFrom") || null, updatedAt: new Date().toISOString(), updatedBy: byLabel() };
+    S.msEdit = null;
+    if (id) {
+      var m = msById(id); Object.assign(m, data); render();
+      db.doc((m._path || "milestones") + "/" + id).update(data).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+      if (pr) db.doc(projPath(pr) + "/" + pr.id).update({ log: pr.log = projLog(pr, "Edited milestone: " + data.name) });
+      flash("Milestone saved");
+    } else {
+      data.projectId = projectId; data.source = "admin"; data.createdAt = data.updatedAt; data.sort = projMs(projectId).length;
+      if (pr && pr.restricted) data.restricted = true;
+      db.collection(msCol(pr)).add(data).then(function () { flash("Milestone added"); }).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+      if (pr) db.doc(projPath(pr) + "/" + pr.id).update({ log: pr.log = projLog(pr, "Added milestone: " + data.name) });
+    }
+  }
+  function addProjTask(fd, projectId) {
+    var at = new Date().toISOString(), pid = fd.get("personId") || null, pr = project(projectId);
+    var doc = { title: String(fd.get("title")).trim().slice(0, 300), description: String(fd.get("description") || "").slice(0, 4000), personId: pid,
+      createdBy: me() ? me().id : null, projectId: projectId, milestoneId: fd.get("milestoneId") || null, due: fd.get("due") || null, status: "not_started",
+      priority: fd.get("priority") || "normal", blockedReason: "", completedAt: null, completedBy: "", restricted: !!(pr && pr.restricted), followUp: null, notes: [],
+      log: [{ at: at, by: byLabel(), text: "Created" + (pid ? " and assigned to " + nameOf(pid) : " (no owner yet)"), asAdmin: true, internal: false }],
+      source: "admin", createdAt: at, updatedAt: at, updatedBy: byLabel() };
+    if (pr && pr.restricted) doc.viaProject = true;
+    S.addTaskIn = null;
+    db.collection(taskCol(pr)).add(doc).then(function () { flash("Task added" + (pid ? " for " + first(pid) : "")); }).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+    render();
+  }
+  function setHealth(id, val) {
+    if (!HEALTH[val]) return;
+    var byProject = Object.assign({}, S.health); byProject[id] = { health: val, reviewed: true, at: new Date().toISOString(), by: byLabel() };
+    S.health = byProject; render();
+    db.doc("mgmt/health").set({ byProject: byProject }).then(function () { flash("Status: " + HEALTH[val][0]); }).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+    var pr = project(id); if (pr) db.doc(projPath(pr) + "/" + id).update({ log: pr.log = projLog(pr, "Status set to " + HEALTH[val][0]) });
+  }
+  function addProjNote(id, text) {
+    text = String(text || "").trim(); if (!text) return;
+    var notes = (S.projNotes[id] || []).concat([{ text: text.slice(0, 4000), by: byLabel(), at: new Date().toISOString() }]);
+    S.projNotes[id] = notes; render();
+    db.doc("mgmt/projnotes/notes/" + id).set({ projectId: id, notes: notes }).then(function () { flash("Note added (management only)"); }).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+  }
+
+  // ---------- EVENTS & WORKFLOWS (Admin) ----------
+  // The ops calendar is the source of truth for event dates. This reference (from the BB Events Management Sheet, the Conference
+  // flowchart and the Workshop Wednesday flowchart) is the source for the preparation process. Generated work is a draft until approved.
+  // The event reference (Events Management Sheet, flowcharts, LEAD TIME tiers and the 2027 calendar list) is company process
+  // information, so it lives in owner-only storage (mgmt/eventref) and is loaded for Admin only, never shipped in the page itself.
+  // when.k: before (d days before start) · day (event day) · after (d days after end) · q4prev (Q4 of previous year, no exact date) ·
+  //         first (d days before the month's first session) · prev26 (26th of the previous month) · month1 (1st of the month)
+  var SRC = {}, TIERS = {}, ETYPES = [], COMPS = {}, WF = {}, CAL_EVENTS = [];
+  function etype(id) { return ETYPES.find(function (x) { return x.id === id; }); }
+  function tierOf(typeId) { var ov = S.evTypeTier[typeId]; var t = etype(typeId); return ov !== undefined ? ov : t ? t.tier : null; }
+  function srcLabel(s) { return String(s || "").replace(/\b(SHEET|TEST|LEAD|FLOW|WWF|CAL|LOV)\b/g, function (k) { return SRC[k] ? SRC[k].split(" · ").pop().replace("BB Events Management Sheet", "Events sheet") : k; }); }
+  function isWeekend(d) { var n = new Date(d + "T00:00:00Z").getUTCDay(); return n === 0 || n === 6; }
+  function wwMonthKey(d) { return d.slice(0, 7); }
+
+  // Work out the proposed project for one calendar event: stages → milestones, steps → tasks with original due dates.
+  function proposal(ev) {
+    var wf = WF[etype(ev.type) && etype(ev.type).wf];
+    if (!wf) return null;
+    var sessions = [ev], key = ev.key, name = ev.title + " · " + fmtDate(ev.start) + (ev.end ? " – " + fmtDate(ev.end) : "") + " " + ev.start.slice(0, 4);
+    if (wf.monthly) {
+      sessions = CAL_EVENTS.filter(function (x) { return x.type === "ww" && wwMonthKey(x.start) === wwMonthKey(ev.start); }).sort(function (a, b) { return a.start.localeCompare(b.start); });
+      key = "ww-month-" + wwMonthKey(ev.start);
+      name = "Workshop Wednesday · " + new Date(ev.start + "T00:00:00Z").toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+    }
+    var first = sessions[0].start, monthStart = first.slice(0, 8) + "01";
+    var due = function (w, s) {
+      if (w.k === "before") return addDays(s.start, -w.d);
+      if (w.k === "day") return s.start;
+      if (w.k === "after") return addDays(s.end || s.start, w.d);
+      if (w.k === "first") return addDays(first, -w.d);
+      if (w.k === "month1") return monthStart;
+      if (w.k === "prev26") { var p = new Date(monthStart + "T00:00:00Z"); p.setUTCMonth(p.getUTCMonth() - 1); p.setUTCDate(26); return p.toISOString().slice(0, 10); }
+      return null;
+    };
+    var stages = wf.stages.map(function (st) {
+      var tasks = [];
+      var targets = st.scope === "session" ? sessions : [sessions[0]];
+      targets.forEach(function (s) {
+        st.steps.forEach(function (step) {
+          var d = due(step.when, s);
+          tasks.push({ key: step.id + (st.scope === "session" ? "-" + s.start : ""), stepId: step.id, title: step.t + (st.scope === "session" && sessions.length > 1 ? " · " + fmtDate(s.start) : ""),
+            comp: step.c, rule: step.txt, due: d, ownerRole: step.owner || "", desc: step.desc || "", src: step.src, flag: step.flag || "", gate: !!step.gate,
+            past: !!(d && d < TODAY), weekend: !!(d && isWeekend(d)) });
+        });
+      });
+      var dated = tasks.map(function (t) { return t.due; }).filter(Boolean).sort();
+      return { name: st.name, tasks: tasks, workStart: dated[0] || null, due: dated[dated.length - 1] || null };
+    });
+    var tier = TIERS[tierOf(wf.type)] || null;
+    var lead = tier && tier.leadDays ? addDays(first, -tier.leadDays) : null;
+    var earliest = stages.map(function (s) { return s.workStart; }).filter(Boolean).sort()[0];
+    return { key: key, wfId: Object.keys(WF).find(function (k) { return WF[k] === wf; }), wf: wf, ev: ev, sessions: sessions, name: name, tier: tier, prepStart: lead,
+      earliest: earliest, leadConflict: !!(lead && earliest && earliest < lead), stages: stages };
+  }
+  function activeFromOf(stage, leadDays) { return stage.workStart ? addDays(stage.workStart, -leadDays) : null; }
+
+  function eventsView() {
+    var sub = S.evSub || "calendar";
+    var subs = [["calendar", "Calendar events"], ["types", "Event types & tiers"], ["components", "Shared components"], ["workflows", "Workflows"], ["issues", "To confirm"]];
+    var h = '<div class="row between"><div><h1><span class="ul">Events & workflows</span></h1><p class="small muted" style="margin-top:6px">The <b>ops calendar</b> controls event dates. The <b>event reference</b> (Events Management Sheet + flowcharts) controls the preparation process. this <b>Command Centre</b> manages the work. Generated projects stay drafts until you approve them.</p></div></div>';
+    if (!S.refLoaded) return h + '<p class="empty" style="margin-top:12px">Loading the event reference (stored privately for Admin)…</p>';
+    if (S.evSel) return h + reviewView(S.evSel);
+    h += '<div class="row" style="margin:12px 0">' + subs.map(function (s) { return '<button type="button" class="btn ' + (sub === s[0] ? "" : "ghost") + '" data-act="evsub" data-v="' + s[0] + '">' + s[1] + "</button>"; }).join("") + "</div>";
+    if (sub === "types") return h + typesView();
+    if (sub === "components") return h + componentsView();
+    if (sub === "workflows") return h + workflowsView();
+    if (sub === "issues") return h + issuesView();
+    return h + calendarView();
+  }
+  function calendarView() {
+    var h = '<p class="callout small">Read from the <b>2027 Master Calendar V2</b> (the Lovable calendar has no 2027 entries yet). Once the developer\'s read-only feed exists, this list comes straight from the calendar. Nothing here is a second calendar; dates are never edited here.</p>';
+    return h + '<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Date</th><th>Calendar event</th><th>Event type</th><th>Tier · lead time</th><th>Workflow</th><th></th></tr></thead><tbody>' +
+      CAL_EVENTS.map(function (ev) {
+        var t = etype(ev.type), tierId = tierOf(ev.type), tier = TIERS[tierId], p = t && t.wf ? proposal(ev) : null, d = p ? S.drafts[p.key] : null;
+        var status = !t || !t.wf ? '<span class="muted small">' + (tierId ? "No workflow yet" : "Type needs review") + "</span>"
+          : d && d.status === "approved" ? badge("st-done", "Approved · project created") : d ? badge("st-in_progress", "Draft") : badge("b-plain", "Not generated");
+        return "<tr><td>" + esc(fmtDate(ev.start)) + (ev.end ? " – " + esc(fmtDate(ev.end)) : "") + " " + ev.start.slice(0, 4) + '</td><td class="wrap"><b>' + esc(ev.title) + '</b><div class="small muted">' + esc(SRC[ev.src]) + "</div></td><td>" +
+          esc(t ? t.label : ev.type) + "</td><td>" + (tier ? esc(tier.label) + ' <span class="muted small">· ' + esc(tier.leadText) + "</span>" : '<span class="muted">Needs review</span>') + "</td><td>" + status + "</td><td>" +
+          (p ? '<button type="button" class="btn ghost" data-act="evopen" data-v="' + esc(ev.key) + '">' + (d ? "Open" : "Preview workflow") + "</button>" : "") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+  function typesView() {
+    var h = '<div class="grid" style="margin-top:4px">' + Object.keys(TIERS).map(function (k) {
+      var t = TIERS[k];
+      return '<div class="card stack" style="gap:6px"><div class="pname">' + esc(t.label) + '</div><div class="small"><b>Lead time:</b> ' + esc(t.leadText) + '</div><div class="small muted">' + esc(t.rule) + '</div><div class="small">' +
+        esc(ETYPES.filter(function (e) { return tierOf(e.id) === k; }).map(function (e) { return e.label; }).join(" · ") || "—") + '</div><div class="small muted">Source: ' + esc(srcLabel(t.src)) + "</div></div>";
+    }).join("") + "</div>";
+    return h + '<section class="section"><h2>Event types</h2><p class="small muted">Tiers come from the LEAD TIME sheet. Types the sheet doesn\'t classify stay <b>Needs review</b> until you assign one; nothing is guessed.</p><div class="table-wrap"><table><thead><tr><th>Event type</th><th>Tier</th><th>Workflow</th><th>What the sheet has</th></tr></thead><tbody>' +
+      ETYPES.map(function (e) {
+        var tier = tierOf(e.id), ov = S.evTypeTier[e.id] !== undefined;
+        return "<tr><td><b>" + esc(e.label) + "</b></td><td>" + (e.tier && !ov ? esc(TIERS[e.tier].label) : '<select data-chg="evtier" data-id="' + e.id + '"><option value="">Needs review</option>' +
+          Object.keys(TIERS).map(function (k) { return '<option value="' + k + '"' + (tier === k ? " selected" : "") + ">" + TIERS[k].label + "</option>"; }).join("") + "</select>" + (ov ? ' <span class="small muted">set by you</span>' : "")) +
+          "</td><td>" + (e.wf ? badge("st-done", WF[e.wf].label) : '<span class="muted small">Not built</span>') + '</td><td class="wrap small">' + esc(e.info) + "</td></tr>";
+      }).join("") + "</tbody></table></div></section>";
+  }
+  function componentsView() {
+    var h = '<p class="small muted">Shared building blocks. Each workflow uses the component with <b>its own</b> timing, owner and detail, so Deep Dive and Workshop Wednesday share speaker coordination, graphics, promo, online prep, live support and recording without being merged.</p>';
+    return h + Object.keys(COMPS).map(function (c) {
+      var rows = [];
+      ["dd", "ww", "conf"].forEach(function (w) { WF[w].stages.forEach(function (st) { st.steps.forEach(function (s) { if (s.c === c) rows.push({ wf: WF[w].label, s: s }); }); }); });
+      if (!rows.length) return "";
+      return '<section class="section"><h2>' + esc(COMPS[c]) + ' <span class="count">' + rows.length + '</span></h2><div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Step</th><th>Timing</th><th>Owner (as in source)</th><th>Source</th></tr></thead><tbody>' +
+        rows.map(function (r) { return "<tr><td>" + esc(r.wf) + '</td><td class="wrap">' + esc(r.s.t) + "</td><td>" + esc(r.s.txt) + "</td><td>" + esc(r.s.owner || "Not stated") + '</td><td class="small muted wrap">' + esc(srcLabel(r.s.src)) + "</td></tr>"; }).join("") +
+        "</tbody></table></div></section>";
+    }).join("");
+  }
+  function workflowsView() {
+    return Object.keys(WF).map(function (k) {
+      var w = WF[k], n = 0; w.stages.forEach(function (s) { n += s.steps.length; });
+      return '<section class="section"><h2>' + esc(w.label) + ' <span class="count">' + n + ' steps</span></h2>' +
+        (w.notes ? '<ul class="clean small muted">' + w.notes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
+        w.stages.map(function (st) {
+          return '<div class="card" style="margin-top:8px"><b>' + esc(st.name) + "</b>" + (st.scope ? ' <span class="small muted">(' + (st.scope === "session" ? "once per session" : "once per month") + ")</span>" : "") +
+            '<ul class="clean small" style="margin-top:6px">' + st.steps.map(function (s) {
+              return "<li>" + esc(s.t) + ' <span class="muted">· ' + esc(s.txt) + " · " + esc(COMPS[s.c]) + (s.owner ? " · " + esc(s.owner) : "") + " · " + esc(srcLabel(s.src)) + "</span>" + (s.flag ? ' <span style="color:var(--st-prog-fg)">⚠ ' + esc(s.flag) + "</span>" : "") + "</li>";
+            }).join("") + "</ul></div>";
+        }).join("") +
+        (w.yearly ? '<div class="card small" style="margin-top:8px"><b>Yearly set-up (not generated per event)</b><ul class="clean">' + w.yearly.map(function (y) { return "<li>" + esc(y.t) + ' <span class="muted">· ' + esc(y.when) + " · " + esc(srcLabel(y.src)) + "</span></li>"; }).join("") + "</ul></div>" : "") +
+        (w.sheetOnly ? '<div class="card small" style="margin-top:8px"><b>In the spreadsheet but not the flowchart (for review, not added)</b><ul class="clean">' + w.sheetOnly.map(function (y) { return "<li>" + esc(y.t) + ' <span class="muted">· ' + esc(y.when) + " · " + esc(srcLabel(y.src)) + "</span></li>"; }).join("") + "</ul></div>" : "") +
+        "</section>";
+    }).join("");
+  }
+  function issuesView() {
+    var items = [];
+    Object.keys(WF).forEach(function (k) { WF[k].stages.forEach(function (st) { st.steps.forEach(function (s) { if (s.flag) items.push([WF[k].label, s.t, s.flag, s.src]); }); }); (WF[k].notes || []).forEach(function (n) { if (/confirm|differ|longer/i.test(n)) items.push([WF[k].label, "Workflow", n, ""]); }); });
+    items.push(["All events", "Owners", "The sheet names roles or people for some steps (see each step's owner); people aren't assigned until you choose them at review.", ""]);
+    items.push(["Event types", "Needs review", ETYPES.filter(function (e) { return !tierOf(e.id); }).map(function (e) { return e.label; }).join(", ") + ": not classified in LEAD TIME.", ""]);
+    items.push(["Calendar", "2027 data", "The Lovable calendar has no 2027 events yet; the list uses the 2027 Master Calendar V2 PDF until the read-only feed exists.", ""]);
+    return '<div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Step</th><th>What needs confirming</th><th>Source</th></tr></thead><tbody>' +
+      items.map(function (i) { return "<tr><td>" + esc(i[0]) + '</td><td class="wrap">' + esc(i[1]) + '</td><td class="wrap">' + esc(i[2]) + '</td><td class="small muted wrap">' + esc(srcLabel(i[3])) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+
+  // Review: preview → draft (owner-only) → approve (creates the project, milestones and tasks). Activation follows the Future work rules.
+  function reviewView(evKey) {
+    var ev = CAL_EVENTS.find(function (x) { return x.key === evKey; }); if (!ev) return "";
+    var p = proposal(ev), d = S.drafts[p.key], lead = d && d.leadDays !== undefined ? d.leadDays : 7;
+    var excl = (d && d.excluded) || {}, owners = (d && d.owners) || {};
+    var n = 0, past = 0; p.stages.forEach(function (s) { s.tasks.forEach(function (t) { if (!excl[t.key]) { n++; if (t.past) past++; } }); });
+    var h = '<button type="button" class="linkbtn small" data-act="evopen" data-v="">← All calendar events</button>';
+    h += '<div class="phead" style="margin-top:8px"><div><p class="eyebrow">' + (d && d.status === "approved" ? "Approved" : d ? "Draft · not visible to the team" : "Preview · nothing saved yet") + '</p><h1><span class="ul">' + esc(p.name) + "</span></h1></div></div>";
+    h += '<div class="cols2"><div class="card stack small" style="gap:4px"><div><b>Calendar event:</b> ' + esc(ev.title) + " · " + esc(fmtDate(ev.start)) + (ev.end ? " – " + esc(fmtDate(ev.end)) : "") + " " + ev.start.slice(0, 4) + ' <span class="muted">(' + esc(SRC[ev.src]) + ")</span></div>" +
+      (p.sessions.length > 1 ? "<div><b>Sessions this month:</b> " + esc(p.sessions.map(function (s) { return fmtDate(s.start); }).join(", ")) + "</div>" : "") +
+      "<div><b>Workflow:</b> " + esc(p.wf.label) + "</div><div><b>Tier:</b> " + (p.tier ? esc(p.tier.label) + " · lead time " + esc(p.tier.leadText) + " → prep starts <b>" + esc(fmtDate(p.prepStart)) + "</b>" : "Needs review") + "</div>" +
+      (p.leadConflict ? '<div style="color:var(--st-prog-fg)">⚠ The earliest step (' + esc(fmtDate(p.earliest)) + ") is before the tier's prep start: lead time to confirm.</div>" : "") +
+      "</div>" +
+      '<div class="card stack small" style="gap:6px"><div><b>' + n + "</b> tasks · <b>" + p.stages.length + "</b> milestones" + (past ? ' · <span style="color:var(--st-prog-fg)"><b>' + past + "</b> already past their original date (will show as Needs confirmation)</span>" : "") + "</div>" +
+      '<label class="row">Activation lead <input type="number" min="0" max="365" style="width:70px" data-chg="evlead" data-v="' + esc(p.key) + '" value="' + lead + '"' + (d && d.status === "approved" ? " disabled" : "") + '> days before each milestone\'s work starts</label>' +
+      '<div class="muted">Original due dates come from the calendar date and the workflow and are never moved. Tasks appear in people\'s worklists from their Active from date; until then they sit in Future work.</div>' +
+      (d && d.status === "approved" ? '<div><button type="button" class="btn ghost" data-act="openproj" data-v="' + esc(d.projectId) + '">Open the project →</button></div>'
+        : '<div class="row">' + (d ? '<button type="button" class="btn" data-act="evapprove" data-v="' + esc(p.key) + '" data-ev="' + esc(ev.key) + '">Approve & create project</button><button type="button" class="btn ghost" data-act="evdiscard" data-v="' + esc(p.key) + '">Discard draft</button>'
+          : '<button type="button" class="btn" data-act="evdraft" data-v="' + esc(p.key) + '" data-ev="' + esc(ev.key) + '">Save as draft for review</button>') + "</div>") + "</div></div>";
+    h += p.stages.map(function (st) {
+      var af = activeFromOf(st, lead);
+      return '<section class="section"><div class="row between"><h2>' + esc(st.name) + ' <span class="count">' + st.tasks.filter(function (t) { return !excl[t.key]; }).length + "</span></h2>" +
+        '<span class="small muted">' + (st.workStart ? "Work starts " + esc(fmtDate(st.workStart)) + " · active from <b>" + esc(fmtDate(af)) + "</b>" + (af > TODAY ? " (scheduled)" : " (active now)") : "No dated steps") + "</span></div>" +
+        '<div class="table-wrap"><table><thead><tr><th></th><th>Task</th><th>Component</th><th>Original due</th><th>Owner (source)</th><th>Assign to</th><th>Source</th></tr></thead><tbody>' +
+        st.tasks.map(function (t) {
+          var off = !!excl[t.key], locked = d && d.status === "approved";
+          return '<tr style="' + (off ? "opacity:.45" : "") + '"><td>' + (d && !locked ? '<input type="checkbox" data-chg="evincl" data-v="' + esc(p.key) + '" data-k="' + esc(t.key) + '"' + (off ? "" : " checked") + ' aria-label="Include ' + esc(t.title) + '">' : "") +
+            '</td><td class="wrap"><b>' + esc(t.title) + "</b>" + (t.gate ? ' <span class="badge b-mgmt">Gate: speakers confirmed</span>' : "") +
+            (t.flag ? '<div class="small" style="color:var(--st-prog-fg)">⚠ ' + esc(t.flag) + "</div>" : "") + '</td><td class="small">' + esc(COMPS[t.comp]) +
+            "</td><td>" + (t.due ? esc(fmtDate(t.due)) + ' <div class="small muted">' + esc(t.rule) + "</div>" + (t.past ? '<div class="small" style="color:var(--st-prog-fg)">Past · needs confirmation</div>' : "") + (t.weekend ? '<div class="small muted">Weekend</div>' : "") : '<span class="muted">' + esc(t.rule) + "</span>") +
+            '</td><td class="small">' + esc(t.ownerRole || "Not stated") + "</td><td>" +
+            (d && !locked ? '<select data-chg="evowner" data-v="' + esc(p.key) + '" data-k="' + esc(t.key) + '">' + personOptions(owners[t.key] || "", true).replace('<option value="">Unassigned</option>', '<option value="">Not assigned</option>') + "</select>" : esc(owners[t.key] ? nameOf(owners[t.key]) : "Not assigned")) +
+            '</td><td class="small muted wrap">' + esc(srcLabel(t.src)) + "</td></tr>";
+        }).join("") + "</tbody></table></div></section>";
+    }).join("");
+    if (p.wf.sheetOnly) h += '<section class="section"><h2>In the spreadsheet, not the flowchart</h2><p class="small muted">Shown for review; not added to the project.</p><ul class="clean small">' + p.wf.sheetOnly.map(function (y) { return "<li>" + esc(y.t) + ' <span class="muted">· ' + esc(y.when) + " · " + esc(srcLabel(y.src)) + "</span></li>"; }).join("") + "</ul></section>";
+    if (p.wf.yearly) h += '<section class="section"><h2>Yearly set-up (not part of this project)</h2><ul class="clean small">' + p.wf.yearly.map(function (y) { return "<li>" + esc(y.t) + ' <span class="muted">· ' + esc(y.when) + " · " + esc(srcLabel(y.src)) + "</span></li>"; }).join("") + "</ul></section>";
+    return h;
+  }
+  function saveDraft(key, patch) {
+    var cur = Object.assign({}, S.drafts[key] || {}, patch); S.drafts[key] = cur; render();
+    return db.doc("mgmt/drafts/events/" + key).set(cur).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+  }
+  function approveDraft(key, evKey) {
+    var ev = CAL_EVENTS.find(function (x) { return x.key === evKey; }), p = proposal(ev), d = S.drafts[key]; if (!d || d.status === "approved") return;
+    var lead = d.leadDays !== undefined ? d.leadDays : 7, excl = d.excluded || {}, owners = d.owners || {}, at = new Date().toISOString(), pid = "wf-" + key;
+    var writes = [];
+    writes.push(db.doc("projects/" + pid).set({ name: p.name, goal: "", description: "Generated from the " + p.wf.label + " workflow for the calendar event \"" + ev.title + "\" (" + ev.start + (ev.end ? " to " + ev.end : "") + ").",
+      leadId: me() ? me().id : null, start: p.sessions[0].start, target: (ev.end || p.sessions[p.sessions.length - 1].start), status: "active", priority: "normal", source: "workflow", workflow: p.wfId,
+      event: { key: ev.key, title: ev.title, start: ev.start, end: ev.end || null, source: SRC[ev.src] }, activationLeadDays: lead, createdAt: at, log: [{ at: at, by: byLabel(), text: "Created from the " + p.wf.label + " workflow (approved draft)" }] }));
+    p.stages.forEach(function (st, i) {
+      var live = st.tasks.filter(function (t) { return !excl[t.key]; }); if (!live.length) return;
+      var mid = pid + "-m" + (i + 1), dated = live.map(function (t) { return t.due; }).filter(Boolean).sort();
+      writes.push(db.doc("milestones/" + mid).set({ projectId: pid, name: st.name, description: "", deliverable: "", ownerId: null, due: dated[dated.length - 1] || null, workStart: dated[0] || null, activeFrom: null, status: "not_started", sort: i, source: "workflow", createdAt: at }));
+      live.forEach(function (t) {
+        writes.push(db.doc("tasks/" + pid + "-" + t.key).set({ title: t.title, description: t.desc, personId: owners[t.key] || null, createdBy: me() ? me().id : null, projectId: pid, milestoneId: mid,
+          due: t.due, originalDue: t.due, revisedDue: null, status: "not_started", priority: "normal", blockedReason: "", completedAt: null, completedBy: "", restricted: false, followUp: null, notes: [],
+          needsConfirmation: t.past, ownerRole: t.ownerRole, component: t.comp, sourceRef: t.src, sourceLabel: srcLabel(t.src), sourceFlag: t.flag, rule: t.rule,
+          log: [{ at: at, by: byLabel(), text: "Created from the " + p.wf.label + " workflow (" + srcLabel(t.src) + ")", asAdmin: true, internal: false }], source: "workflow", hub: null, createdAt: at, updatedAt: at, updatedBy: byLabel() }));
+      });
+    });
+    Promise.all(writes).then(function () { saveDraft(key, { status: "approved", projectId: pid, approvedAt: at }); flash("Approved: " + p.name + " created"); })
+      .catch(function (e) { flash("Couldn't create everything (" + (e && e.code || "error") + "). Try again; it won't duplicate."); });
+  }
+
+  // ---------- TEAM ----------
+  function noAccessView() {
+    return '<div class="card stack" style="max-width:620px;margin:0 auto"><h2>No access yet</h2><p>This page\'s team data is only available to people Monica has shared the Command Centre with.</p>' +
+      '<p class="small muted">If you\'re on the team, ask Monica to share it with your Claude account. Opening the link alone doesn\'t give access to any project or task information.</p></div>';
+  }
+  function claimScreen() {
+    var list = S.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    if (!S.signedIn) return '<p class="empty" style="max-width:760px;margin:0 auto">Sign in to Claude with your own account to see your worklist.</p>';
+    if (S.myReq && !S.changeReq) {
+      return '<div class="card stack" style="max-width:560px;margin:0 auto"><h2>Waiting for approval</h2><p>You asked to be linked to <b>' + esc(nameOf(S.myReq.personId)) + "</b>" +
+        (S.myReq.at ? " (" + esc(fmtTime(S.myReq.at)) + ")" : "") + ". Monica checks it's really you, then your worklist appears here automatically.</p>" +
+        '<div><button type="button" class="btn ghost" data-act="changereq">I chose the wrong name</button></div></div>';
+    }
+    return '<form data-form="claim" class="card stack" style="max-width:560px;margin:0 auto"><h2>Welcome</h2><p>Who are you? Monica approves each sign-in before you can see or update anything, so nobody can use someone else\'s name.</p>' +
+      (S.myName ? '<p class="small muted">Your Claude account: <b>' + esc(S.myName) + "</b></p>" : "") +
+      '<label class="field">Your name<select name="personId" required><option value="">Choose…</option>' +
+      list.map(function (q) { return '<option value="' + q.id + '">' + esc(q.name) + "</option>"; }).join("") + "</select></label>" +
+      '<div><button class="btn" type="submit">Ask Monica to approve</button></div></form>';
+  }
+  function teamView() {
+    var list = S.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var h = "";
+    if (S.isAdmin) {
+      if (!S.teamId && me()) S.teamId = me().id;
+      var sel = person(S.teamId);
+      h = '<div class="card stack" style="gap:6px;max-width:760px;margin:0 auto 18px"><label class="field">Preview the worklist as<select data-chg="teamwho"><option value="">Choose a person…</option>' +
+        list.map(function (q) { return '<option value="' + q.id + '"' + (sel && q.id === sel.id ? " selected" : "") + ">" + esc(q.name) + "</option>"; }).join("") + "</select></label>" +
+        '<p class="small muted">Preview only. You stay ' + esc(byLabel()) + ": anything you change here is recorded as " + esc(byLabel()) + (sel ? " for " + esc(sel.name.split(" ")[0]) : "") + ", never as them. Restricted work is hidden here, as it is for them.</p></div>";
+    } else {
+      if (!S.myClaim) return claimScreen();
+      S.teamId = S.myClaim;
+    }
+    var p = person(S.teamId);
+    if (!p) return h + '<p class="empty" style="max-width:760px;margin:0 auto">' + (S.isAdmin ? "Pick a person to preview their worklist." : "Your name isn't on the team list here. Ask Monica.") + "</p>";
+    var mine = tasksOf(p.id).filter(function (t) { return !t.restricted; }).slice().sort(order);
+    var open = mine.filter(isOpen), blocked = open.filter(function (t) { return t.status === "blocked"; }).length, overdue = open.filter(late).length;
+    h += '<div style="max-width:760px;margin:0 auto" class="stack">';
+    h += '<div><p class="eyebrow">' + esc(fmtDate(TODAY)) + '</p><h1><span class="ul">Hi ' + esc(p.name.split(" ")[0]) + "</span></h1>" +
+      '<p class="muted" style="margin-top:6px">' + (open.length ? open.length + " open task" + (open.length === 1 ? "" : "s") + (overdue ? ", " + overdue + " overdue" : "") + (blocked ? ", " + blocked + " blocked" : "") + "." : "You have no open tasks.") + "</p></div>";
+    h += '<div class="tabs" role="tablist">' + [["mine", "My work"], ["team", "Team work"]].map(function (t) {
+      return '<button type="button" role="tab" data-act="teamtab" data-v="' + t[0] + '" aria-selected="' + (S.teamTab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    if (S.teamTab === "team") return h + teamWorkView() + "</div>";
+
+    h += '<section class="section"><div class="row between"><h2>Daily check-in</h2>' +
+      (S.isAdmin ? '<button type="button" class="linkbtn small" data-act="flowmonday">' + (S.forceMonday ? "Show today's version" : "Preview the Monday version") + "</button>" : "") + "</div>";
+    h += flowForm(p.id) + "</section>";
+    h += '<section class="section">' + focusBlock(p.id, true) + "</section>";
+    h += '<section class="section"><div class="row"><button type="button" class="btn" data-act="add" data-v="task">+ Add a task</button></div>' +
+      (S.adding === "task" ? teamTaskForm(p.id) : "") + "</section>";
+    h += '<section class="section">' + milestonesSection(p.id, false, "My milestones") + "</section>";
+
+    var groups = [["blocked", "Blocked"], ["in_progress", "In progress"], ["not_started", "To do"], ["done", "Done recently"]];
+    h += '<section class="section"><h2>My tasks</h2><p class="small muted">Tap a task to see details, update the status, mark it done or add a note.</p></section>';
+    groups.forEach(function (g) {
+      var ts = mine.filter(function (t) { return t.status === g[0]; }); if (!ts.length) return;
+      h += '<section class="section" style="margin-top:12px"><h3>' + g[1] + ' <span class="count">' + ts.length + '</span></h3><div class="tasks">' + ts.map(function (t) { return taskRow(t, {}); }).join("") + "</div></section>";
+    });
+    if (!mine.length) h += '<p class="empty">Nothing assigned to you yet.</p>';
+    return h + "</div>";
+  }
+  // Everyone's current standard work, read-only. Restricted projects, management-only tasks and scheduled future work are never included.
+  function teamWorkView() {
+    var visible = S.tasks.filter(function (t) { return !t.restricted && isOpen(t) && !isScheduled(t) && t.personId; });
+    var people = S.people.filter(function (q) { return visible.some(function (t) { return t.personId === q.id; }); })
+      .sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var h = '<section class="section"><h2>Team work <span class="count">' + visible.length + '</span></h2><p class="small muted">What everyone is working on now. Only the person (or Monica) can update a task. Open a name to see their list.</p>';
+    if (!people.length) return h + '<p class="empty">No open team work right now.</p></section>';
+    return h + '<div class="stack">' + people.map(function (q) {
+      var ts = visible.filter(function (t) { return t.personId === q.id; }).sort(order);
+      var bl = ts.filter(function (t) { return t.status === "blocked"; }).length, ip = ts.filter(function (t) { return t.status === "in_progress"; }).length;
+      return '<details class="card"' + (q.id === S.teamId ? " open" : "") + '><summary style="cursor:pointer"><b>' + esc(q.name) + (q.id === S.teamId ? " (you)" : "") + '</b> <span class="small muted">· ' + ts.length + " open" +
+        (ip ? " · " + ip + " in progress" : "") + (bl ? ' · <span style="color:var(--st-block-fg)">' + bl + " blocked</span>" : "") + "</span></summary>" +
+        '<ul class="clean small" style="margin-top:8px">' + ts.map(function (t) {
+          return '<li style="margin:6px 0">' + statusBadge(t.status) + " " + esc(t.title) + ' <span class="muted">· ' + where(t) + " · " + esc(dueText(t)) + "</span>" +
+            (t.status === "blocked" && t.blockedReason ? '<div style="color:var(--st-block-fg)">Blocked: ' + esc(t.blockedReason) + "</div>" : "") + "</li>";
+        }).join("") + "</ul></details>";
+    }).join("") + "</div></section>";
+  }
+  function projectSelect(name) {
+    return '<label>Project<select name="' + name + '"><option value="">No project (day-to-day)</option>' +
+      S.projects.filter(function (pr) { return !pr.restricted; }).map(function (pr) { return '<option value="' + pr.id + '">' + esc(pr.name) + "</option>"; }).join("") + "</select></label>";
+  }
+  function teamTaskForm(pid) {
+    return '<form data-form="teamtask" class="card stack"><h3>New task for me</h3><label class="field">Task<input type="text" name="title" required maxlength="300" placeholder="What needs doing?"></label>' +
+      '<label class="field">Details (optional)<textarea name="description" rows="2"></textarea></label>' +
+      '<div class="f2"><label>Due date<input type="date" name="due"></label><label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="critical">Critical</option><option value="low">Low</option></select></label>' +
+      '<label>Milestone<select name="milestoneId"><option value="">None</option>' + milestoneOptions(pid, null, true).map(function (o) { return '<option value="' + o.id + '">' + esc(o.label) + "</option>"; }).join("") + "</select></label>" +
+      projectSelect("projectId") + '</div><p class="small muted">Choosing a milestone also sets its project. Monica sees everything you add.</p>' +
+      '<div class="row"><button class="btn" type="submit">Add task</button><button class="btn ghost" type="button" data-act="add" data-v="">Cancel</button></div></form>';
+  }
+  // Daily check-in is posted in Flock, not here: this only prepares the text and copies it.
+  // Mondays: this week + today's priorities. Other days: today's priorities. Ends with the rating only ("8/10").
+  function isMonday() { return S.forceMonday || new Date(TODAY + "T00:00:00Z").getUTCDay() === 1; }
+  // Pre-filled text always follows the live data (today = Today's Focus) until the person edits that box themselves.
+  function flowDefaults(pid) {
+    var key = pid + "_" + TODAY;
+    if (!S.flow || S.flow.key !== key) S.flow = { key: key, pid: pid, rating: null, edited: {}, today: "", week: "" };
+    var f = S.flow;
+    if (!f.edited.today) f.today = focusFor(pid).items.map(function (x) { return "- " + x.t.title; }).join("\n");
+    if (!f.edited.week) {
+      var open = tasksOf(pid).filter(function (t) { return isOpen(t) && t.status !== "blocked"; }).sort(order);
+      var thisWeek = open.filter(function (t) { var n = dayDiff(t.due); return t.status === "in_progress" || (n !== null && n <= 7); });
+      // This week = active work in progress or due within 7 days; if none, today's focus (never every open task).
+      f.week = (thisWeek.length ? thisWeek : focusFor(pid).items.map(function (x) { return x.t; })).map(function (t) { return "- " + t.title; }).join("\n");
+    }
+    return f;
+  }
+  function flowText() {
+    var f = S.flow || {}, parts = [];
+    if (isMonday()) parts.push("This week:\n" + (f.week || "").trim());
+    parts.push("Today's priorities:\n" + (f.today || "").trim());
+    if (f.rating) parts.push(f.rating + "/10");
+    return parts.join("\n\n");
+  }
+  function flowForm(pid) {
+    var f = flowDefaults(pid), mon = isMonday();
+    return '<div class="card stack"><p class="small muted">Prepare your check-in here, then copy it into Flock. ' + (mon ? "It's Monday, so include this week's work too." : "Today's priorities only (this week's work is added on Mondays).") + "</p>" +
+      (mon ? '<label class="field">This week<textarea data-flow="week" rows="3">' + esc(f.week) + "</textarea></label>" : "") +
+      '<label class="field">Today\'s priorities<textarea data-flow="today" rows="3">' + esc(f.today) + "</textarea></label>" +
+      '<div class="field">Rating for today (out of 10)<div class="mood" role="group" aria-label="Rating out of 10">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) {
+        return '<button type="button" data-act="rating" data-v="' + n + '" aria-pressed="' + (String(f.rating) === String(n)) + '">' + n + "</button>";
+      }).join("") + "</div></div>" +
+      '<label class="field">What will be copied<textarea id="flowText" rows="' + (mon ? 9 : 6) + '" readonly>' + esc(flowText()) + "</textarea></label>" +
+      '<div class="row"><button type="button" class="btn" data-act="copyflow">Copy for Flock</button><span class="small muted">Nothing is posted on this page.</span></div>' +
+      '<p class="small muted">Pre-filled from your tasks and today\'s focus. Edit it to match your day.</p></div>';
+  }
+  function refreshFlow() { var el = document.getElementById("flowText"); if (el) el.value = flowText(); }
+
+  function aboutPanel() {
+    return '<div class="card stack" style="margin-bottom:18px"><div class="row between"><h2>How access works</h2><button type="button" class="btn ghost" data-act="about">Close</button></div>' +
+      '<div class="cols2 small"><div><b>Enforced by the page\'s database rules</b><ul class="clean">' +
+      "<li>Someone with only the link sees no people, projects, milestones or tasks: the database refuses them.</li>" +
+      "<li>Only Monica approves sign-ins and decides who is an admin. Admins can change projects, milestones and shared tasks and see restricted projects, management-only tasks, internal notes, project status and notes, and the event reference.</li>" +
+      "<li>Each team member can write only their own record: status, blocked reason, notes, tasks they add and today's focus. The page accepts a status change only for tasks assigned to the person you approved for that account.</li>" +
+      "<li>Sign-ins need your approval, so nobody can pick someone else's name.</li>" +
+      "<li>Every admin's changes, including in a team preview, are recorded under their own name (Admin), with who it was for.</li></ul></div>" +
+      "<div><b>Limits to know</b><ul class=\"clean\">" +
+      "<li><b>Leadership mode:</b> the page can only be shared with Editors, and every Editor can technically read Admin information. Share it only with people approved as admins until the team setup is agreed.</li>" +
+      "<li>Editors can publish a new version of the page, so they could change these rules.</li>" +
+      "<li>Team members can read each other's standard work (that's the Team work view), but never restricted or management-only items.</li>" +
+      "<li>The daily check-in is copied into Flock; it isn't posted or stored here.</li>" +
+      "<li>Suggested focus is a simple rule, not AI. Workload counts tasks, not hours.</li></ul></div></div></div>";
+  }
+
+  // ---- events ---------------------------------------------------------------
+  function task(id) { return S.tasks.find(function (t) { return t.id === id; }); }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]"); if (!el) return;
+    var act = el.dataset.act, v = el.dataset.v;
+    if (act === "unclaim") {
+      if (!S.isOwner) return;
+      db.doc("claims/" + v).delete().then(function () { flash("Removed. That account can't see or change anything until you approve it again."); })
+        .catch(function (e) { flash("Couldn't remove (" + (e && e.code || "error") + ")"); });
+      return;
+    }
+    if (act === "approvelink" || act === "declinelink") {
+      if (!S.isOwner) return;
+      var rq = S.linkReqs.find(function (x) { return x.id === v; }); if (!rq) return;
+      var role = el.dataset.role === "admin" ? "admin" : "team";
+      var step = act === "approvelink" && person(rq.personId)
+        ? db.doc("claims/" + v).set({ personId: rq.personId, role: role, at: new Date().toISOString(), approvedBy: byLabel(), requestedAt: rq.at || null })
+        : Promise.resolve();
+      step.then(function () { return db.doc("linkreq/" + v).delete(); })
+        .then(function () { flash(act === "approvelink" ? "Approved: " + nameOf(rq.personId) + (role === "admin" ? " as an admin" : " as a team member") : "Request declined"); })
+        .catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+      return;
+    }
+    if (act === "setrole") {
+      if (!S.isOwner) return;
+      var cl = S.claims.find(function (x) { return x.id === v; }); if (!cl) return;
+      var nr = el.dataset.role === "admin" ? "admin" : "team";
+      db.doc("claims/" + v).update({ role: nr, roleAt: new Date().toISOString(), roleBy: byLabel() })
+        .then(function () { flash(nameOf(cl.personId) + (nr === "admin" ? " is now an admin" : " is now a team member")); })
+        .catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+      return;
+    }
+    if (act === "changereq") { S.changeReq = true; render(); return; }
+    if (act === "teamtab") { S.teamTab = v; store("teamTab", v); render(); return; }
+    if (act === "openproj") { S.mode = "admin"; S.tab = "projects"; S.projectId = v || null; store("tab", "projects"); store("projectId", v || ""); S.pEdit = null; S.msEdit = null; S.addTaskIn = null; window.scrollTo(0, 0); render(); return; }
+    if (act === "pedit") { S.pEdit = v || null; render(); return; }
+    if (act === "msedit") { S.msEdit = v || null; render(); return; }
+    if (act === "msopen") { S.msOpen[v] = !S.msOpen[v]; render(); return; }
+    if (act === "addtaskin") { S.addTaskIn = v || null; if (v && v !== "project") S.msOpen[v] = true; render(); return; }
+    if (act === "pfclear") { S.pf = { group: S.pf.group, vis: "", status: "", person: "", milestone: "", priority: "" }; render(); return; }
+    if (act === "confirmnotdone") { var ct = task(v); if (ct) update(ct, { needsConfirmation: false }, "Confirmed not done: now overdue against the original date"); return; }
+    if (act === "evsub") { S.evSub = v; S.evSel = null; render(); return; }
+    if (act === "evopen") { S.mode = "admin"; S.tab = "events"; S.evSel = v || null; window.scrollTo(0, 0); render(); return; }
+    if (act === "evdraft") {
+      saveDraft(v, { status: "draft", evKey: el.dataset.ev, owners: {}, excluded: {}, leadDays: 7, createdAt: new Date().toISOString(), createdBy: byLabel() })
+        .then(function () { flash("Draft saved. Only you can see it until you approve it."); });
+      return;
+    }
+    if (act === "evapprove") { approveDraft(v, el.dataset.ev); return; }
+    if (act === "evdiscard") {
+      delete S.drafts[v]; render();
+      db.doc("mgmt/drafts/events/" + v).delete().then(function () { flash("Draft discarded"); });
+      return;
+    }
+    if (act === "futureopen") {
+      S.open[v] = true; render();
+      var row = Array.prototype.find.call(document.querySelectorAll("article .task-head"), function (b) { return b.dataset.v === v; });
+      if (row) row.scrollIntoView({ block: "center" });
+      return;
+    }
+    if (act === "rm") { e.stopPropagation(); removeTask(task(v)); return; }
+    if (act === "restore") { restoreTask(v); return; }
+    if (act === "add") { S.adding = v || null; render(); return; }
+    if (act === "askdel") { S.confirmDel = v; render(); return; }
+    if (act === "canceldel") { S.confirmDel = null; render(); return; }
+    if (act === "delms") {
+      S.confirmDel = null;
+      var linked = S.tasks.filter(function (t) { return t.milestoneId === v; });
+      linked.forEach(function (t) { update(t, { milestoneId: null }, "Milestone removed, task kept"); });
+      var dm = msById(v);
+      db.doc(((dm && dm._path) || "milestones") + "/" + v).delete().then(function () { flash("Milestone removed" + (linked.length ? "; its tasks were kept" : "")); })
+        .catch(function (e) { flash("Couldn't remove (" + (e && e.code || "error") + ")"); });
+      return;
+    }
+    if (act === "mode") { if (!S.isAdmin) return; S.mode = v; store("mode", v); S.editing = null; S.blocking = null; window.scrollTo(0, 0); }
+    else if (act === "tab") { S.tab = v; store("tab", v); window.scrollTo(0, 0); }
+    else if (act === "person") { if (!S.isAdmin) return; S.mode = "admin"; S.tab = "person"; S.personId = v; store("tab", "person"); store("personId", v); store("mode", "admin"); window.scrollTo(0, 0); }
+    else if (act === "seeas") { S.mode = "team"; S.teamId = v; store("mode", "team"); store("teamId", v); S.picking = false; window.scrollTo(0, 0); }
+    else if (act === "toggle") { S.open[v] = !S.open[v]; if (!S.open[v] && S.blocking === v) S.blocking = null; }
+    else if (act === "status") {
+      var t = task(el.dataset.id); if (!t) return;
+      if (v === "blocked") { S.blocking = S.blocking === t.id ? null : t.id; }
+      else if (t.status !== v) { setStatus(t, v); return; }
+    }
+    else if (act === "edit") { S.editing = v || null; }
+    else if (act === "about") { S.about = !S.about; window.scrollTo(0, 0); }
+    else if (act === "pick") { S.picking = !S.picking; }
+    else if (act === "resetfocus") { saveFocus(S.teamId, null); return; }
+    else if (act === "rating") {
+      S.flow.rating = Number(v);
+      document.querySelectorAll('[data-act="rating"]').forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
+      refreshFlow(); return;
+    }
+    else if (act === "flowmonday") { S.forceMonday = !S.forceMonday; }
+    else if (act === "copyflow") {
+      var text = flowText(), box = document.getElementById("flowText");
+      var fallback = function () { if (box) { box.focus(); box.select(); } flash("Selected. Press Cmd+C (or Ctrl+C) to copy, then paste into Flock."); };
+      if (!S.flow.rating) flash("Tip: pick your rating out of 10 first");
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { flash("Copied. Paste it into Flock."); }, fallback);
+      else fallback();
+      return;
+    }
+    render();
+  });
+  document.addEventListener("input", function (e) {
+    var k = e.target.dataset && e.target.dataset.flow; if (!k || !S.flow) return;
+    S.flow[k] = e.target.value; S.flow.edited[k] = true; refreshFlow();
+  });
+  document.addEventListener("change", function (e) {
+    var el = e.target, k = el.dataset && el.dataset.chg; if (!k) return;
+    if (k === "person") { S.personId = el.value; store("personId", el.value); render(); return; }
+    if (k === "teamwho") { S.teamId = el.value; store("teamId", el.value); S.picking = false; render(); return; }
+    if (k === "newwho") {
+      var box = document.getElementById("newwho"); var p = person(el.value);
+      if (box) box.textContent = p ? (function () { var st = stats(p.id); var f = focusFor(p.id).items.map(function (x) { return x.t.title; }).slice(0, 3);
+        return p.name + " has " + st.open + " open (" + st.hi + " critical/high, " + st.overdue + " overdue, " + st.bl + " blocked) · " + loadLabel(st.load)[0] + " load" + (f.length ? ". Current focus: " + f.join("; ") : "") + "."; })() : "";
+      return;
+    }
+    if (k === "pf") { S.pf[el.dataset.k] = el.value; render(); return; }
+    if (k === "evtier") {
+      var tiers = Object.assign({}, S.evTypeTier); if (el.value) tiers[el.dataset.id] = el.value; else delete tiers[el.dataset.id];
+      S.evTypeTier = tiers; render();
+      db.doc("mgmt/eventtypes").set({ tiers: tiers }).then(function () { flash(el.value ? "Tier set" : "Back to Needs review"); });
+      return;
+    }
+    if (k === "evlead") { saveDraft(el.dataset.v, { leadDays: Math.max(0, Math.min(365, Number(el.value) || 0)) }); return; }
+    if (k === "evincl") { var ex = Object.assign({}, (S.drafts[el.dataset.v] || {}).excluded); if (el.checked) delete ex[el.dataset.k]; else ex[el.dataset.k] = true; saveDraft(el.dataset.v, { excluded: ex }); return; }
+    if (k === "evowner") { var ow = Object.assign({}, (S.drafts[el.dataset.v] || {}).owners); if (el.value) ow[el.dataset.k] = el.value; else delete ow[el.dataset.k]; saveDraft(el.dataset.v, { owners: ow }); return; }
+    if (k === "revised") {
+      var rt = task(el.dataset.id); if (!rt) return;
+      update(rt, { revisedDue: el.value || null, revisedSource: el.value ? "agreed" : null, revisedBy: el.value ? byLabel() : null }, el.value ? "Revised target set to " + fmtDate(el.value) + " (original due " + (rt.originalDue ? fmtDate(rt.originalDue) : "none") + " kept)" : "Revised target removed");
+      return;
+    }
+    if (k === "health") { if (el.value) setHealth(el.dataset.id, el.value); return; }
+    if (k === "msstatus") {
+      var ms = S.milestones.find(function (m) { return m.id === el.dataset.id; }); if (!ms || !S.isAdmin) return;
+      ms.status = el.value; render();
+      db.doc((ms._path || "milestones") + "/" + ms.id).update({ status: el.value, updatedAt: new Date().toISOString(), updatedBy: byLabel() })
+        .then(function () { flash("Milestone: " + MS[el.value]); }).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+      return;
+    }
+    var t = task(el.dataset.id); if (!t || !S.isAdmin) return;
+    if (k === "activefrom") {
+      update(t, { activeFrom: el.value || null }, el.value ? "Active from set to " + fmtDate(el.value) : "Task's own active-from date removed (follows the milestone)");
+      flash(el.value ? (el.value > TODAY ? "Scheduled: shows in the workload from " + fmtDate(el.value) : "Active now") : "Follows the milestone again");
+    }
+    if (k === "due") update(t, { due: el.value || null }, el.value ? "Due date changed to " + fmtDate(el.value) : "Due date removed");
+    if (k === "prio") update(t, { priority: el.value }, "Priority changed to " + PRIO[el.value]);
+    if (k === "assign" && el.value !== t.personId) { var from = nameOf(t.personId); update(t, { personId: el.value }, "Reassigned from " + from + " to " + nameOf(el.value)); flash("Reassigned to " + nameOf(el.value)); }
+  });
+  document.addEventListener("submit", function (e) {
+    var f = e.target, k = f.dataset.form; if (!k) return;
+    e.preventDefault();
+    var fd = new FormData(f), t = task(f.dataset.id);
+    if (k === "block" && t) setStatus(t, "blocked", fd.get("reason"));
+    else if (k === "note" && t) addNote(t, fd.get("text"), !!fd.get("internal") && S.mode === "admin");
+    else if (k === "edit" && t && (S.isAdmin || ownTask(t))) { S.editing = null; update(t, { title: String(fd.get("title")).trim().slice(0, 300), description: String(fd.get("description") || "").slice(0, 4000) }, "Edited the title or description"); }
+    else if (k === "focus") { var ids = fd.getAll("ids").slice(0, 5); if (fd.getAll("ids").length > 5) flash("Kept the first 5"); saveFocus(S.teamId, ids); }
+    else if (k === "project" && S.isAdmin) saveProject(fd, f.dataset.id || null);
+    else if (k === "milestone" && S.isAdmin) saveMilestone(fd, f.dataset.id || null, f.dataset.project);
+    else if (k === "projtask" && S.isAdmin) addProjTask(fd, f.dataset.project);
+    else if (k === "projnote" && S.isAdmin) addProjNote(f.dataset.id, fd.get("text"));
+    else if (k === "teamtask") addTeamTask(fd, f);
+    else if (k === "claim") {
+      // A request only: the link is made when Monica approves it (claims/ is owner-write only).
+      var pid = fd.get("personId"); if (!pid || !S.myId || S.isOwner) return;
+      db.doc("linkreq/" + S.myId).set({ personId: pid, at: new Date().toISOString() })
+        .then(function () { S.changeReq = false; flash("Sent. Monica will approve it."); }).catch(function (e) { flash("Couldn't send (" + (e && e.code || "error") + ")"); });
+    }
+    else if (k === "new" && S.isAdmin) createTask(fd, f);
+  });
+
+  function saveFocus(pid, ids) {
+    if (!db || !pid) return;
+    S.picking = false;
+    var at = new Date().toISOString(), msg = ids === null ? "Back to the suggestion" : "Today's focus saved";
+    if (!S.isAdmin) {
+      memberWrite(function (d) { d.focus = { date: TODAY, ids: ids, at: at }; }, msg);
+      return;
+    }
+    // "Use the suggestion" saves an empty choice (not a delete) so it also overrides a focus the person set earlier today.
+    var doc = { personId: pid, date: TODAY, ids: ids, at: at, by: byLabel() };
+    if (onBehalf()) doc.onBehalfOf = onBehalf();
+    S.focus = S.focus.filter(function (f) { return f.id !== pid + "_" + TODAY; }).concat([Object.assign({ id: pid + "_" + TODAY }, doc)]);
+    db.doc("focus/" + pid + "_" + TODAY).set(doc).then(function () { flash(msg); }).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+    render();
+  }
+  function addTeamTask(fd, form) {
+    var pid = S.teamId; if (!db || !pid) return;
+    var at = new Date().toISOString(), msId = fd.get("milestoneId") || null;
+    var opt = msId ? milestoneOptions(pid, null, true).find(function (o) { return o.id === msId; }) : null;
+    var projectId = opt ? (opt.projectId || null) : (fd.get("projectId") || null);
+    var fields = { title: String(fd.get("title")).trim().slice(0, 300), description: String(fd.get("description") || "").slice(0, 4000),
+      projectId: projectId, milestoneId: opt ? msId : null, due: fd.get("due") || null, priority: fd.get("priority") || "normal", createdAt: at };
+    S.adding = null;
+    if (!S.isAdmin) {
+      var id = "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      memberWrite(function (d) { d.tasks[id] = fields; }, "Task added");
+      return;
+    }
+    // Admin adding a task in someone's preview: Admin is the creator, the person is who it's for.
+    var e = logEntry("Added this task");
+    var doc = Object.assign(fields, { personId: pid, createdBy: me() ? me().id : null, status: "not_started", blockedReason: "", completedAt: null, completedBy: "",
+      restricted: false, followUp: null, notes: [], log: [e], source: "admin", onBehalfOf: pid, updatedAt: at, updatedBy: who(e) });
+    db.collection("tasks").add(doc).then(function () { flash("Task added for " + first(pid) + " (recorded as " + byLabel() + ")"); }).catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+    render();
+  }
+  function createTask(fd, form) {
+    if (!db) return;
+    var pid = fd.get("personId"); if (!pid) { flash("Choose who it's for"); return; }
+    var at = new Date().toISOString(), pr = project(fd.get("projectId"));
+    var doc = { title: String(fd.get("title")).trim().slice(0, 300), description: String(fd.get("description") || "").slice(0, 4000), personId: pid,
+      createdBy: me() ? me().id : null, projectId: fd.get("projectId") || null, milestoneId: null, due: fd.get("due") || null, status: "not_started",
+      priority: fd.get("priority") || "normal", blockedReason: "", completedAt: null, completedBy: "", restricted: !!(pr && pr.restricted), followUp: null, notes: [],
+      log: [{ at: at, by: byLabel(), text: "Created and assigned to " + nameOf(pid), asAdmin: true, internal: false }], source: "admin", createdAt: at, updatedAt: at, updatedBy: byLabel() };
+    if (pr && pr.restricted) doc.viaProject = true;
+    db.collection(taskCol(pr)).add(doc).then(function () { flash("Assigned to " + nameOf(pid)); form.reset(); var b = document.getElementById("newwho"); if (b) b.textContent = ""; })
+      .catch(function (e) { flash("Couldn't save (" + (e && e.code || "error") + ")"); });
+  }
+
+  // ---- load -----------------------------------------------------------------
+  var timer = setTimeout(function () { if (!S.loaded && !S.noAccess) app.innerHTML = '<p class="empty">This is taking longer than usual. Check you\'re signed in to Claude, then reload.</p>'; }, 10000);
+  function denied(e) {
+    clearTimeout(timer);
+    if (!S.isOwner) { S.noAccess = true; render(); return; }
+    app.innerHTML = '<p class="empty">Couldn\'t load (' + esc(e && e.code || "error") + "). Reload to try again.</p>";
+  }
+  function listen(name, assign) {
+    db.collection(name).onSnapshot(function (snap) {
+      clearTimeout(timer);
+      assign(snap.docs.map(function (d) { var v = Object.assign({}, d.data()); v.id = d.id; return v; }));
+      if (S.people.length) S.loaded = 1;
+      render();
+    }, denied);
+  }
+  if (!window.claude || !window.claude.use) { app.innerHTML = '<p class="empty">Open this page from its Claude link.</p>'; return; }
+  function docData(d) { if (!d.exists) return null; var v = Object.assign({}, d.data()); v.id = d.id; return v; }
+  function roleOf(uid) { var c = S.claims.find(function (x) { return x.id === uid; }); return c && c.role === "admin" ? "admin" : "team"; }
+  function claimOf(uid) { var c = S.claims.find(function (x) { return x.id === uid; }); return c && person(c.personId) ? c.personId : null; }
+  function memberDocsAll() {
+    var list = S.memberDocs.filter(function (d) { return d.id !== S.myId; });
+    if (S.myId && S.myDoc) list = list.concat([Object.assign({}, S.myDoc, { id: S.myId })]);
+    return list;
+  }
+  function isDate(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null; }
+  function mergeProjects() {
+    S.projects = S.pubProjects.concat(S.rProjects.map(function (p) { p._path = "mgmt/restricted/projects"; p.restricted = true; return p; }))
+      .sort(function (a, b) { return a.name.localeCompare(b.name); });
+    S.milestones = S.pubMilestones.map(function (m) { m.restricted = false; return m; })
+      .concat(S.rMilestones.map(function (m) { m._path = "mgmt/restricted/milestones"; m.restricted = true; return m; }))
+      .sort(function (a, b) { return (a.sort || 0) - (b.sort || 0) || String(a.due || "9").localeCompare(String(b.due || "9")); });
+  }
+  // Builds the task list: shared tasks (+ restricted ones for the owner), then each approved team member's own record on top.
+  // A member record is trusted only through the owner-approved claim for that account, and a status change only for that person's own tasks.
+  function mergeTasks() {
+    var wrap = function (r, path, restricted) {
+      var t = Object.assign({}, r); t._raw = r; t._path = path; t._rawLog = r.log || []; t._rawNotes = r.notes || [];
+      if (restricted) t.restricted = true; else t.restricted = false;
+      return t;
+    };
+    var all = S.pubTasks.map(function (r) { return wrap(r, "tasks", false); }).concat(S.mgmtTasks.map(function (r) { return wrap(r, "mgmt/restricted/tasks", true); }));
+    var byId = {}; all.forEach(function (t) { byId[t.id] = t; });
+    var stdProject = function (id) { return S.pubProjects.some(function (p) { return p.id === id; }) ? id : null; };
+    var stdMs = function (id) { return S.pubMilestones.some(function (m) { return m.id === id; }) ? id : null; };
+    var docs = memberDocsAll();
+    docs.forEach(function (md) {
+      var pid = claimOf(md.id); if (!pid) return;
+      Object.keys(md.tasks || {}).forEach(function (id) {
+        var r = md.tasks[id]; if (byId[id] || !r || typeof r !== "object" || !String(r.title || "").trim()) return;
+        var t = { id: id, title: String(r.title).slice(0, 300), description: String(r.description || "").slice(0, 4000), personId: pid, projectId: stdProject(r.projectId), milestoneId: stdMs(r.milestoneId),
+          due: isDate(r.due), priority: PRIO[r.priority] ? r.priority : "normal", status: "not_started", blockedReason: "", completedAt: null, completedBy: "", restricted: false,
+          notes: [], log: [{ at: String(r.createdAt || ""), by: nameOf(pid), text: "Added this task" }], source: "team", createdByPerson: pid, createdAt: String(r.createdAt || ""),
+          updatedAt: String(r.createdAt || ""), removed: !!r.removed, removedAt: r.removedAt || null, removedBy: r.removed ? nameOf(pid) : "",
+          _raw: null, _member: md.id, _mine: md.id === S.myId, _rawLog: [], _rawNotes: [] };
+        all.push(t); byId[id] = t;
+      });
+    });
+    docs.forEach(function (md) {
+      var pid = claimOf(md.id); if (!pid) return;
+      var pname = nameOf(pid);
+      Object.keys(md.status || {}).forEach(function (id) {
+        var t = byId[id], x = md.status[id];
+        if (!t || t.restricted || t.personId !== pid || !x || !STATUS[x.status]) return;
+        var at = String(x.at || ""), base = t._statusAt || (t._raw ? String(t._raw.statusAt || "") : String(t.createdAt || ""));
+        if (at <= base) return;
+        t.status = x.status; t.blockedReason = x.status === "blocked" ? String(x.blockedReason || "").slice(0, 1000) : "";
+        t.completedAt = x.status === "done" ? at : null; t.completedBy = x.status === "done" ? pname : "";
+        t._statusAt = at; if (at > String(t.updatedAt || "")) { t.updatedAt = at; t.updatedBy = pname; }
+      });
+      Object.keys(md.log || {}).forEach(function (id) {
+        var t = byId[id]; if (!t || t.restricted || !Array.isArray(md.log[id])) return;
+        t.log = (t.log || []).concat(md.log[id].slice(-200).map(function (l) { return { at: String(l && l.at || ""), by: pname, text: String(l && l.text || "").slice(0, 300) }; }));
+      });
+      Object.keys(md.notes || {}).forEach(function (id) {
+        var t = byId[id]; if (!t || t.restricted || !Array.isArray(md.notes[id])) return;
+        t.notes = (t.notes || []).concat(md.notes[id].slice(-200).map(function (n) { return { text: String(n && n.text || "").slice(0, 4000), at: String(n && n.at || ""), by: pname, internal: false }; }));
+      });
+    });
+    all.forEach(function (t) {
+      if (t.log) t.log = t.log.slice().sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+    });
+    S.tasks = all.filter(function (t) { return !t.removed; });
+    S.removed = all.filter(function (t) { return t.removed; });
+  }
+  function resolveNames() {
+    var ids = S.claims.map(function (c) { return c.id; }).concat(S.linkReqs.map(function (r) { return r.id; })).filter(function (id) { return !S.names[id]; });
+    if (!userApi || !ids.length) return;
+    userApi.profiles(ids).then(function (ps) {
+      var changed = false;
+      ids.forEach(function (id) { var n = ps && ps[id] && ps[id].name; if (n && S.names[id] !== n) { S.names[id] = n; changed = true; } });
+      if (changed) render();
+    }).catch(function () {});
+  }
+  // Admin data: the owner, and in leadership mode any approved admin (the db rules let Editors read it).
+  function startAdmin() {
+    if (S.adminStarted) return; S.adminStarted = true;
+        listen("mgmt/restricted/projects", function (v) { S.rProjects = v; mergeProjects(); mergeTasks(); });
+        listen("mgmt/restricted/milestones", function (v) { S.rMilestones = v; mergeProjects(); mergeTasks(); });
+        listen("mgmt/restricted/tasks", function (v) { S.mgmtTasks = v; mergeTasks(); });
+        db.doc("mgmt/health").onSnapshot(function (d) { var h = docData(d); S.health = (h && h.byProject) || {}; render(); });
+        db.doc("mgmt/eventref").onSnapshot(function (d) {
+          var x = docData(d); if (!x) return;
+          SRC = x.SRC || {}; TIERS = x.TIERS || {}; ETYPES = x.ETYPES || []; COMPS = x.COMPS || {}; WF = x.WF || {}; CAL_EVENTS = x.CAL_EVENTS || []; S.refLoaded = true; render();
+        });
+        listen("mgmt/drafts/events", function (v) { var m = {}; v.forEach(function (d) { m[d.id] = d; }); S.drafts = m; });
+        db.doc("mgmt/eventtypes").onSnapshot(function (d) { var x = docData(d); S.evTypeTier = (x && x.tiers) || {}; render(); });
+        listen("mgmt/projnotes/notes", function (v) { var m = {}; v.forEach(function (d) { m[d.id] = d.notes || []; }); S.projNotes = m; });
+        listen("mgmt/internal/notes", function (v) { var m = {}; v.forEach(function (d) { m[d.id] = d.notes || []; }); S.internal = m; });
+        listen("linkreq", function (v) { S.linkReqs = v; resolveNames(); });
+  }
+  Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+    db = r[0]; userApi = r[1];
+    if (!db) { clearTimeout(timer); app.innerHTML = '<p class="empty">Sign in to Claude to use this page.</p>'; return; }
+    return (userApi ? userApi.me() : Promise.resolve({ id: null, isOwner: false })).then(function (acct) {
+      S.isOwner = !!acct.isOwner; S.isAdmin = S.isOwner; S.myId = acct.id; S.myName = acct.name || ""; S.signedIn = !!acct.id || S.isOwner;
+      if (!S.isOwner) { S.mode = "team"; S.about = false; }
+      if (!S.isOwner && !S.myId) { clearTimeout(timer); S.noAccess = true; render(); return; }
+      // Shared data: readable by people the page is shared with (Contributor or Editor), never by link-only viewers.
+      listen("meta", function (docs) {
+        var snap = docs.find(function (x) { return x.id === "snapshot"; });
+        if (snap) { S.people = snap.people || []; S.snapshotAt = snap.snapshotAt; }
+        if (!S.people.length) { clearTimeout(timer); app.innerHTML = '<p class="empty">No team data loaded yet.</p>'; }
+        mergeTasks();
+      });
+      listen("projects", function (v) { S.pubProjects = v; mergeProjects(); mergeTasks(); });
+      listen("milestones", function (v) { S.pubMilestones = v; mergeProjects(); mergeTasks(); });
+      listen("tasks", function (v) { S.pubTasks = v; mergeTasks(); });
+      listen("focus", function (v) { S.focus = v; });
+      listen("claims", function (v) {
+        S.claims = v; S.claimsLoaded = true;
+        if (!S.isOwner) {
+          S.myClaim = claimOf(S.myId);
+          var nowAdmin = !!S.myClaim && roleOf(S.myId) === "admin";
+          if (nowAdmin && !S.isAdmin) { S.isAdmin = true; S.mode = store("mode") || "admin"; startAdmin(); }
+          else if (!nowAdmin && S.isAdmin) { S.isAdmin = false; S.mode = "team"; }
+        }
+        resolveNames(); mergeTasks();
+      });
+      listen("member", function (v) {
+        S.memberDocs = v;
+        var mine = v.find(function (d) { return d.id === S.myId; });
+        if (mine && (!S.myDoc || String(mine.updatedAt || "") >= String(S.myDoc.updatedAt || ""))) S.myDoc = mine;
+        mergeTasks();
+      });
+      if (S.isOwner) { startAdmin(); S.myReq = null; }
+      else {
+        db.doc("linkreq/" + S.myId).onSnapshot(function (d) { S.myReq = docData(d); render(); }, function () { S.myReq = null; render(); });
+      }
+    });
+  });
+})();
+</script>

@@ -1,0 +1,38 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-12-01T00:37:44.871Z",
+  "completedBy": "Monica (Admin)",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1",
+    "priority": "high",
+    "status": "not_started",
+    "title": "Send Jeff the previous colour palette, plus Kyle's template and font"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T00:37:44.871Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Marked done on Dale's behalf"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1",
+  "priority": "high",
+  "projectId": "5feae133-cabd-410e-9b07-24893100afa7",
+  "restricted": false,
+  "source": "hub",
+  "status": "done",
+  "title": "Send Jeff the previous colour palette, plus Kyle's template and font",
+  "updatedAt": "2026-12-01T00:37:44.871Z",
+  "updatedBy": "Monica (Admin)"
+}

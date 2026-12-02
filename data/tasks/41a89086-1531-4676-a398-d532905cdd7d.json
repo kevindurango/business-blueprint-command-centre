@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-12-01T00:03:52.052828+00:00",
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Needed before Renz can get a company Claude account. Also take 500 Systems off his Flock.",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "Needed before Renz can get a company Claude account. Also take 500 Systems off his Flock.",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "high",
+    "status": "done",
+    "title": "Set up Renz's Business Blueprint email (rename the 1Brain support inbox, alias Brian) and tell Dale"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "high",
+  "projectId": null,
+  "restricted": false,
+  "source": "hub",
+  "status": "done",
+  "title": "Set up Renz's Business Blueprint email (rename the 1Brain support inbox, alias Brian) and tell Dale"
+}

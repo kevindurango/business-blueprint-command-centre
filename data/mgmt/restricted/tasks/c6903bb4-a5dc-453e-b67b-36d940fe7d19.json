@@ -1,0 +1,31 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-12-01T00:04:13.79605+00:00",
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Dale said they'll probably keep last time's team, with someone new getting a chance in July. Not urgent.",
+  "due": "2026-12-04",
+  "followUp": {
+    "kind": "decision",
+    "personId": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1"
+  },
+  "hub": {
+    "description": "Dale said they'll probably keep last time's team, with someone new getting a chance in July. Not urgent.",
+    "due": "2026-12-04",
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "done",
+    "title": "February conference team: same as last time?"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": true,
+  "source": "hub",
+  "status": "done",
+  "title": "February conference team: same as last time?"
+}

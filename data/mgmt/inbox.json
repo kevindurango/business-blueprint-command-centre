@@ -1,0 +1,156 @@
+{
+  "items": [
+    {
+      "flags": [
+        "Updates the earlier decision 'no full rebrand for now' (logo still stays)"
+      ],
+      "kind": "decision",
+      "owner": "",
+      "title": "Go bold: the \"Ambitious\" brand direction is chosen (same logo; flat colours, square edges, no blends)",
+      "triage": "accepted",
+      "when": ""
+    },
+    {
+      "flags": [
+        "Dale's aim ('one possibility'), not yet confirmed",
+        "Conference date not given",
+        "Date unclear"
+      ],
+      "kind": "milestone",
+      "owner": "",
+      "title": "New brand launched at the February conference",
+      "triage": "accepted",
+      "when": "the February conference"
+    },
+    {
+      "flags": [],
+      "kind": "decision",
+      "owner": "",
+      "title": "Albert checks every design before it goes out (banners: Albert; website: Irvin)",
+      "triage": "accepted",
+      "when": ""
+    },
+    {
+      "flags": [
+        "Due date worked out from 'the weekend' (Sun 6 Dec)",
+        "Confirm date"
+      ],
+      "kind": "task",
+      "owner": "Dale (\"I'm probably going to spend the weekend\")",
+      "title": "Finish the main design system rules (Jeff and Albert helping)",
+      "triage": "accepted",
+      "when": "over the weekend"
+    },
+    {
+      "flags": [
+        "No due date for the list (whole rebrand targeted for the February conference)"
+      ],
+      "kind": "task",
+      "owner": "Monica",
+      "title": "Start the list of every design asset to redo for the new brand",
+      "triage": "accepted",
+      "when": ""
+    },
+    {
+      "flags": [
+        "No owner named"
+      ],
+      "kind": "follow_up",
+      "owner": "",
+      "title": "Who project-manages the rebrand rollout (orders the asset list, drives Albert, Irvin and Jeff)?",
+      "triage": "pending",
+      "when": ""
+    },
+    {
+      "flags": [
+        "Public website rebuild isn't a project yet (the existing one is the members website)",
+        "Owner “Irvin, with Kevin and Jerson” isn't on the team list",
+        "Confirm date"
+      ],
+      "kind": "task",
+      "owner": "Irvin, with Kevin and Jerson",
+      "title": "Recommend what to rebuild the public website on (WordPress or not, CMS or not), pros and cons as an artifact",
+      "triage": "pending",
+      "when": "by the end of the day"
+    },
+    {
+      "flags": [
+        "No owner or date",
+        "Date unclear"
+      ],
+      "kind": "follow_up",
+      "owner": "",
+      "title": "Website planning meeting: which pages to keep, rebuild or reimagine",
+      "triage": "pending",
+      "when": "once Dale is happy with the design"
+    },
+    {
+      "flags": [
+        "No owner named",
+        "An earlier 'brand voice guide' suggestion was rejected"
+      ],
+      "kind": "task",
+      "owner": "",
+      "title": "Rewrite the brand voice: direct, simple, assertive",
+      "triage": "pending",
+      "when": ""
+    },
+    {
+      "flags": [
+        "Said as 'might'",
+        "Date unclear"
+      ],
+      "kind": "task",
+      "owner": "Dale (\"I might\"), with the Dev team",
+      "title": "Have the devs' design agent make a MobiMag in the new style to test the rules",
+      "triage": "accepted",
+      "when": "as early as this afternoon"
+    },
+    {
+      "flags": [],
+      "kind": "task",
+      "owner": "Monica",
+      "title": "Send Albert the recording of the brand meeting (he was on leave)",
+      "triage": "accepted",
+      "when": ""
+    },
+    {
+      "flags": [
+        "Exact target date",
+        "Date unclear"
+      ],
+      "kind": "follow_up",
+      "owner": "",
+      "title": "1Brain cleanup timeline: four to six weeks; anyone with spare time helps Renz",
+      "triage": "pending",
+      "when": "next four to maximum six weeks"
+    },
+    {
+      "flags": [
+        "Conflicts with the earlier decision that the double B is the logo device"
+      ],
+      "kind": "idea",
+      "owner": "",
+      "title": "A new logo device to replace the double B (Dale may try this weekend)",
+      "triage": "parked",
+      "when": ""
+    },
+    {
+      "flags": [],
+      "kind": "idea",
+      "owner": "",
+      "title": "\"Be bold\" as a 2027 value or mantra (Josh)",
+      "triage": "parked",
+      "when": ""
+    },
+    {
+      "flags": [],
+      "kind": "idea",
+      "owner": "",
+      "title": "Team emails Dale brand element ideas (textures, stamps, tape)",
+      "triage": "parked",
+      "when": ""
+    }
+  ],
+  "meeting": "Brand reveal team meeting (1 Dec)"
+}

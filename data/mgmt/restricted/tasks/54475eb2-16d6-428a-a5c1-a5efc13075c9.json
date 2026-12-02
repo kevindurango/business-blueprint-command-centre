@@ -1,0 +1,43 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T02:07:22.051841+00:00",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Tracy is talking to Andy and Ange about (1) the 18-month package and (2) whether members joining after Wave 3 get all systems at once or a slow release. She'll reply in two separate emails.",
+  "due": "2026-12-08",
+  "followUp": null,
+  "hub": {
+    "description": "Tracy is talking to Andy and Ange about (1) the 18-month package and (2) whether members joining after Wave 3 get all systems at once or a slow release. She'll reply in two separate emails.",
+    "due": "2026-12-08",
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Follow up with Tracy (Lifestyle Tradie): 18-month 1Brain package and how new members get systems after Wave 3"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:10:59.713Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Removed this task"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "removed": true,
+  "removedAt": "2026-12-01T07:10:59.713Z",
+  "removedBy": "Monica (Admin)",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Follow up with Tracy (Lifestyle Tradie): 18-month 1Brain package and how new members get systems after Wave 3",
+  "updatedAt": "2026-12-01T07:10:59.713Z",
+  "updatedBy": "Monica (Admin)",
+  "viaProject": true
+}

@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": "2026-12-07",
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": "2026-12-07",
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "high",
+    "status": "in_progress",
+    "title": "Draft job descriptions and title recommendations for all staff"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "high",
+  "projectId": "c548c709-a23d-402d-9703-1386014cf457",
+  "restricted": true,
+  "source": "hub",
+  "status": "in_progress",
+  "title": "Draft job descriptions and title recommendations for all staff"
+}

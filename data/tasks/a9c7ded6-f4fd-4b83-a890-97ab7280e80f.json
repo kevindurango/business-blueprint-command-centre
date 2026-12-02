@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "cec1acb3-b76f-471a-9cc0-79349853aa9b",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Publish one blog this week and one next, each with a database email"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "cec1acb3-b76f-471a-9cc0-79349853aa9b",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Publish one blog this week and one next, each with a database email"
+}

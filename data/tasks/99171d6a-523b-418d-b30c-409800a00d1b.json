@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-12-01T00:03:47.898623+00:00",
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "With Joy.",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "With Joy.",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "high",
+    "status": "done",
+    "title": "Build the shared feature list with definitions, grouped (max two per prompt) and prioritised"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "high",
+  "projectId": "c3c23ec2-0010-4929-97a8-4e4a8b0ca071",
+  "restricted": false,
+  "source": "hub",
+  "status": "done",
+  "title": "Build the shared feature list with definitions, grouped (max two per prompt) and prioritised"
+}

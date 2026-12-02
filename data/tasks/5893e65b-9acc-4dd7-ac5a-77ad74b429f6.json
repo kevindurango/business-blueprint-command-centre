@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Also review Monica's drafts back and forth.",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "Also review Monica's drafts back and forth.",
+    "due": null,
+    "personId": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Review job description drafts (including Luke Taylor and Rodney Owen)"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84",
+  "priority": "normal",
+  "projectId": "c548c709-a23d-402d-9703-1386014cf457",
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Review job description drafts (including Luke Taylor and Rodney Owen)"
+}

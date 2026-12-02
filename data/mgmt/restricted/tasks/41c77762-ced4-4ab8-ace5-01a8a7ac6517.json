@@ -1,0 +1,30 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T02:07:22.051841+00:00",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Don't rely on the spreadsheet: use what Stripe actually collected (missed months, failed cards, upgrades and downgrades), minus any chargebacks. Flag odd cases to Dale.",
+  "due": "2026-12-02",
+  "followUp": null,
+  "hub": {
+    "description": "Don't rely on the spreadsheet: use what Stripe actually collected (missed months, failed cards, upgrades and downgrades), minus any chargebacks. Flag odd cases to Dale.",
+    "due": "2026-12-02",
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Q1: tag all Lifestyle Tradie members in Stripe and run the Aug–Oct 2026 collected-revenue report"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": "b1911641-6464-4256-9443-779d6144e550",
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Q1: tag all Lifestyle Tradie members in Stripe and run the Aug–Oct 2026 collected-revenue report",
+  "viaProject": true
+}

@@ -1,0 +1,20 @@
+{
+  "artifact": "https://claude.ai/artifact/BPGwpb8fXuE8K3uthuiTh9",
+  "version": "13 (version id 1796115949-e6c5), published 1 Dec 2026",
+  "capabilities": {
+    "db": {
+      "rules": [
+        { "path": "", "read": "interact", "write": "admin" },
+        { "path": "mgmt", "read": "admin", "write": "admin" },
+        { "path": "checkins", "read": "owner", "write": "owner" },
+        { "path": "linkreq", "read": "admin", "write": "admin" },
+        { "path": "linkreq/{self}", "read": "interact", "write": "interact" },
+        { "path": "member", "read": "interact", "write": "owner" },
+        { "path": "member/{self}", "read": "interact", "write": "interact" }
+      ]
+    },
+    "user": { "scopes": ["profile"] }
+  },
+  "levels": "view (Viewer/Commenter) < interact (Contributor, not offered on this account) < admin (Editor) < owner (Monica)",
+  "sharing": "Private: only Monica and the people she invites (link sharing turned off 1 Dec 2026)."
+}

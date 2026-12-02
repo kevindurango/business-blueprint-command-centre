@@ -1,0 +1,152 @@
+{
+  "people": [
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "27aa6081-d91b-44ef-a6f9-18cc4768ece3",
+      "name": "Wayne Maxilom",
+      "role": "Zoom master and member support (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "08f7745e-3398-4073-b1f0-6eea8e8b3780",
+      "name": "Ali Cabalhin",
+      "role": "Accounts and operations (WFH iTEAM)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "cec1acb3-b76f-471a-9cc0-79349853aa9b",
+      "name": "Irvin Garcia",
+      "role": "Web pages, campaigns and members site (WFH iTEAM)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "a802b6e0-d91f-4709-8fe4-094460394a1c",
+      "name": "Jeffrey Alipio",
+      "role": "Video editor, highlight reels (WFH iTEAM)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "34753d61-a2dd-4d54-8cbf-011f179000f4",
+      "name": "Katherine Beaumont",
+      "role": "Accounts, legal and compliance (Leadership, Australia)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "52f3b6b2-9ec8-4c83-9ea4-53092bcd0c84",
+      "name": "Joshua Taylor",
+      "role": "GM (Leadership, Australia)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "233488c9-86e7-431c-8b6d-576047c9a2c1",
+      "name": "Dev team",
+      "role": "Developers: Knechole Baluarte, Allan Cagadas, Erlson Escalante"
+    },
+    {
+      "admin": true,
+      "confidentialCount": 0,
+      "id": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+      "name": "Monica Villarias",
+      "role": "iTEAM leader (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "97c3e7dc-314e-4375-a1f4-149a573de225",
+      "name": "Luke Taylor",
+      "role": "Member success, member calls and A-Teams (Australia)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "d99bd88f-52a0-4796-9027-0909dda8212c",
+      "name": "Rodney Owen",
+      "role": "Member success, member calls, event host and studio (Australia)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "6edbfd41-f431-4844-99db-7fdd4ee7c51a",
+      "name": "Finn Beaumont",
+      "role": "Event photographer/videographer, studio and office admin (Australia)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "4f56eeff-03fe-4f7e-9fd8-5d5e0ffa1436",
+      "name": "Albert Adalid",
+      "role": "Graphic designer (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "a8fac13c-ba59-45a3-b840-2675644889b6",
+      "name": "Belle Dagooc",
+      "role": "Dale's EA (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1",
+      "name": "Dale Beaumont",
+      "role": "Founder (Leadership, Australia)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "d6006bff-32f3-4ef0-839b-a18294291b71",
+      "name": "Florence Nonato",
+      "role": "1Brain support and workflows, systems champion (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "2931b033-25f4-41d0-b146-2c648ba556cb",
+      "name": "Jerson Putis Jr.",
+      "role": "Automations, Ontraport and n8n (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "0f5b13b2-af16-47a1-b611-5e326db0a4e8",
+      "name": "Joy Torres",
+      "role": "Accounts reporting and KPI dashboard (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "482693f7-f782-4785-b978-1caadf3cf563",
+      "name": "Kevin Chris Durango",
+      "role": "Ontraport, email campaigns and rego reports (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "76531927-5968-4b19-90be-ce8fcd24f42b",
+      "name": "Lyn Ybanez",
+      "role": "Member success inbox and Facebook group (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "aa6c565a-754f-4c84-bd19-73f454e91332",
+      "name": "Ryly Pontino",
+      "role": "Social media content (Dumaguete)"
+    },
+    {
+      "admin": false,
+      "confidentialCount": 0,
+      "id": "ccb56232-d39a-45b8-b9cd-92fb27be58c6",
+      "name": "Trisha Sia",
+      "role": "Concierge, member calls (Dumaguete)"
+    }
+  ],
+  "snapshotAt": "2026-12-01T00:17:38.342Z"
+}

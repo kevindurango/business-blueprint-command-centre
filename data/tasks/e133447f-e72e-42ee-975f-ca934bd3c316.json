@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "a802b6e0-d91f-4709-8fe4-094460394a1c",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Start the annual year-end review concepts"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a802b6e0-d91f-4709-8fe4-094460394a1c",
+  "priority": "normal",
+  "projectId": null,
+  "restricted": false,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Start the annual year-end review concepts"
+}

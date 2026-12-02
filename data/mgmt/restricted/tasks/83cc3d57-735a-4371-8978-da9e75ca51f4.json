@@ -1,0 +1,44 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": {
+    "kind": "decision",
+    "personId": "e09235c8-b3c9-48d7-b4f8-cc600c6c90b1"
+  },
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Who else gets a Claude account (I'll send the list)"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:11:17.952Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Removed this task"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": null,
+  "removed": true,
+  "removedAt": "2026-12-01T07:11:17.951Z",
+  "removedBy": "Monica (Admin)",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Who else gets a Claude account (I'll send the list)",
+  "updatedAt": "2026-12-01T07:11:17.952Z",
+  "updatedBy": "Monica (Admin)"
+}

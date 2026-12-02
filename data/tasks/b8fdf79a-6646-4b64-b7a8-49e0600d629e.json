@@ -1,0 +1,28 @@
+{
+  "blockedReason": "",
+  "completedAt": "2026-11-30T14:56:29.794203+00:00",
+  "completedBy": "",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "",
+    "due": null,
+    "personId": "34753d61-a2dd-4d54-8cbf-011f179000f4",
+    "priority": "high",
+    "status": "done",
+    "title": "Book February conference accommodation now (Australia Day week books out)"
+  },
+  "hubNotes": 0,
+  "log": [],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "34753d61-a2dd-4d54-8cbf-011f179000f4",
+  "priority": "high",
+  "projectId": null,
+  "restricted": false,
+  "source": "hub",
+  "status": "done",
+  "title": "Book February conference accommodation now (Australia Day week books out)"
+}

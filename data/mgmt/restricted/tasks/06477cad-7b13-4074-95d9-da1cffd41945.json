@@ -1,0 +1,43 @@
+{
+  "blockedReason": "",
+  "completedAt": null,
+  "completedBy": "",
+  "createdAt": "2026-12-01T02:07:22.051841+00:00",
+  "createdBy": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "description": "Tracy's suggestion, so the quarterly reconciliation is easy to check.",
+  "due": null,
+  "followUp": null,
+  "hub": {
+    "description": "Tracy's suggestion, so the quarterly reconciliation is easy to check.",
+    "due": null,
+    "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+    "priority": "normal",
+    "status": "not_started",
+    "title": "Ask Wenz to add Start date and Monthly payment columns to the Lifestyle Tradie spreadsheet"
+  },
+  "hubNotes": 0,
+  "log": [
+    {
+      "asAdmin": true,
+      "at": "2026-12-01T07:10:52.877Z",
+      "by": "Monica (Admin)",
+      "internal": false,
+      "text": "Removed this task"
+    }
+  ],
+  "milestoneId": null,
+  "notes": [],
+  "personId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "priority": "normal",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "removed": true,
+  "removedAt": "2026-12-01T07:10:52.877Z",
+  "removedBy": "Monica (Admin)",
+  "restricted": true,
+  "source": "hub",
+  "status": "not_started",
+  "title": "Ask Wenz to add Start date and Monthly payment columns to the Lifestyle Tradie spreadsheet",
+  "updatedAt": "2026-12-01T07:10:52.877Z",
+  "updatedBy": "Monica (Admin)",
+  "viaProject": true
+}

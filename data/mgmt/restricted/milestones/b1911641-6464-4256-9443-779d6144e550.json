@@ -1,0 +1,13 @@
+{
+  "deliverable": "Lifestyle Tradie's invoice paid",
+  "description": "Commission for Aug–Oct 2026: Stripe reconciled, Tracy emailed and agrees, her invoice paid.",
+  "due": null,
+  "name": "Q1 (Aug–Oct 2026) commission paid",
+  "ownerId": "a8efc695-8c4c-4101-80ad-7d520ed85189",
+  "projectId": "9d9452ac-d52b-4f71-bd89-33f456adb633",
+  "restricted": true,
+  "sort": 0,
+  "source": "hub",
+  "start": null,
+  "status": "not_started"
+}
